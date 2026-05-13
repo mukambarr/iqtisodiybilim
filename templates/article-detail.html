@@ -1,0 +1,669 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}{{ article.title }} | iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== ARTICLE HEADER ===== */
+    .article-header {
+        max-width: 720px;
+        margin: 40px auto 32px;
+        padding: 0 16px;
+    }
+
+    .article-category-pill {
+        display: inline-block;
+        background: var(--accent-light);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 16px;
+        transition: background 0.2s;
+    }
+
+    .article-category-pill:hover {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .article-main-title {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.4px;
+        color: #0f172a;
+        margin-bottom: 20px;
+    }
+
+    .article-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .article-meta-row span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .rating-badge {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    /* AUTHOR */
+    .author-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .author-row img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--accent-light);
+        flex-shrink: 0;
+    }
+
+    .author-row strong {
+        font-size: 14px;
+        color: #0f172a;
+        display: block;
+    }
+
+    .author-row span {
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .article-hero-img {
+        max-width: 720px;
+        margin: 0 auto 36px;
+        padding: 0 16px;
+    }
+
+    .article-hero-img img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+    }
+
+    /* ===== LAYOUT ===== */
+    .article-layout {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 16px 60px;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .article-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ===== PROSE ===== */
+    .prose {
+        font-size: 16px;
+        line-height: 1.9;
+        color: #1e293b;
+        margin-bottom: 36px;
+    }
+
+    .prose p {
+        margin-bottom: 1.2em;
+    }
+
+    .inline-img {
+        margin: 28px 0;
+    }
+
+    .inline-img img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== TAGS ===== */
+    .article-tags {
+        margin-bottom: 36px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .article-tags h4 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 12px;
+    }
+
+    .tag-pill {
+        display: inline-block;
+        background: #f3f4f6;
+        color: #374151;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin: 0 4px 6px 0;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .tag-pill:hover {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    /* ===== RELATED ===== */
+    .related-section {
+        margin-bottom: 44px;
+    }
+
+    .related-section h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #0f172a;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 14px;
+    }
+
+    .related-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        text-decoration: none;
+        transition: box-shadow 0.2s, transform 0.2s;
+        display: block;
+    }
+
+    .related-card:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+        transform: translateY(-2px);
+    }
+
+    .related-card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .related-card-body {
+        padding: 12px;
+    }
+
+    .related-card-body h4 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.4;
+        margin-bottom: 6px;
+    }
+
+    .related-card-body span {
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+    /* ===== COMMENTS ===== */
+    .comments-section h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .comments-section h3 span {
+        font-size: 13px;
+        font-weight: 500;
+        color: #9ca3af;
+    }
+
+    .comment-card {
+        background: #fafafa;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    .comment-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .comment-head img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e5e7eb;
+        flex-shrink: 0;
+    }
+
+    .comment-head strong {
+        font-size: 13px;
+        color: #0f172a;
+        display: block;
+    }
+
+    .comment-head time {
+        font-size: 11px;
+        color: #9ca3af;
+    }
+
+    .comment-rating {
+        margin-left: auto;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 20px;
+        flex-shrink: 0;
+    }
+
+    .comment-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #374151;
+        margin: 0;
+    }
+
+    /* COMMENT FORM */
+    .comment-form-box {
+        background: #fff;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 24px;
+        margin-top: 20px;
+    }
+
+    .comment-form-box h4 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #0f172a;
+    }
+
+    .cf-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .cf-select,
+    .cf-textarea {
+        width: 100%;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 14px;
+        color: #0f172a;
+        outline: none;
+        transition: border-color 0.2s;
+        font-family: inherit;
+        background: #fafafa;
+        margin-bottom: 16px;
+    }
+
+    .cf-select:focus,
+    .cf-textarea:focus {
+        border-color: var(--accent);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.07);
+    }
+
+    .cf-select {
+        max-width: 180px;
+    }
+
+    .cf-textarea {
+        resize: vertical;
+        min-height: 110px;
+    }
+
+    .cf-submit {
+        background: #0f172a;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s, transform 0.15s;
+    }
+
+    .cf-submit:hover {
+        background: var(--accent);
+        transform: translateY(-1px);
+    }
+
+    .login-note {
+        background: var(--accent-light);
+        border: 1px solid rgba(15, 118, 110, 0.15);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-top: 16px;
+    }
+
+    .login-note p {
+        font-size: 14px;
+        color: #374151;
+        margin-bottom: 12px;
+    }
+
+    .login-note a {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 22px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: opacity 0.2s;
+    }
+
+    .login-note a:hover {
+        opacity: 0.85;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-widget {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .widget-head {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .widget-cat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        border-bottom: 1px solid #f3f4f6;
+        text-decoration: none;
+        font-size: 13px;
+        color: #374151;
+        transition: background 0.15s;
+    }
+
+    .widget-cat-item:last-child {
+        border-bottom: none;
+    }
+
+    .widget-cat-item:hover {
+        background: #f9fafb;
+        color: var(--accent);
+    }
+
+    .widget-cat-item span {
+        font-size: 11px;
+        color: #9ca3af;
+    }
+
+    .widget-tags {
+        padding: 14px 16px;
+    }
+
+    @media (max-width: 500px) {
+        .article-main-title {
+            font-size: 1.4rem;
+        }
+
+        .related-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== ARTICLE HEADER ===== -->
+<div class="article-header">
+
+    {% if article.category %}
+    <a href="{% url 'categories' article.category.slug %}" class="article-category-pill">
+        {{ article.category.name }}
+    </a>
+    {% endif %}
+
+    <h1 class="article-main-title">{{ article.title }}</h1>
+
+    <!-- META -->
+    <div class="article-meta-row">
+        <span>📅 {{ article.published_at|date:"d F Y" }}</span>
+        <span>⏱ {{ article.reading_time|default:5 }} min</span>
+        <span>👁 {{ article.views|default:0 }}</span>
+        <span class="rating-badge">
+            ⭐ {{ article.average_rate|default:"—" }}
+            <small style="font-weight:400">({{ article.rate_count|default:0 }})</small>
+        </span>
+    </div>
+
+    <!-- AUTHOR -->
+    <div class="author-row">
+        <img src="{% if article.author.profile_image %}{{ article.author.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+            alt="{{ article.author.get_full_name }}">
+        <div>
+            <strong>{{ article.author.get_full_name|default:"Admin" }}</strong>
+            {% if article.author.bio %}
+            <span>{{ article.author.bio|truncatechars:80 }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== HERO IMAGE ===== -->
+{% if article.image %}
+<div class="article-hero-img">
+    <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+</div>
+{% endif %}
+
+<!-- ===== LAYOUT ===== -->
+<div class="article-layout">
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- PROSE -->
+        <div class="prose">
+            {% if article.description %}
+            {{ article.description|linebreaks }}
+            {% endif %}
+
+            {% if article.image_2 %}
+            <div class="inline-img">
+                <img src="{{ article.image_2.url }}" alt="{{ article.title }}" loading="lazy">
+            </div>
+            {% endif %}
+
+            {% if article.description_2 %}
+            {{ article.description_2|linebreaks }}
+            {% endif %}
+        </div>
+
+        <!-- TEGLAR -->
+        {% if article.tags.all %}
+        <div class="article-tags">
+            <h4>Teglar</h4>
+            {% for tag in article.tags.all %}
+            <a href="{% url 'articles' %}?tag={{ tag.slug }}" class="tag-pill">
+                #{{ tag.name }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- RELATED -->
+        {% if related_articles %}
+        <div class="related-section">
+            <h3>Tavsiya etilgan maqolalar</h3>
+            <div class="related-grid">
+                {% for ra in related_articles %}
+                <a href="{{ ra.get_absolute_url }}" class="related-card">
+                    {% if ra.image %}
+                    <img src="{{ ra.image.url }}" alt="{{ ra.title }}">
+                    {% endif %}
+                    <div class="related-card-body">
+                        <h4>{{ ra.title }}</h4>
+                        <span>👁 {{ ra.views|default:0 }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- SHARHLAR -->
+        <div class="comments-section" id="comments">
+            <h3>
+                Sharhlar
+                <span>({{ article.comment_count|default:0 }})</span>
+            </h3>
+
+            <!-- LIST -->
+            {% for comment in comments %}
+            <div class="comment-card">
+                <div class="comment-head">
+                    {% if comment.user.profile_image %}
+                    <img src="{{ comment.user.profile_image.url }}" alt="{{ comment.user.get_full_name }}">
+                    {% endif %}
+                    <div>
+                        <strong>{{ comment.user.get_full_name }}</strong>
+                        <time>{{ comment.created_at|date:"d.m.Y H:i" }}</time>
+                    </div>
+                    {% if comment.rate %}
+                    <span class="comment-rating">⭐ {{ comment.rate }}</span>
+                    {% endif %}
+                </div>
+                <p class="comment-text">{{ comment.comment|linebreaks }}</p>
+            </div>
+            {% empty %}
+            <p style="font-size:14px; color:#9ca3af; padding:12px 0">
+                Hozircha sharhlar yo'q. Birinchi bo'lib fikr qoldiring.
+            </p>
+            {% endfor %}
+
+            <!-- FORM -->
+            {% if user.is_authenticated %}
+            <div class="comment-form-box">
+                <h4>Fikr qoldiring</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <label class="cf-label">Baholash</label>
+                    <select name="rate" class="cf-select">
+                        <option value="5">⭐ 5 — A'lo</option>
+                        <option value="4">⭐ 4 — Yaxshi</option>
+                        <option value="3">⭐ 3 — O'rtacha</option>
+                        <option value="2">⭐ 2 — Yomon</option>
+                        <option value="1">⭐ 1 — Juda yomon</option>
+                    </select>
+                    <label class="cf-label">Sharh</label>
+                    <textarea name="comment" class="cf-textarea" placeholder="Fikringizni yozing..."
+                        required></textarea>
+                    <button type="submit" class="cf-submit">Yuborish →</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="login-note">
+                <p>Sharh qoldirish uchun tizimga kirish kerak.</p>
+                <a href="{% url 'login' %}">Kirish</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+
+        <!-- KATEGORIYALAR -->
+        <div class="sidebar-widget">
+            <div class="widget-head">Kategoriyalar</div>
+            {% for cat in categories %}
+            <a href="{% url 'categories' cat.slug %}" class="widget-cat-item">
+                {{ cat.name }}
+                <span>{{ cat.article_category.count }}</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- TEGLAR -->
+        <div class="sidebar-widget">
+            <div class="widget-head">Teglar</div>
+            <div class="widget-tags">
+                {% for tag in tags %}
+                <a href="{% url 'articles' %}?tag={{ tag.slug }}" class="tag-pill">
+                    #{{ tag.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+    </aside>
+
+</div>
+
+{% endblock %}

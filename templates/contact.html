@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Aloqa | iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="py-5 text-center border-bottom mb-5">
+    <h1 class="fw-bold mb-2" style="font-size:clamp(1.6rem,4vw,2.2rem)">
+        Biz bilan bog'laning
+    </h1>
+    <p class="text-muted mx-auto mb-0" style="font-size:15px; max-width:480px; line-height:1.7">
+        Savol, taklif yoki hamkorlik bo'yicha yozing — imkon qadar tez javob beramiz.
+    </p>
+</div>
+
+<!-- LAYOUT -->
+<div class="row g-4 pb-5">
+
+    <!-- ===== ALOQA MA'LUMOTLARI ===== -->
+    <div class="col-12 col-lg-4">
+        <h2 class="fw-bold mb-4" style="font-size:17px">Aloqa ma'lumotlari</h2>
+
+        <div class="d-flex flex-column gap-3">
+
+            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
+                <span style="font-size:20px">👤</span>
+                <div>
+                    <strong style="font-size:14px; display:block">Azizbek Akbaraliyev</strong>
+                    <span class="text-muted" style="font-size:13px">Loyiha asoschisi</span>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
+                <span style="font-size:20px">✉️</span>
+                <div>
+                    <strong style="font-size:14px; display:block">Email</strong>
+                    <a href="mailto:iqtisodiybilim@gmail.com"
+                        style="font-size:13px; color:var(--accent); text-decoration:none; word-break:break-all">
+                        iqtisodiybilim@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
+                <span style="font-size:20px">📱</span>
+                <div>
+                    <strong style="font-size:14px; display:block">Telegram</strong>
+                    <a href="https://t.me/Aziz_08_09_2007" target="_blank"
+                        style="font-size:13px; color:var(--accent); text-decoration:none">
+                        @Aziz_08_09_2007
+                    </a>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
+                <span style="font-size:20px">☎️</span>
+                <div>
+                    <strong style="font-size:14px; display:block">Telefon</strong>
+                    <a href="tel:+998901234567" style="font-size:13px; color:var(--accent); text-decoration:none">
+                        +998 90 123 45 67
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FORM ===== -->
+    <div class="col-12 col-lg-8">
+        <div class="border rounded-3 p-4 p-md-5 bg-white shadow-sm">
+
+            <h2 class="fw-bold mb-4" style="font-size:17px">Xabar yuborish</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- ISM FAMILIYA + EMAIL -->
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6">
+                        <label for="full_name" class="form-label" style="font-size:14px">Ism-familiya</label>
+                        <input type="text" id="full_name" name="full_name" class="form-control"
+                            placeholder="Ismingiz va familiyangiz"
+                            style="border-radius:8px; padding:10px 14px; font-size:14px" required>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label for="email" class="form-label" style="font-size:14px">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="example@email.com"
+                            style="border-radius:8px; padding:10px 14px; font-size:14px" required>
+                    </div>
+                </div>
+
+                <!-- XABAR -->
+                <div class="mb-4">
+                    <label for="message" class="form-label" style="font-size:14px">Xabar</label>
+                    <textarea id="message" name="message" rows="6" class="form-control"
+                        placeholder="Fikringiz yoki savolingizni yozing..."
+                        style="border-radius:8px; padding:10px 14px; font-size:14px; resize:vertical"
+                        required></textarea>
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit" class="btn text-white fw-600"
+                    style="background:var(--accent); border-radius:8px; padding:11px 28px; font-size:15px">
+                    Xabar yuborish →
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Emailni o'zgartirish | iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    .settings-wrapper {
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .settings-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        background: #fff;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .settings-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        border: 1px solid var(--border);
+    }
+
+    .form-control:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.1);
+    }
+
+    .form-text {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .btn-primary-custom {
+        background: var(--accent);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .btn-primary-custom:hover {
+        background: #0d5f59;
+    }
+
+    .btn-ghost {
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+        color: var(--text);
+        background: #f9fafb;
+    }
+
+    .info-box {
+        margin-top: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        background: #f9fafb;
+    }
+
+    .info-box h6 {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .info-box ul {
+        padding-left: 18px;
+        margin: 0;
+    }
+
+    .info-box li {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+    @media (max-width: 576px) {
+        .settings-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container settings-wrapper">
+
+        <div class="settings-card">
+
+            <!-- Header -->
+            <div class="mb-3">
+                <h1 class="settings-title">Emailni o'zgartirish</h1>
+                <p class="settings-subtitle">
+                    Joriy email: <strong>{{ request.user.email }}</strong>
+                </p>
+            </div>
+
+            <!-- Form -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Yangi email manzil</label>
+                    <input type="email" name="email" id="email" class="form-control"
+                        placeholder="example@yangiemail.com" required>
+                </div>
+
+                <div class="form-text mb-4">
+                    Yangi email manzilga tasdiqlash havolasi yuboriladi.
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary-custom">
+                        Saqlash
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="btn btn-ghost">
+                        Bekor qilish
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Info -->
+        <div class="info-box">
+            <h6>Eslatma</h6>
+            <ul>
+                <li>Email o'zgartirilgandan keyin eski email orqali kirish ishlamaydi.</li>
+                <li>Yangi email tasdiqlanmaguncha hisobingiz faol bo'lib turadi.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

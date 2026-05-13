@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Biz haqimizda | iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<div class="text-center py-5 border-bottom mb-5">
+    <span class="d-inline-block px-3 py-1 rounded-pill mb-3"
+        style="background:var(--accent-light); color:var(--accent); font-size:12px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase">
+        Biz haqimizda
+    </span>
+    <h1 class="fw-bold mb-3" style="font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.2">
+        Iqtisodiy bilimlarni
+        <span style="color:var(--accent)">har kim uchun</span>
+        sodda qilamiz
+    </h1>
+    <p class="text-muted mx-auto mb-0" style="font-size:15px; max-width:520px; line-height:1.7">
+        Maqsadimiz — iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish.
+    </p>
+</div>
+
+<!-- ===== HIKOYAMIZ ===== -->
+<section class="mb-5">
+    <h2 class="fw-bold mb-4" style="font-size:20px">Bizning hikoyamiz</h2>
+
+    <div class="row g-4 align-items-start">
+
+        <!-- MATN -->
+        <div class="col-12 col-lg-7">
+            <p style="font-size:15px; line-height:1.8; color:#374151">
+                <strong>iqtisodiybilim.uz</strong> 2025-yilda tashkil etilgan bo'lib, O'zbekistonda iqtisodiy
+                savodxonlikni oshirishga qaratilgan mustaqil platformadir.
+            </p>
+            <p style="font-size:15px; line-height:1.8; color:#374151">
+                Biz murakkab iqtisodiy tushunchalarni sodda misollar va real hayotiy vaziyatlar orqali
+                tushuntiramiz. Maqsad — bilimni faqat o'qish emas, balki amalda qo'llash.
+            </p>
+            <p style="font-size:15px; line-height:1.8; color:#374151">
+                Platformamiz doimiy ravishda yangilanib boradi va foydalanuvchilarga eng so'nggi iqtisodiy
+                tahlillar hamda amaliy bilimlarni yetkazishga intiladi.
+            </p>
+        </div>
+
+        <!-- STATISTIKA -->
+        <div class="col-12 col-lg-5">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="border rounded-3 p-3 text-center bg-white shadow-sm">
+                        <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">2025</strong>
+                        <span class="text-muted" style="font-size:13px">Tashkil etilgan</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="border rounded-3 p-3 text-center bg-white shadow-sm">
+                        <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">150+</strong>
+                        <span class="text-muted" style="font-size:13px">Maqolalar</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="border rounded-3 p-3 text-center bg-white shadow-sm">
+                        <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">12K+</strong>
+                        <span class="text-muted" style="font-size:13px">O'quvchilar</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="border rounded-3 p-3 text-center bg-white shadow-sm">
+                        <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">98%</strong>
+                        <span class="text-muted" style="font-size:13px">Foydali deb topilgan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<hr style="border-color:#e5e7eb" class="mb-5">
+
+<!-- ===== JAMOA ===== -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-1" style="font-size:20px">Jamoamiz</h2>
+        <p class="text-muted mb-0" style="font-size:14px">Platforma ortidagi mutaxassislar</p>
+    </div>
+
+    <div class="row g-3 justify-content-center">
+        {% for member in agents %}
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+            <article class="text-center border rounded-3 p-3 bg-white shadow-sm h-100">
+                <img src="{{ member.image.url }}" alt="{{ member.full_name }}" class="rounded-circle mb-2"
+                    loading="lazy"
+                    style="width:64px; height:64px; object-fit:cover; border:2px solid var(--accent-light)">
+                <h3 class="fw-bold mb-0" style="font-size:14px">{{ member.full_name }}</h3>
+                <p class="text-muted mb-0" style="font-size:12px">{{ member.job }}</p>
+            </article>
+        </div>
+        {% empty %}
+        <p class="text-muted" style="font-size:14px">Hozircha jamoa a'zolari mavjud emas.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<hr style="border-color:#e5e7eb" class="mb-5">
+
+<!-- ===== VAZIFAMIZ ===== -->
+<section class="mb-5">
+    <h2 class="fw-bold text-center mb-4" style="font-size:20px">Bizning vazifamiz</h2>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-4 bg-white shadow-sm h-100">
+                <div class="mb-3" style="font-size:32px">📘</div>
+                <h3 class="fw-bold mb-2" style="font-size:16px">Sodda tushuntirish</h3>
+                <p class="text-muted mb-0" style="font-size:14px; line-height:1.7">
+                    Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-4 bg-white shadow-sm h-100">
+                <div class="mb-3" style="font-size:32px">🎯</div>
+                <h3 class="fw-bold mb-2" style="font-size:16px">Amaliy foyda</h3>
+                <p class="text-muted mb-0" style="font-size:14px; line-height:1.7">
+                    O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-4 bg-white shadow-sm h-100">
+                <div class="mb-3" style="font-size:32px">🤝</div>
+                <h3 class="fw-bold mb-2" style="font-size:16px">Ishonch</h3>
+                <p class="text-muted mb-0" style="font-size:14px; line-height:1.7">
+                    Ochiq, to'g'ri va ishonchli kontent yaratamiz.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

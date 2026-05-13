@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}404 — Sahifa topilmadi | iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+
+<section class="text-center py-5" role="alert" aria-labelledby="error-heading">
+
+    <!-- BREADCRUMB -->
+    <nav class="mb-4" aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center mb-0" style="font-size:13px">
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}" style="color:var(--accent); text-decoration:none">🏠 Bosh sahifa</a>
+            </li>
+            <li class="breadcrumb-item active text-muted">404</li>
+        </ol>
+    </nav>
+
+    <!-- 404 RAQAM -->
+    <div class="position-relative d-inline-block mb-2">
+        <span id="error-heading"
+            style="font-size:clamp(6rem,20vw,10rem); font-weight:800; color:#f1f5f9; line-height:1; user-select:none">
+            404
+        </span>
+        <span class="position-absolute top-50 start-50 translate-middle"
+            style="font-size:clamp(4rem,14vw,7rem); font-weight:800; color:#0f172a; line-height:1; white-space:nowrap">
+            404
+        </span>
+    </div>
+
+    <!-- ICON -->
+    <div class="mb-3" style="font-size:48px">🔍</div>
+    <p class="text-muted mb-1" style="font-size:14px">Yo'qolib qoldingiz shekilli 😅</p>
+
+    <!-- TITLE -->
+    <h1 class="fw-bold mb-3" style="font-size:clamp(1.4rem,4vw,2rem)">Sahifa topilmadi</h1>
+
+    <!-- DESCRIPTION -->
+    <p class="text-muted mx-auto mb-4" style="font-size:15px; max-width:440px; line-height:1.7">
+        Siz izlayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.
+        Balki URL noto'g'ri yozilgandir 🤔
+    </p>
+
+    <!-- BUTTONS -->
+    <div class="d-flex justify-content-center gap-3 flex-wrap mb-5">
+        <a href="{% url 'home' %}" class="btn text-white px-4 py-2"
+            style="background:var(--accent); border-radius:8px; font-size:15px">
+            ← Bosh sahifaga qaytish
+        </a>
+        <a href="{% url 'articles' %}" class="btn px-4 py-2"
+            style="border:1px solid #e5e7eb; border-radius:8px; font-size:15px; color:#374151">
+            📚 Maqolalarni ko'rish
+        </a>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="mx-auto mb-4" style="max-width:440px">
+        <p class="text-muted mb-2" style="font-size:14px">Yoki kerakli narsani shu yerda qidiring:</p>
+        <form action="{% url 'articles' %}" method="get" role="search">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Masalan: investitsiya, biznes..."
+                    aria-label="Qidirish" autocomplete="off"
+                    style="border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px">
+                <button type="submit" class="btn text-white"
+                    style="background:var(--accent); border-radius:0 8px 8px 0; padding:10px 18px">
+                    🔍
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div>
+        <p class="text-muted mb-2" style="font-size:14px">Quyidagilar sizga foydali bo'lishi mumkin:</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'about' %}" style="font-size:14px; color:var(--accent); text-decoration:none">
+                Biz haqimizda
+            </a>
+            <a href="{% url 'contact' %}" style="font-size:14px; color:var(--accent); text-decoration:none">
+                Aloqa
+            </a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
