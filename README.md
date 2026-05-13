@@ -1,0 +1,2 @@
+# iqtisodiybilim
+iqtisodiybilim
