@@ -1,24 +1,21 @@
-from django.shortcuts import render, redirect
-from django.views import View
-from .models import Contact
+from django.views.generic import FormView
+from django.urls import reverse_lazy
 from django.contrib import messages
+from .forms import ContactForm
 
 
-class ContactView(View):
-    def get(self, request):
-        return render(request, 'contact.html')
-    
-    def post(self, request):
-        full_name = request.POST.get('full_name')
-        email = request.POST.get('email')
-        message = request.POST.get('message')
+class ContactView(FormView):
+    template_name = 'contact.html'
+    form_class = ContactForm
+    success_url = reverse_lazy('contact:contact')
 
-        if not all([full_name, email, message]):
-            messages.error(request, "Xabar yuborishdan oldin barcha kerakli maydonlarni to'ldiring")
-            return redirect('contact')
+    def form_valid(self, form):
+        form.save()
+        messages.success(
+            self.request, 'Sizning xabaringiz muvaffaqiyatli yuborildi!')
+        return super().form_valid(form)
 
-        Contact.objects.create(full_name=full_name, email=email, message=message)
-
-        messages.success(request, "Xabaringiz muvaffaqiyatli yuborildi. Biz sizga imkon qadar tezroq javob beramiz")
-
-        return redirect('contact')
+    def form_invalid(self, form):
+        messages.error(
+            self.request, "Xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.")
+        return super().form_invalid(form)

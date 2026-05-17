@@ -190,7 +190,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
-                            href="{% url 'contact' %}">Aloqa</a>
+                            href="{% url 'contact:contact' %}">Aloqa</a>
                     </li>
                 </ul>
 
@@ -240,7 +240,7 @@
     <!-- FOOTER -->
     <footer class="text-center">
         <div class="container" style="max-width: 1100px;">
-            <p class="mb-0">&copy; {{ current_year }} iqtisodiybilim.uz</p>
+            <p class="mb-0">&copy; {% now 'Y' %}. iqtisodiybilim.uz</p>
         </div>
     </footer>
 

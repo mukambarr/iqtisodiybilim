@@ -48,9 +48,9 @@
                 <span style="font-size:20px">📱</span>
                 <div>
                     <strong style="font-size:14px; display:block">Telegram</strong>
-                    <a href="https://t.me/Aziz_08_09_2007" target="_blank"
+                    <a href="https://t.me/username" target="_blank"
                         style="font-size:13px; color:var(--accent); text-decoration:none">
-                        @Aziz_08_09_2007
+                        @username
                     </a>
                 </div>
             </div>
@@ -74,31 +74,25 @@
 
             <h2 class="fw-bold mb-4" style="font-size:17px">Xabar yuborish</h2>
 
-            <form method="POST">
+            <form method="POST" id="contactForm">
                 {% csrf_token %}
 
                 <!-- ISM FAMILIYA + EMAIL -->
                 <div class="row g-3 mb-3">
                     <div class="col-12 col-sm-6">
-                        <label for="full_name" class="form-label" style="font-size:14px">Ism-familiya</label>
-                        <input type="text" id="full_name" name="full_name" class="form-control"
-                            placeholder="Ismingiz va familiyangiz"
-                            style="border-radius:8px; padding:10px 14px; font-size:14px" required>
+                        <label>Ism-familiya</label>
+                        {{ form.full_name }}
                     </div>
                     <div class="col-12 col-sm-6">
-                        <label for="email" class="form-label" style="font-size:14px">Email</label>
-                        <input type="email" id="email" name="email" class="form-control" placeholder="example@email.com"
-                            style="border-radius:8px; padding:10px 14px; font-size:14px" required>
+                        <label>Email</label>
+                        {{ form.email }}
                     </div>
                 </div>
 
                 <!-- XABAR -->
                 <div class="mb-4">
-                    <label for="message" class="form-label" style="font-size:14px">Xabar</label>
-                    <textarea id="message" name="message" rows="6" class="form-control"
-                        placeholder="Fikringiz yoki savolingizni yozing..."
-                        style="border-radius:8px; padding:10px 14px; font-size:14px; resize:vertical"
-                        required></textarea>
+                    <label>Xabar</label>
+                    {{ form.message }}
                 </div>
 
                 <!-- SUBMIT -->
@@ -112,5 +106,41 @@
     </div>
 
 </div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    const form = document.getElementById('contactForm');
+
+    const fields = ['full_name', 'email', 'message'];
+
+    // LOAD (page ochilganda)
+    window.addEventListener('load', () => {
+        fields.forEach(field => {
+            const value = localStorage.getItem(field);
+            if (value) {
+                document.getElementsByName(field)[0].value = value;
+            }
+        });
+    });
+
+    // SAVE (yozayotganda)
+    fields.forEach(field => {
+        const input = document.getElementsByName(field)[0];
+
+        input.addEventListener('input', () => {
+            localStorage.setItem(field, input.value);
+        });
+    });
+
+    // CLEAR (submit bo‘lganda)
+    form.addEventListener('submit', () => {
+        fields.forEach(field => {
+            localStorage.removeItem(field);
+        });
+    });
+</script>
 
 {% endblock %}
