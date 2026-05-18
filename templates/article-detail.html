@@ -482,7 +482,7 @@
 <div class="article-header">
 
     {% if article.category %}
-    <a href="{% url 'categories' article.category.slug %}" class="article-category-pill">
+    <a href="{% url 'category:categories' article.category.slug %}" class="article-category-pill">
         {{ article.category.name }}
     </a>
     {% endif %}
@@ -549,7 +549,7 @@
         <div class="article-tags">
             <h4>Teglar</h4>
             {% for tag in article.tags.all %}
-            <a href="{% url 'articles' %}?tag={{ tag.slug }}" class="tag-pill">
+            <a href="{% url 'article:articles' %}?tag={{ tag.slug }}" class="tag-pill">
                 #{{ tag.name }}
             </a>
             {% endfor %}
@@ -625,7 +625,7 @@
             {% else %}
             <div class="login-note">
                 <p>Sharh qoldirish uchun tizimga kirish kerak.</p>
-                <a href="{% url 'login' %}">Kirish</a>
+                <a href="{% url 'user:login' %}">Kirish</a>
             </div>
             {% endif %}
 
@@ -639,7 +639,7 @@
         <div class="sidebar-widget">
             <div class="widget-head">Kategoriyalar</div>
             {% for cat in categories %}
-            <a href="{% url 'categories' cat.slug %}" class="widget-cat-item">
+            <a href="{% url 'category:categories' cat.slug %}" class="widget-cat-item">
                 {{ cat.name }}
                 <span>{{ cat.article_category.count }}</span>
             </a>
@@ -651,7 +651,7 @@
             <div class="widget-head">Teglar</div>
             <div class="widget-tags">
                 {% for tag in tags %}
-                <a href="{% url 'articles' %}?tag={{ tag.slug }}" class="tag-pill">
+                <a href="{% url 'article:articles' %}?tag={{ tag.slug }}" class="tag-pill">
                     #{{ tag.name }}
                 </a>
                 {% endfor %}

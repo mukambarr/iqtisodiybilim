@@ -7,6 +7,8 @@ from .views import (
     AboutPageView,
 )
 
+app_name = 'article'
+
 
 urlpatterns = [
     path('article-detail/<slug:slug>/',

@@ -31,22 +31,22 @@
 
         <!-- NAV MENU -->
         <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-            <a href="{% url 'change-profile' %}"
+            <a href="{% url 'user:change-profile' %}"
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
                 style="font-size:14px; color:#0f172a; background:var(--accent-light); font-weight:600">
                 👤 Profilni tahrirlash
             </a>
-            <a href="{% url 'change-email' %}"
+            <a href="{% url 'user:change-email' %}"
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
                 style="font-size:14px; color:#374151">
                 ✉️ Emailni o'zgartirish
             </a>
-            <a href="{% url 'change-password' %}"
+            <a href="{% url 'user:change-password' %}"
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
                 style="font-size:14px; color:#374151">
                 🔑 Parolni o'zgartirish
             </a>
-            <form method="post" action="{% url 'delete-account' %}" style="margin:0;">
+            <form method="post" action="{% url 'user:delete-account' %}" style="margin:0;">
                 {% csrf_token %}
 
                 <button type="submit"
@@ -55,7 +55,7 @@
                     🗑️ Hisobni o'chirish
                 </button>
             </form>
-            <form method="post" action="{% url 'logout' %}" style="margin:0;">
+            <form method="post" action="{% url 'user:logout' %}" style="margin:0;">
                 {% csrf_token %}
                 <button type="submit" class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none"
                     style="font-size:14px; color:#6b7280; background:none; border:none; width:100%; text-align:left;">

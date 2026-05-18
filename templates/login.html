@@ -58,7 +58,7 @@
             <!-- FOOTER -->
             <p class="text-center text-muted mt-4 mb-0" style="font-size:14px">
                 Hisobingiz yo'qmi?
-                <a href="{% url 'register' %}" style="color:var(--accent); text-decoration:none; font-weight:600">
+                <a href="{% url 'user:register' %}" style="color:var(--accent); text-decoration:none; font-weight:600">
                     Ro'yxatdan o'ting
                 </a>
             </p>
@@ -99,7 +99,7 @@
             const element = document.getElementById(id);
             if (!element) return;
 
-            const savedValue = localStorage.getItem('login_' + id); // Register bilan chalkashmaslik uchun prefiks qo'shildi
+            const savedValue = localStorage.getItem('login_' + id); //  bilan chalkashmaslik uchun prefiks qo'shildi
             if (savedValue !== null) {
                 if (element.type === 'checkbox') {
                     element.checked = savedValue === 'true';

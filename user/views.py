@@ -27,7 +27,7 @@ User = get_user_model()
 class RegisterView(FormView):
     template_name = 'register.html'
     form_class = RegisterForm
-    success_url = reverse_lazy('dashboard')
+    success_url = reverse_lazy('user:dashboard')
 
     def form_valid(self, form):
         user = form.save(commit=False)
@@ -56,11 +56,12 @@ class RegisterView(FormView):
 class LoginView(FormView):
     template_name = "login.html"
     form_class = LoginForm
+    url = reverse_lazy("user:dashboard")
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             messages.info(request, "Siz allaqachon tizimga kirgansiz!")
-            return redirect("dashboard")
+            return redirect(self.url)
         return super().dispatch(request, *args, **kwargs)
 
     def get_form_kwargs(self):
@@ -81,7 +82,7 @@ class LoginView(FormView):
             self.request,
             "Kirish muvaffaqiyatli! qaytib kelganingizdan xursandmiz"
         )
-        return redirect("dashboard")
+        return redirect(self.url)
 
     def form_invalid(self, form):
         messages.error(
@@ -93,11 +94,11 @@ class LoginView(FormView):
 
 class ProfileView(LoginRequiredMixin, TemplateView):
     template_name = "dashboard.html"
-    login_url = "login"
+    login_url = reverse_lazy("user:login")
 
 
 class CustomLogoutView(LogoutView):
-    next_page = reverse_lazy("home")
+    next_page = reverse_lazy("article:home")
 
     def dispatch(self, request, *args, **kwargs):
         messages.success(request, "Siz tizimdan muvaffaqiyatli chiqdingiz")
@@ -105,7 +106,7 @@ class CustomLogoutView(LogoutView):
 
 
 class DeleteAccountView(LoginRequiredMixin, View):
-    login_url = 'login'
+    login_url = reverse_lazy("user:login")
 
     def get(self, request):
         # render confirmation page
@@ -117,14 +118,14 @@ class DeleteAccountView(LoginRequiredMixin, View):
         user.delete()
         messages.success(
             request, "Sizning hisobingiz muvaffaqiyatli o'chirildi")
-        return redirect('home')
+        return redirect('article:home')
 
 
 class ChangeProfileView(LoginRequiredMixin, UpdateView):
     template_name = "change_profile.html"
     form_class = ChangeProfileForm
-    success_url = reverse_lazy("dashboard")
-    login_url = "login"
+    success_url = reverse_lazy("user:dashboard")
+    login_url = reverse_lazy("user:login")
 
     def get_object(self):
         return self.request.user
@@ -141,8 +142,8 @@ class ChangeProfileView(LoginRequiredMixin, UpdateView):
 class ChangeEmailView(LoginRequiredMixin, FormView):
     template_name = "change_email.html"
     form_class = ChangeEmailForm
-    success_url = reverse_lazy("dashboard")
-    login_url = "login"
+    success_url = reverse_lazy("user:dashboard")
+    login_url = reverse_lazy("user:login")
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -167,8 +168,8 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
 class ChangePasswordView(LoginRequiredMixin, FormView):
     template_name = "change_password.html"
     form_class = ChangePasswordForm
-    success_url = reverse_lazy("dashboard")
-    login_url = "login"
+    success_url = reverse_lazy("user:dashboard")
+    login_url = reverse_lazy("user:login")
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()

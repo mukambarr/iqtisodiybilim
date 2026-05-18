@@ -384,7 +384,7 @@
             Har kuni yangi tahlillar.
         </p>
 
-        <form method="get" action="{% url 'articles' %}" role="search">
+        <form method="get" action="{% url 'article:articles' %}" role="search">
             <div class="hero-search-wrapper">
                 <input type="text" name="q" placeholder="Maqola yoki mavzu qidirish..."
                     value="{{ request.GET.q|default:'' }}" aria-label="Qidirish">
@@ -418,7 +418,7 @@
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="section-title">So'nggi maqolalar</h2>
-            <a href="{% url 'articles' %}" class="section-link">Barchasi →</a>
+            <a href="{% url 'article:articles' %}" class="section-link">Barchasi →</a>
         </div>
 
         <div class="row g-4">
@@ -549,7 +549,7 @@
                     <ul>
                         {% for cat in categories %}
                         <li>
-                            <a href="{% url 'categories' cat.slug %}">
+                            <a href="{% url 'category:categories' cat.slug %}">
                                 {{ cat.name }}
                                 <span>({{ cat.article_category.count }})</span>
                             </a>
@@ -583,7 +583,7 @@
     <div class="container" style="max-width:1100px">
         <h2>Moliyaviy savodxonlikni oshiring</h2>
         <p>Eng yaxshi maqolalarni o'qishni boshlang</p>
-        <a href="{% url 'articles' %}" class="btn-cta">Maqolalarni ko'rish</a>
+        <a href="{% url 'article:articles' %}" class="btn-cta">Maqolalarni ko'rish</a>
     </div>
 </section>
 

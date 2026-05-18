@@ -15,14 +15,14 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
-### hozir domain yoqligi uchun
+# hozir domain yoqligi uchun
 
 # SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # SECURE_SSL_REDIRECT = True
 
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'dashboard'
-LOGOUT_REDIRECT_URL = 'home'
+LOGIN_URL = 'user:login'
+LOGIN_REDIRECT_URL = 'user:dashboard'
+LOGOUT_REDIRECT_URL = 'article:home'
 
 INSTALLED_APPS = [
     'django.contrib.admin',

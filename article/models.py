@@ -39,7 +39,7 @@ class Article(models.Model):
         verbose_name_plural = 'Articles'
 
     def get_absolute_url(self, *args, **kwargs):
-        return reverse('article-detail', kwargs={'slug': self.slug})
+        return reverse('article:article-detail', kwargs={'slug': self.slug})
 
     @property
     def average_rate(self):

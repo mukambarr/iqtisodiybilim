@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import ListView
 
@@ -43,10 +44,12 @@ class ArticleDetailPage(View):
         })
 
     def post(self, request, slug):
+        url = reverse_lazy('user:login')
+
         if not request.user.is_authenticated:
             messages.info(
                 request, "Fikr qoldirish uchun tizimga kirishingiz kerak")
-            return redirect('login')
+            return redirect(url)
 
         article = get_object_or_404(Article, slug__exact=slug)
 
