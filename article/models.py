@@ -1,8 +1,9 @@
 from django.db import models
-from django.utils.text import slugify
-from django.urls import reverse
-from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db.models import Avg
+
+from django.urls import reverse
+
+from django.utils.text import slugify
 
 
 class Article(models.Model):
@@ -12,9 +13,12 @@ class Article(models.Model):
     image_2 = models.ImageField(upload_to='articles/', null=True, blank=True)
     description = models.TextField(null=True, blank=True)
     description_2 = models.TextField(null=True, blank=True)
-    author = models.ForeignKey('user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
-    category = models.ForeignKey('category.Category', on_delete=models.CASCADE, related_name='article_category')
-    tags = models.ManyToManyField('category.Tag', blank=True, related_name='article_tags')
+    author = models.ForeignKey(
+        'user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
+    category = models.ForeignKey(
+        'category.Category', on_delete=models.CASCADE, related_name='article_category')
+    tags = models.ManyToManyField(
+        'category.Tag', blank=True, related_name='article_tags')
     views = models.PositiveIntegerField(default=0)
     published_at = models.DateTimeField(null=True, blank=True)
     reading_time = models.PositiveSmallIntegerField(null=True, blank=True)
@@ -45,23 +49,27 @@ class Article(models.Model):
     @property
     def rate_count(self):
         return self.comment_article.count()
-    
+
     @property
     def comment_count(self):
         return self.comment_article.count()
 
 
+RATE_CHOICES = [
+    (5, "⭐ 5 — A'lo"),
+    (4, "⭐ 4 — Yaxshi"),
+    (3, "⭐ 3 — O'rtacha"),
+    (2, "⭐ 2 — Yomon"),
+    (1, "⭐ 1 — Juda yomon"),
+]
+
+
 class Comment(models.Model):
-    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name='comment_article')
-    user = models.ForeignKey('user.CustomUser', on_delete=models.SET_NULL, null=True, related_name='comment_user')
-    rate = models.PositiveSmallIntegerField(
-        validators=[
-            MinValueValidator(1),
-            MaxValueValidator(5),
-        ],
-        null=True,
-        blank=True
-    )
+    article = models.ForeignKey(
+        Article, on_delete=models.CASCADE, related_name='comment_article')
+    user = models.ForeignKey(
+        'user.CustomUser', on_delete=models.SET_NULL, null=True, related_name='comment_user')
+    rate = models.IntegerField(choices=RATE_CHOICES)
     comment = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -1,14 +1,19 @@
 from django.db import models
+
 from django.contrib.auth.models import AbstractUser
+
 from .managers import CustomUserManager
 
 
 class CustomUser(AbstractUser):
     username = None
     email = models.EmailField(unique=True)
+
     first_name = models.CharField(max_length=100, null=True, blank=True)
     last_name = models.CharField(max_length=100, null=True, blank=True)
-    profile_image = models.ImageField(upload_to='profile_images', null=True, blank=True)
+
+    profile_image = models.ImageField(
+        upload_to='profile_images', null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
 
     objects = CustomUserManager()
@@ -23,7 +28,7 @@ class CustomUser(AbstractUser):
     def __str__(self):
         if self.first_name and self.last_name:
             return f"{self.first_name} {self.last_name}"
-        return self.email
+        return f"{self.email}"
 
 
 class Agent(models.Model):
@@ -36,4 +41,4 @@ class Agent(models.Model):
         verbose_name_plural = 'Agents'
 
     def __str__(self):
-        return self.full_name
+        return f"{self.full_name} - {self.job}"

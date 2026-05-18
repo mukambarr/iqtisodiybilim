@@ -1,21 +1,29 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.views import View
-from .models import Category
+
 from article.models import Article
+from .models import Category
 
 
-class CategoryPage(View):
+class CategoryPageView(View):
     def get(self, request, slug):
-        category = get_object_or_404(Category, slug__exact=slug)
-        articles = Article.objects.filter(category=category).select_related('author', 'category').prefetch_related('tags')
-        latest_articles = Article.objects.order_by('-created_at')[:3].select_related('category', 'author').prefetch_related('tags')
-        popular_articles = Article.objects.order_by('-views')[:3].select_related('category', 'author').prefetch_related('tags')
+        category = get_object_or_404(Category, slug=slug)
+
+        base_articles = (
+            Article.objects
+            .select_related('category', 'author')
+            .prefetch_related('tags')
+        )
+
+        articles = base_articles.filter(category=category)
+        latest_articles = base_articles.order_by('-created_at')[:3]
+        popular_articles = base_articles.order_by('-views')[:3]
 
         context = {
-            'articles': articles,
             'category': category,
+            'articles': articles,
             'latest_articles': latest_articles,
             'popular_articles': popular_articles
         }
 
-        return render(request, 'categories.html', context=context)
+        return render(request, 'categories.html', context)

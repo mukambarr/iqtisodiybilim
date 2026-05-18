@@ -610,19 +610,15 @@
             {% if user.is_authenticated %}
             <div class="comment-form-box">
                 <h4>Fikr qoldiring</h4>
-                <form method="POST">
+                <form method="POST" id="commentForm">
                     {% csrf_token %}
+
                     <label class="cf-label">Baholash</label>
-                    <select name="rate" class="cf-select">
-                        <option value="5">⭐ 5 — A'lo</option>
-                        <option value="4">⭐ 4 — Yaxshi</option>
-                        <option value="3">⭐ 3 — O'rtacha</option>
-                        <option value="2">⭐ 2 — Yomon</option>
-                        <option value="1">⭐ 1 — Juda yomon</option>
-                    </select>
+                    {{ form.rate }}
+
                     <label class="cf-label">Sharh</label>
-                    <textarea name="comment" class="cf-textarea" placeholder="Fikringizni yozing..."
-                        required></textarea>
+                    {{ form.comment }}
+
                     <button type="submit" class="cf-submit">Yuborish →</button>
                 </form>
             </div>
@@ -666,4 +662,60 @@
 
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('commentForm');
+
+        // Django avtomatik yaratadigan name atributlari orqali elementlarni topamiz
+        const rateSelect = document.querySelector('select[name="rate"]');
+        const commentTextarea = document.querySelector('textarea[name="comment"]');
+
+        // Boshqa sahifalar bilan xotirada aralashib ketmasligi uchun unikal kalitlar (keys)
+        const storageKeys = {
+            rate: 'comment_rate_value',
+            comment: 'comment_text_value'
+        };
+
+        // ==========================================
+        // 1. LOCALSTORAGE'DAN QAYTA TIKLASH
+        // ==========================================
+
+        // Baholash (Select) qiymatini tiklash
+        if (rateSelect) {
+            const savedRate = localStorage.getItem(storageKeys.rate);
+            if (savedRate !== null) {
+                rateSelect.value = savedRate;
+            }
+            // Foydalanuvchi bahoni o'zgartirganda saqlash
+            rateSelect.addEventListener('change', () => {
+                localStorage.setItem(storageKeys.rate, rateSelect.value);
+            });
+        }
+
+        // Sharh matnini (Textarea) tiklash
+        if (commentTextarea) {
+            const savedComment = localStorage.getItem(storageKeys.comment);
+            if (savedComment !== null) {
+                commentTextarea.value = savedComment;
+            }
+            // Foydalanuvchi matn yozayotganda saqlash
+            commentTextarea.addEventListener('input', () => {
+                localStorage.setItem(storageKeys.comment, commentTextarea.value);
+            });
+        }
+
+        // ==========================================
+        // 2. FORMA YUBORILGANDA XOTIRANI TOZALASH
+        // ==========================================
+        if (form) {
+            form.addEventListener('submit', () => {
+                localStorage.removeItem(storageKeys.rate);
+                localStorage.removeItem(storageKeys.comment);
+            });
+        }
+    });
+</script>
 {% endblock %}

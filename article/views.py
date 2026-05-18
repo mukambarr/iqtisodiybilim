@@ -1,65 +1,122 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from django.views import View
-from .models import Article, Comment
-from user.models import Agent
-from django.utils import timezone
 from django.contrib import messages
 from django.db.models import F
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views import View
+from django.views.generic import ListView
+
+from user.models import Agent
+
+from .forms import CommentForm
+from .models import Article, Comment
 
 
 class ArticleDetailPage(View):
+
     def get(self, request, slug):
-        article = get_object_or_404(Article.objects.select_related('author', 'category').prefetch_related('tags'), slug__exact=slug)
-        related_articles = Article.objects.filter(category=article.category).exclude(id=article.id).select_related('category', 'author').prefetch_related('tags')[:5]
-        comments = Comment.objects.filter(article=article).select_related('user', 'article').order_by('-created_at')
+        article = get_object_or_404(
+            Article.objects.select_related('author', 'category')
+            .prefetch_related('tags'),
+            slug__exact=slug
+        )
+
+        related_articles = Article.objects.filter(
+            category=article.category
+        ).exclude(id=article.id)[:5]
+
+        comments = Comment.objects.filter(
+            article=article
+        ).select_related('user').order_by('-created_at')
+
+        form = CommentForm()
 
         Article.objects.filter(id=article.id).update(
             views=F('views') + 1,
             last_viewed_at=timezone.now()
         )
 
-        context = {
+        return render(request, 'article-detail.html', {
             'article': article,
             'related_articles': related_articles,
             'comments': comments,
-        }
+            'form': form,
+        })
 
-        return render(request, 'article-detail.html', context)
-    
     def post(self, request, slug):
         if not request.user.is_authenticated:
-            messages.info(request, "Fikr qoldirish uchun tizimga kirishingiz kerak")
+            messages.info(
+                request, "Fikr qoldirish uchun tizimga kirishingiz kerak")
             return redirect('login')
 
-        article = get_object_or_404(Article.objects.prefetch_related('tags').select_related('author', 'category'), slug__exact=slug)
+        article = get_object_or_404(Article, slug__exact=slug)
 
-        rate = request.POST.get('rate')
-        comment = request.POST.get('comment')
+        form = CommentForm(request.POST)
 
-        Comment.objects.create(article=article, user=request.user, comment=comment, rate=rate)
-        messages.success(request, "Fikringiz muvaffaqiyatli joylashtirildi")
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.user = request.user
+            comment.article = article
+            comment.save()
 
-        return redirect(article.get_absolute_url())
+            messages.success(
+                request, "Fikringiz muvaffaqiyatli joylashtirildi")
+            return redirect(article.get_absolute_url())
+
+        comments = Comment.objects.filter(
+            article=article).order_by('-created_at')
+
+        return render(request, 'article-detail.html', {
+            'article': article,
+            'comments': comments,
+            'form': form
+        })
+
 
 class ArticleListPage(View):
     def get(self, request):
-        query = request.GET.get('q', '')
-        tag = request.GET.get('tag', '')
-        articles = Article.objects.order_by('-created_at').select_related('category', 'author').prefetch_related('tags')
+        query = request.GET.get('q', '').strip()
+        tag = request.GET.get('tag', '').strip()
+
+        articles = (
+            Article.objects
+            .select_related('category', 'author')
+            .prefetch_related('tags')
+            .order_by('-created_at')
+        )
+
         if query:
-            articles = Article.objects.filter(title__icontains=query).order_by('-created_at').select_related('category', 'author').prefetch_related('tags')
+            articles = articles.filter(title__icontains=query)
+
         if tag:
-            articles = Article.objects.filter(tags__slug__exact=tag).order_by('-created_at').select_related('category', 'author').prefetch_related('tags')
+            articles = articles.filter(tags__slug__exact=tag)
+
         return render(request, 'articles.html', context={'articles': articles})
+
 
 class HomePage(View):
     def get(self, request):
-        latest = Article.objects.order_by('-created_at')[:3].select_related('category', 'author').prefetch_related('tags')
-        popular = Article.objects.order_by('-views')[:3].select_related('category', 'author').prefetch_related('tags')
-        context = {'latest': latest, 'popular': popular}
+        base_articles = (
+            Article.objects
+            .select_related('category', 'author')
+            .prefetch_related('tags')
+        )
+
+        latest_articles = base_articles.order_by('-created_at')[:3]
+
+        popular_articles = base_articles.order_by('-views')[:3]
+
+        context = {
+            'latest': latest_articles,
+            'popular': popular_articles
+        }
+
         return render(request, 'index.html', context)
 
-class AboutPage(View):
-    def get(self, request):
-        agents = Agent.objects.all()[:3]
-        return render(request, 'about.html', {"agents": agents})
+
+class AboutPageView(ListView):
+    model = Agent
+    template_name = "about.html"
+    context_object_name = "agents"
+
+    def get_queryset(self):
+        return Agent.objects.all()[:3]

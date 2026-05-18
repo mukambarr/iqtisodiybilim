@@ -1,11 +1,18 @@
 from django.contrib import admin
+
 from django.contrib.auth.admin import UserAdmin
-from .models import CustomUser, Agent
+
+from .models import (
+    CustomUser,
+    Agent,
+)
+
 
 admin.site.site_header = "iqtisodiybilim.uz Admin Dashboard"
 admin.site.site_title = "iqtisodiybilim.uz Admin Dashboard"
 admin.site.index_title = "Welcome to iqtisodiybilim.uz Admin Dashboard"
 admin.site.empty_value_display = "None"
+
 
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
@@ -64,6 +71,7 @@ class CustomUserAdmin(UserAdmin):
             'classes': ('wide',),
         }),
     )
+
 
 @admin.register(Agent)
 class AgentAdmin(admin.ModelAdmin):

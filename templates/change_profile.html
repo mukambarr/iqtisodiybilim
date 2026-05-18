@@ -5,6 +5,7 @@
 {% block title %}Profilni tahrirlash | iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
+<!-- Mavjud CSS uslublaringiz o'zgarishsiz qoladi -->
 <style>
     .settings-wrap {
         max-width: 680px;
@@ -12,7 +13,6 @@
         padding: 0 16px;
     }
 
-    /* PAGE TITLE */
     .settings-heading {
         margin-bottom: 32px;
     }
@@ -31,7 +31,6 @@
         margin: 0;
     }
 
-    /* CARD */
     .settings-card {
         background: #fff;
         border: 1px solid #e5e7eb;
@@ -40,7 +39,6 @@
         box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
     }
 
-    /* AVATAR SECTION */
     .avatar-section {
         background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
         padding: 32px;
@@ -138,16 +136,15 @@
         background: rgba(255, 255, 255, 0.25);
     }
 
+    /* INPUT FILE YASHIRISH KLASSI (Bunga Django formida class qo'shish kerak) */
     .avatar-file-input {
-        display: none;
+        display: none !important;
     }
 
-    /* FORM BODY */
     .form-body {
         padding: 32px;
     }
 
-    /* SECTION LABEL */
     .form-section-label {
         font-size: 11px;
         font-weight: 700;
@@ -159,7 +156,6 @@
         border-bottom: 1px solid #f3f4f6;
     }
 
-    /* FIELD */
     .field-group {
         margin-bottom: 20px;
     }
@@ -173,7 +169,6 @@
     }
 
     .field-group input[type="text"],
-    .field-group input[type="email"],
     .field-group textarea {
         width: 100%;
         border: 1.5px solid #e5e7eb;
@@ -188,7 +183,6 @@
     }
 
     .field-group input[type="text"]:focus,
-    .field-group input[type="email"]:focus,
     .field-group textarea:focus {
         border-color: #0f766e;
         background: #fff;
@@ -206,7 +200,6 @@
         margin-top: 5px;
     }
 
-    /* TWO COL */
     .field-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -224,14 +217,12 @@
         }
     }
 
-    /* DIVIDER */
     .form-divider {
         border: none;
         border-top: 1px solid #f3f4f6;
         margin: 28px 0;
     }
 
-    /* ACTIONS */
     .form-actions {
         display: flex;
         gap: 12px;
@@ -280,6 +271,7 @@
         color: #374151;
     }
 </style>
+
 {% endblock %}
 
 {% block content %}
@@ -294,8 +286,7 @@
 
     <!-- CARD -->
     <div class="settings-card">
-
-        <form method="post" enctype="multipart/form-data">
+        <form method="post" enctype="multipart/form-data" id="profileForm">
             {% csrf_token %}
 
             <!-- AVATAR SECTION -->
@@ -316,13 +307,13 @@
                         📷 Rasm tanlash
                     </label>
 
+                    <!-- Fayl tanlash tugmasi (Djangodan keladi) -->
                     {{ form.profile_image }}
                 </div>
             </div>
 
             <!-- FORM BODY -->
             <div class="form-body">
-
                 <div class="form-section-label">Shaxsiy ma'lumotlar</div>
 
                 <!-- ISM + FAMILIYA -->
@@ -350,25 +341,92 @@
                 <!-- ACTIONS -->
                 <div class="form-actions">
                     <button type="submit" class="btn-save">✓ Saqlash</button>
-                    <a href="{% url 'dashboard' %}" class="btn-cancel">Bekor qilish</a>
+                    <a href="{% url 'dashboard' %}" class="btn-cancel" id="btnCancel">Bekor qilish</a>
                 </div>
-
             </div>
         </form>
-
     </div>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+
 <script>
-    function previewAvatar(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = e => {
-                document.getElementById('avatarPreview').src = e.target.result;
-            };
-            reader.readAsDataURL(input.files[0]);
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('profileForm');
+
+        // Django avtomatik generatsiya qiladigan IDlar (Hujjat yuklangach aniqlanadi)
+        const firstNameInput = document.querySelector('input[name="first_name"]');
+        const lastNameInput = document.querySelector('input[name="last_name"]');
+        const bioInput = document.querySelector('textarea[name="bio"]');
+        const fileInput = document.querySelector('input[type="file"]');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const cancelBtn = document.getElementById('btnCancel');
+
+        // Form elementlariga tezkor kirish uchun ob'ekt (ID dinamik bo'lsa ham ishlaydi)
+        const fields = [
+            { el: firstNameInput, key: 'profile_first_name' },
+            { el: lastNameInput, key: 'profile_last_name' },
+            { el: bioInput, key: 'profile_bio' }
+        ];
+
+        // ==========================================
+        // 1. RASM PREVIEW (YUKLANGANDA AKSDETTIRISH)
+        // ==========================================
+        if (fileInput && avatarPreview) {
+            // CSS dagi yo'qotish klassini dinamik qo'shib qo'yamiz (Chunklik ko'rinmasligi uchun)
+            fileInput.classList.add('avatar-file-input');
+
+            fileInput.addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        avatarPreview.src = e.target.result;
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
         }
-    }
+
+        // ==========================================
+        // 2. LOCALSTORAGE (Ctrl+R dan himoya)
+        // ==========================================
+
+        // Sahifa yuklanganda xotiradan ma'lumotlarni tiklash
+        fields.forEach(field => {
+            if (!field.el) return;
+            const savedValue = localStorage.getItem(field.key);
+            if (savedValue !== null) {
+                field.el.value = savedValue;
+            }
+        });
+
+        // Foydalanuvchi yozayotgan har bir lahzada xotiraga saqlash
+        fields.forEach(field => {
+            if (!field.el) return;
+            field.el.addEventListener('input', () => {
+                localStorage.setItem(field.key, field.el.value);
+            });
+        });
+
+        // O'chirish funksiyasi (Kodni takrorlamaslik uchun)
+        function clearProfileStorage() {
+            fields.forEach(field => {
+                localStorage.removeItem(field.key);
+            });
+        }
+
+        // Forma muvaffaqiyatli saqlanganda xotirani tozalash
+        if (form) {
+            form.addEventListener('submit', clearProfileStorage);
+        }
+
+        // Foydalanuvchi "Bekor qilish" tugmasini bossa ham xotira tozalanadi
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', clearProfileStorage);
+        }
+    });
 </script>
 
 {% endblock %}

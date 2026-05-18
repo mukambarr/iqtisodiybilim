@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from .models import Article, Comment
 
 
@@ -24,7 +25,8 @@ class ArticleAdmin(admin.ModelAdmin):
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
-    list_display = ('id', 'article__title', 'user__email', 'rate', 'created_at', 'updated_at')
+    list_display = ('id', 'article__title', 'user__email',
+                    'rate', 'created_at', 'updated_at')
     search_fields = ('article__title', 'user__email', 'rate',)
     autocomplete_fields = ('user', 'article',)
     list_filter = ('rate',)

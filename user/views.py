@@ -1,21 +1,17 @@
-from django.views.generic.edit import FormView, UpdateView
-from django.views.generic import TemplateView
+# Django core
+from django.contrib import messages
+from django.contrib.auth import login, logout, update_session_auth_hash, get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LogoutView
-from django.contrib.auth import update_session_auth_hash
 
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
-
 from django.views import View
+from django.views.generic import TemplateView
+from django.views.generic.edit import FormView, UpdateView
 
-from django.contrib.auth import login, logout
 
-from django.contrib.auth.mixins import LoginRequiredMixin
-
-from django.contrib import messages
-
-from django.contrib.auth import get_user_model
-
+# Local apps
 from .forms import (
     ChangeProfileForm,
     RegisterForm,

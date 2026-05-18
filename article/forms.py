@@ -1,0 +1,19 @@
+from django import forms
+
+from .models import Comment
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['rate', 'comment']
+        widgets = {
+            'rate': forms.Select(attrs={
+                'class': 'cf-select'
+            }),
+            'comment': forms.Textarea(attrs={
+                'class': 'cf-textarea',
+                'placeholder': "Fikringizni yozing...",
+                'required': True
+            })
+        }
