@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Bosh sahifa — iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+
+<h3>Hisobni o'chirishni tasdiqlang</h3>
+
+<p>Bu amal qaytarilmaydi. Rozimisiz?</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Ha, o'chirish
+    </button>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+        Bekor qilish
+    </a>
+</form>
+
+{% endblock %}

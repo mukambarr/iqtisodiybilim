@@ -131,16 +131,14 @@
                 {% csrf_token %}
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">Yangi email manzil</label>
-                    <input type="email" name="email" id="email" class="form-control"
-                        placeholder="example@yangiemail.com" required>
+                    <label class="form-label">Yangi email manzil</label>
+                    {{ form.email }}
                 </div>
 
                 <div class="form-text mb-4">
                     Yangi email manzilga tasdiqlash havolasi yuboriladi.
                 </div>
 
-                <!-- Actions -->
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary-custom">
                         Saqlash
@@ -150,7 +148,6 @@
                         Bekor qilish
                     </a>
                 </div>
-
             </form>
 
         </div>

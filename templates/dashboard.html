@@ -46,15 +46,22 @@
                 style="font-size:14px; color:#374151">
                 🔑 Parolni o'zgartirish
             </a>
-            <a href="{% url 'delete-account' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
-                style="font-size:14px; color:#dc2626">
-                🗑️ Hisobni o'chirish
-            </a>
-            <a href="{% url 'logout' %}" class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none"
-                style="font-size:14px; color:#6b7280">
-                🚪 Chiqish
-            </a>
+            <form method="post" action="{% url 'delete-account' %}" style="margin:0;">
+                {% csrf_token %}
+
+                <button type="submit"
+                    class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
+                    style="font-size:14px; color:#dc2626; background:none; border:none; width:100%; text-align:left;">
+                    🗑️ Hisobni o'chirish
+                </button>
+            </form>
+            <form method="post" action="{% url 'logout' %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none"
+                    style="font-size:14px; color:#6b7280; background:none; border:none; width:100%; text-align:left;">
+                    🚪 Chiqish
+                </button>
+            </form>
         </div>
 
     </div>

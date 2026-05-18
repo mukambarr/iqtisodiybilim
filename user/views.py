@@ -1,11 +1,14 @@
-from django.db import IntegrityError
+from django.views.generic.edit import FormView, UpdateView
+from django.views.generic import TemplateView
+from django.contrib.auth.views import LogoutView
+from django.contrib.auth import update_session_auth_hash
 
 from django.shortcuts import render, redirect
+from django.urls import reverse_lazy
 
 from django.views import View
 
-from django.contrib.auth import login, logout, authenticate
-from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth import login, logout
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 
@@ -13,217 +16,176 @@ from django.contrib import messages
 
 from django.contrib.auth import get_user_model
 
-from .forms import ChangeProfileForm
+from .forms import (
+    ChangeProfileForm,
+    RegisterForm,
+    LoginForm,
+    ChangeEmailForm,
+    ChangePasswordForm,
+)
 
 
 User = get_user_model()
 
 
-class RegisterView(View):
-    def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            messages.info(request, "Siz allaqachon tizimga kirgansiz!")
-            return redirect('dashboard')
-        return super().dispatch(request, *args, **kwargs)
+class RegisterView(FormView):
+    template_name = 'register.html'
+    form_class = RegisterForm
+    success_url = reverse_lazy('dashboard')
 
-    def get(self, request):
-        return render(request, 'register.html')
+    def form_valid(self, form):
+        user = form.save(commit=False)
 
-    def post(self, request):
-        first_name = request.POST.get('first_name')
-        last_name = request.POST.get('last_name')
-        bio = request.POST.get('bio')
-        profile_image = request.FILES.get('profile_image')
-        email = request.POST.get('email').strip().lower()
-        password = request.POST.get('password')
-        repeat_password = request.POST.get('repeat_password')
+        user.set_password(form.cleaned_data['password'])
+        user.save()
 
-        remember_me = request.POST.get('remember_me') == 'on'
+        login(self.request, user)
 
-        if not all([email, password, repeat_password]):
-            messages.error(request, "Barcha kerakli maydonlarni to'ldiring")
-            return redirect('register')
-        
-        if password == email:
-            messages.error(request, "Parol elektron pochta manzilidan farq qilishi kerak")
-            return redirect('register')
-
-        if password != repeat_password:
-            messages.error(request, "Parollar mos kelmaydi")
-            return redirect('register')
-
-        if len(password) < 8:
-            messages.error(request, "Parol kamida 8 ta belgidan iborat bo'lishi kerak")
-            return redirect('register')
-
-        if User.objects.filter(email=email).exists():
-            messages.error(request, "Ushbu e-pochta manzili allaqachon ro'yxatdan o'tkazilgan")
-            return redirect('register')
-        
-        user = User.objects.create_user(
-            email=email,
-            password=password,
-            first_name=first_name,
-            last_name=last_name,
-            bio=bio,
-            profile_image=profile_image
-        )
-
-        login(request, user)
+        remember_me = form.cleaned_data.get('remember_me')
 
         if remember_me:
-            request.session.set_expiry(1209600)
+            self.request.session.set_expiry(1209600)  # 14 days
         else:
-            request.session.set_expiry(604800)
+            self.request.session.set_expiry(604800)   # 7 days
 
-        messages.success(request, "Ro'yxatdan o'tish va tizimga kirish muvaffaqiyatli! qaytib kelganingizdan xursandmiz")
-        return redirect('dashboard')
+        messages.success(self.request, "Ro'yxatdan o'tish muvaffaqiyatli!")
+
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        messages.error(self.request, "Formada xatolik bor")
+        return super().form_invalid(form)
 
 
-class LoginView(View):
+class LoginView(FormView):
+    template_name = "login.html"
+    form_class = LoginForm
+
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             messages.info(request, "Siz allaqachon tizimga kirgansiz!")
-            return redirect('dashboard')
+            return redirect("dashboard")
         return super().dispatch(request, *args, **kwargs)
-    
-    def get(self, request):
-        return render(request, 'login.html')
-    
-    def post(self, request):
-        email = request.POST.get('email').strip().lower()
-        password = request.POST.get('password')
 
-        remember_me = request.POST.get('remember_me') == 'on'
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["request"] = self.request
+        return kwargs
 
-        user = authenticate(request, email=email, password=password)
+    def form_valid(self, form):
+        user = form.get_user()
+        login(self.request, user)
 
-        if user is not None:
-            login(request, user)
-
-            if remember_me:
-                request.session.set_expiry(1209600)
-            else:
-                request.session.set_expiry(604800)
-
-            messages.success(request, "Kirish muvaffaqiyatli! qaytib kelganingizdan xursandmiz")
-            return redirect('dashboard')
+        if form.cleaned_data.get("remember_me"):
+            self.request.session.set_expiry(1209600)  # 2 hafta
         else:
-            messages.error(request, "Yaroqsiz elektron pochta yoki parol. Iltimos, qayta urinib ko'ring")
-            return redirect('login')
+            self.request.session.set_expiry(0)  # browser yopilganda logout
+
+        messages.success(
+            self.request,
+            "Kirish muvaffaqiyatli! qaytib kelganingizdan xursandmiz"
+        )
+        return redirect("dashboard")
+
+    def form_invalid(self, form):
+        messages.error(
+            self.request,
+            "Yaroqsiz email yoki parol"
+        )
+        return super().form_invalid(form)
 
 
-class ProfileView(LoginRequiredMixin, View):
-    login_url = 'login'
-
-    def get(self, request):
-        return render(request, 'dashboard.html')
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = "dashboard.html"
+    login_url = "login"
 
 
-class LogoutView(LoginRequiredMixin, View):
-    login_url = 'login'
+class CustomLogoutView(LogoutView):
+    next_page = reverse_lazy("home")
 
-    def get(self, request):
-        logout(request)
+    def dispatch(self, request, *args, **kwargs):
         messages.success(request, "Siz tizimdan muvaffaqiyatli chiqdingiz")
-        return redirect('home')
+        return super().dispatch(request, *args, **kwargs)
 
 
 class DeleteAccountView(LoginRequiredMixin, View):
     login_url = 'login'
 
     def get(self, request):
+        # render confirmation page
+        return render(request, 'confirm_delete.html')
+
+    def post(self, request):
         user = request.user
         logout(request)
         user.delete()
-        messages.success(request, "Hisobingiz o'chirildi")
+        messages.success(
+            request, "Sizning hisobingiz muvaffaqiyatli o'chirildi")
         return redirect('home')
 
 
-class ChangeProfileView(LoginRequiredMixin, View):
-    login_url = 'login'
+class ChangeProfileView(LoginRequiredMixin, UpdateView):
+    template_name = "change_profile.html"
+    form_class = ChangeProfileForm
+    success_url = reverse_lazy("dashboard")
+    login_url = "login"
 
-    def get(self, request):
-        form = ChangeProfileForm(instance=request.user)
-        return render(request, 'change_profile.html', {'form': form})
+    def get_object(self):
+        return self.request.user
 
-    def post(self, request):
-        form = ChangeProfileForm(
-            request.POST,
-            request.FILES,
-            instance=request.user
+    def form_valid(self, form):
+        messages.success(self.request, "Profil muvaffaqiyatli yangilandi")
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        messages.error(self.request, "Quyidagi xatolarni tuzating")
+        return super().form_invalid(form)
+
+
+class ChangeEmailView(LoginRequiredMixin, FormView):
+    template_name = "change_email.html"
+    form_class = ChangeEmailForm
+    success_url = reverse_lazy("dashboard")
+    login_url = "login"
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+    def form_valid(self, form):
+        self.request.user.email = form.cleaned_data["email"]
+        self.request.user.save(update_fields=["email"])
+
+        messages.success(
+            self.request,
+            "Sizning elektron pochta manzilingiz muvaffaqiyatli yangilandi"
         )
+        return super().form_valid(form)
 
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Profil muvaffaqiyatli yangilandi")
-            return redirect('dashboard')
-
-        messages.error(request, "Quyidagi xatolarni tuzating")
-        return render(request, 'change_profile.html', {'form': form})
+    def form_invalid(self, form):
+        messages.error(self.request, "Iltimos, xatolarni tuzating")
+        return super().form_invalid(form)
 
 
-class ChangeEmailView(LoginRequiredMixin, View):
-    login_url = 'login'
+class ChangePasswordView(LoginRequiredMixin, FormView):
+    template_name = "change_password.html"
+    form_class = ChangePasswordForm
+    success_url = reverse_lazy("dashboard")
+    login_url = "login"
 
-    def get(self, request):
-        return render(request, 'change_email.html')
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
 
-    def post(self, request):
-        new_email = request.POST.get('email').strip().lower()
-
-        if not new_email:
-            messages.error(request, "Iltimos, to'g'ri e-pochta manzilini kiriting")
-            return redirect('change-email')
-
-        if new_email == request.user.email:
-            messages.info(request, "Bu allaqachon sizning joriy elektron pochta manzilingiz")
-            return redirect('change-email')
-
-        if User.objects.filter(email=new_email).exists():
-            messages.error(request, "Bu email allaqachon ishlatilmoqda")
-            return redirect('change-email')
-
-        request.user.email = new_email
-
-        try:
-            request.user.save(update_fields=["email"])
-        except IntegrityError:
-            messages.error(request, "Bu email allaqachon ishlatilmoqda")
-
-        messages.success(request, "Sizning elektron pochta manzilingiz muvaffaqiyatli yangilandi")
-        return redirect('dashboard')
-
-
-class ChangePasswordView(LoginRequiredMixin, View):
-    login_url = 'login'
-
-    def get(self, request):
-        return render(request, 'change_password.html')
-
-    def post(self, request):
-        current_password = request.POST.get('current_password')
-        new_password = request.POST.get('new_password')
-        repeat_password = request.POST.get('repeat_password')
-
-        user = request.user
-
-        if not user.check_password(current_password):
-            messages.error(request, "Joriy parol noto'g'ri")
-            return redirect('change-password')
-
-        if new_password != repeat_password:
-            messages.error(request, "Yangi parollar mos kelmaydi")
-            return redirect('change-password')
-
-        if len(new_password) < 8:
-            messages.error(request, "Parol kamida 8 ta belgidan iborat bo'lishi kerak")
-            return redirect('change-password')
-
-        user.set_password(new_password)
+    def form_valid(self, form):
+        user = self.request.user
+        user.set_password(form.cleaned_data["new_password"])
         user.save()
 
-        update_session_auth_hash(request, user)
+        update_session_auth_hash(self.request, user)
 
-        messages.success(request, "Parolingiz muvaffaqiyatli o'zgartirildi")
-        return redirect('dashboard')
+        messages.success(
+            self.request, "Parolingiz muvaffaqiyatli o'zgartirildi")
+        return super().form_valid(form)

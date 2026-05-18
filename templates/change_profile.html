@@ -301,19 +301,22 @@
             <!-- AVATAR SECTION -->
             <div class="avatar-section">
                 <div class="avatar-img-wrap">
-                    <img src="{% if request.user.profile_image %}{{ request.user.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+                    <img src="{% if form.instance.profile_image %}{{ form.instance.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
                         alt="Avatar" id="avatarPreview">
-                    <label class="avatar-upload-btn" for="avatarInput" title="Rasm o'zgartirish">✏️</label>
+
+                    <label class="avatar-upload-btn" for="{{ form.profile_image.id_for_label }}"
+                        title="Rasm o'zgartirish">✏️</label>
                 </div>
 
                 <div class="avatar-section-info">
-                    <h3>{{ request.user.get_full_name|default:"Foydalanuvchi" }}</h3>
-                    <p>{{ request.user.email }}</p>
-                    <label class="avatar-file-label" for="avatarInput">
+                    <h3>{{ form.instance.get_full_name|default:"Foydalanuvchi" }}</h3>
+                    <p>{{ form.instance.email }}</p>
+
+                    <label class="avatar-file-label" for="{{ form.profile_image.id_for_label }}">
                         📷 Rasm tanlash
                     </label>
-                    <input type="file" id="avatarInput" name="profile_image" class="avatar-file-input" accept="image/*"
-                        onchange="previewAvatar(this)">
+
+                    {{ form.profile_image }}
                 </div>
             </div>
 
@@ -328,6 +331,7 @@
                         <label for="{{ form.first_name.id_for_label }}">Ism</label>
                         {{ form.first_name }}
                     </div>
+
                     <div class="field-group">
                         <label for="{{ form.last_name.id_for_label }}">Familiya</label>
                         {{ form.last_name }}
