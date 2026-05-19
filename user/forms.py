@@ -4,13 +4,15 @@ from django.contrib.auth import authenticate
 
 from django.contrib.auth import get_user_model
 
+from user.models import Profile
+
 
 User = get_user_model()
 
 
 class ChangeProfileForm(forms.ModelForm):
     class Meta:
-        model = User
+        model = Profile
         fields = ['first_name', 'last_name', 'bio', 'profile_image']
 
     def __init__(self, *args, **kwargs):
@@ -50,52 +52,15 @@ class RegisterForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = [
-            'first_name',
-            'last_name',
-            'email',
-            'bio',
-            'profile_image',
-        ]
+        fields = ['email']
 
         widgets = {
-            'first_name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Ismingiz',
-                'id': 'id_first_name',
-                'style': 'border-radius:8px; padding:10px 14px; font-size:14px',
-                'required': True,
-            }),
-
-            'last_name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Familiyangiz',
-                'id': 'id_last_name',
-                'style': 'border-radius:8px; padding:10px 14px; font-size:14px',
-                'required': True,
-            }),
-
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'example@email.com',
                 'id': 'id_email',
                 'style': 'border-radius:8px; padding:10px 14px; font-size:14px',
                 'required': True,
-            }),
-
-            'bio': forms.Textarea(attrs={
-                'class': 'form-control',
-                'placeholder': "O'zingiz haqida qisqacha yozing...",
-                'id': 'id_bio',
-                'rows': 3,
-                'style': 'border-radius:8px; padding:10px 14px; font-size:14px; resize:none',
-            }),
-
-            'profile_image': forms.ClearableFileInput(attrs={
-                'class': 'form-control',
-                'id': 'id_profile_image',
-                'accept': 'image/*',
-                'style': 'border-radius:8px; font-size:14px',
             }),
         }
 

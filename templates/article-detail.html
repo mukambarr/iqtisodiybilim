@@ -464,6 +464,46 @@
         padding: 14px 16px;
     }
 
+    /* ===== SAVE BUTTON HOVER ===== */
+    .btn-save-toggle:hover {
+        background: #f3f4f6;
+    }
+
+    .article-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e5e7eb;
+        /* Quyidagi qatorlarni qo'shing yoki tekshiring */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Sahifa umumiy konteynerini o'ngga-chapga o'ynashdan himoyalash */
+    .article-header,
+    .article-hero-img,
+    .article-layout {
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    /* Mobil ekranda meta qator va tugma bir-biriga yopishib qolmasligi uchun */
+    @media (max-width: 600px) {
+        .article-meta-row {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 12px !important;
+        }
+
+        .save-article-action {
+            margin-top: 4px;
+        }
+    }
+
     @media (max-width: 500px) {
         .article-main-title {
             font-size: 1.4rem;
@@ -471,6 +511,37 @@
 
         .related-grid {
             grid-template-columns: 1fr;
+        }
+    }
+
+    /* Mobil ekranda meta qator va tugma bir-biriga yopishib qolmasligi uchun */
+    @media (max-width: 600px) {
+        .article-meta-row {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 12px !important;
+        }
+
+        .save-article-action {
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .btn-save-toggle {
+            padding: 6px 0 !important;
+            /* Mobil ekranda chap chetga tekislash */
+        }
+
+        /* Sharhlar qismidagi uzun elementlarni siqib qo'ymaslik uchun */
+        .comment-head {
+            flex-wrap: wrap;
+        }
+
+        .comment-head form {
+            margin-left: 0 !important;
+            /* O'chirish tugmasini pastga/chapga tushirish */
+            width: 100%;
+            margin-top: 4px;
         }
     }
 </style>
@@ -490,14 +561,36 @@
     <h1 class="article-main-title">{{ article.title }}</h1>
 
     <!-- META -->
-    <div class="article-meta-row">
-        <span>📅 {{ article.published_at|date:"d F Y" }}</span>
-        <span>⏱ {{ article.reading_time|default:5 }} min</span>
-        <span>👁 {{ article.views|default:0 }}</span>
-        <span class="rating-badge">
-            ⭐ {{ article.average_rate|default:"—" }}
-            <small style="font-weight:400">({{ article.rate_count|default:0 }})</small>
-        </span>
+    <!-- META & SAVE BUTTON -->
+    <div class="article-meta-row" style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <span>📅 {{ article.published_at|date:"d F Y" }}</span>
+            <span>⏱ {{ article.reading_time|default:5 }} min</span>
+            <span>👁 {{ article.views|default:0 }}</span>
+            <span class="rating-badge">
+                ⭐ {{ article.average_rate|default:"—" }}
+                <small style="font-weight:400">({{ article.rate_count|default:0 }})</small>
+            </span>
+        </div>
+
+        <!-- MAQOLANI SAQLASH TUGMASI -->
+        {% if request.user.is_authenticated %}
+        <div class="save-article-action">
+            <form action="{% url 'article:toggle-save-article' article.id %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-save-toggle"
+                    style="background: none; border: none; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; transition: background 0.2s;">
+                    {% if is_saved %}
+                    <span style="font-size: 16px;">🔖</span> <strong
+                        style="color: var(--accent); font-weight: 700;">Saqlangan</strong>
+                    {% else %}
+                    <span style="font-size: 16px;">📁</span> <span style="color: #4b5563; font-weight: 500;">Saqlab
+                        qo'yish</span>
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+        {% endif %}
     </div>
 
     <!-- AUTHOR -->
@@ -583,7 +676,7 @@
                 <span>({{ article.comment_count|default:0 }})</span>
             </h3>
 
-            <!-- LIST -->
+            <!-- COMMENT LIST -->
             {% for comment in comments %}
             <div class="comment-card">
                 <div class="comment-head">
@@ -596,6 +689,18 @@
                     </div>
                     {% if comment.rate %}
                     <span class="comment-rating">⭐ {{ comment.rate }}</span>
+                    {% endif %}
+                    <!-- SHU YERGA TUGMA QO'SHILDI -->
+                    {% if comment.user == request.user %}
+                    <form action="{% url 'article:delete-comment' comment.id %}" method="post"
+                        style="display: inline; margin-left: auto;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete-comment"
+                            onclick="return confirm('Haqiqatan ham ushbu sharhni o\'chirmoqchimisiz?');"
+                            style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 14px;">
+                            ❌ O'chirish
+                        </button>
+                    </form>
                     {% endif %}
                 </div>
                 <p class="comment-text">{{ comment.comment|linebreaks }}</p>

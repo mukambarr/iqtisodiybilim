@@ -4,12 +4,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.urls import reverse_lazy
 from django.views import View
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 
 from user.models import Agent
 
 from .forms import CommentForm
-from .models import Article, Comment
+from .models import Article, Comment, SavedBasket, SavedBasketItem
 
 
 class ArticleDetailPage(View):
@@ -36,11 +37,20 @@ class ArticleDetailPage(View):
             last_viewed_at=timezone.now()
         )
 
+        is_saved = False
+
+        if request.user.is_authenticated:
+            is_saved = SavedBasketItem.objects.filter(
+                saved_basket__user=request.user,
+                article=article,
+            ).exists()
+
         return render(request, 'article-detail.html', {
             'article': article,
             'related_articles': related_articles,
             'comments': comments,
             'form': form,
+            'is_saved': is_saved,
         })
 
     def post(self, request, slug):
@@ -68,10 +78,18 @@ class ArticleDetailPage(View):
         comments = Comment.objects.filter(
             article=article).order_by('-created_at')
 
+        is_saved = False
+
+        is_saved = SavedBasketItem.objects.filter(
+            saved_basket__user=request.user,
+            article=article,
+        ).exists()
+
         return render(request, 'article-detail.html', {
             'article': article,
             'comments': comments,
-            'form': form
+            'form': form,
+            "is_saved": is_saved,
         })
 
 
@@ -123,3 +141,40 @@ class AboutPageView(ListView):
 
     def get_queryset(self):
         return Agent.objects.all()[:3]
+
+
+class DeleteComment(View):
+    def post(self, request, comment_id):
+        comment = get_object_or_404(
+            Comment.objects.select_related('user', 'article'), id=comment_id)
+
+        if request.user != comment.user:
+            messages.error(request, "Bu fikrni o'chirishga ruxsat yo'q")
+            return redirect(comment.article.get_absolute_url())
+
+        comment.delete()
+        messages.success(request, "Fikr muvaffaqiyatli o'chirildi")
+        return redirect(comment.article.get_absolute_url())
+
+
+class ToggleSaveArticleView(LoginRequiredMixin, View):
+    login_url = reverse_lazy('user:login')
+
+    def post(self, request, article_id):
+        article = get_object_or_404(Article.objects.select_related(
+            'author', 'category').prefetch_related("tags"), id=article_id)
+
+        basket, created = SavedBasket.objects.get_or_create(user=request.user)
+
+        saved_item = SavedBasketItem.objects.filter(
+            saved_basket=basket, article=article)
+
+        if saved_item.exists():
+            saved_item.delete()
+            messages.success(request, "Maqola saqlanganlardan olib tashlandi.")
+        else:
+            SavedBasketItem.objects.create(
+                saved_basket=basket, article=article)
+            messages.success(request, "Maqola muvaffaqiyatli saqlandi.")
+
+        return redirect(request.META.get('HTTP_REFERER', '/'))

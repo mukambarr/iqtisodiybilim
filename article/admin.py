@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from .models import Article, Comment
+from .models import (
+    Article,
+    Comment,
+    SavedBasket,
+    SavedBasketItem,
+)
 
 
 @admin.register(Article)
@@ -30,3 +35,28 @@ class CommentAdmin(admin.ModelAdmin):
     search_fields = ('article__title', 'user__email', 'rate',)
     autocomplete_fields = ('user', 'article',)
     list_filter = ('rate',)
+
+
+@admin.register(SavedBasket)
+class SavedBasketAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user__email', 'created_at')
+    search_fields = ('user__email',)
+    autocomplete_fields = ('user',)
+
+
+@admin.register(SavedBasketItem)
+class SavedBasketItemAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'saved_basket__user__email',
+        'article__title',
+        'added_at',
+    )
+    search_fields = (
+        'saved_basket__user__email',
+        'article__title',
+    )
+    autocomplete_fields = (
+        'saved_basket',
+        'article',
+    )

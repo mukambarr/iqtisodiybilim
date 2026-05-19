@@ -1,4 +1,6 @@
 # Django core
+from multiprocessing import context
+
 from django.contrib import messages
 from django.contrib.auth import login, logout, update_session_auth_hash, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -9,6 +11,7 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import TemplateView
 from django.views.generic.edit import FormView, UpdateView
+from article.models import SavedBasketItem
 
 
 # Local apps
@@ -96,6 +99,13 @@ class ProfileView(LoginRequiredMixin, TemplateView):
     template_name = "dashboard.html"
     login_url = reverse_lazy("user:login")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['saved_count'] = SavedBasketItem.objects.filter(
+            saved_basket__user=self.request.user
+        ).count()
+        return context
+
 
 class CustomLogoutView(LogoutView):
     next_page = reverse_lazy("article:home")
@@ -128,7 +138,7 @@ class ChangeProfileView(LoginRequiredMixin, UpdateView):
     login_url = reverse_lazy("user:login")
 
     def get_object(self):
-        return self.request.user
+        return self.request.user.profile
 
     def form_valid(self, form):
         messages.success(self.request, "Profil muvaffaqiyatli yangilandi")

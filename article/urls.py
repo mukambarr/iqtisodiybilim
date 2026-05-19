@@ -5,6 +5,8 @@ from .views import (
     ArticleListPage,
     HomePage,
     AboutPageView,
+    DeleteComment,
+    ToggleSaveArticleView,
 )
 
 app_name = 'article'
@@ -16,4 +18,8 @@ urlpatterns = [
     path('articles/', ArticleListPage.as_view(), name='articles'),
     path('about/', AboutPageView.as_view(), name='about'),
     path('', HomePage.as_view(), name='home'),
+    path('delete-comment/<int:comment_id>/',
+         DeleteComment.as_view(), name='delete-comment'),
+    path('toggle-save-article/<int:article_id>/',
+         ToggleSaveArticleView.as_view(), name='toggle-save-article'),
 ]
