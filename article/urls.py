@@ -7,7 +7,9 @@ from .views import (
     AboutPageView,
     DeleteComment,
     ToggleSaveArticleView,
+    SavedArticlesView,
 )
+
 
 app_name = 'article'
 
@@ -22,4 +24,5 @@ urlpatterns = [
          DeleteComment.as_view(), name='delete-comment'),
     path('toggle-save-article/<int:article_id>/',
          ToggleSaveArticleView.as_view(), name='toggle-save-article'),
+    path('saved-articles/', SavedArticlesView.as_view(), name='saved-articles'),
 ]

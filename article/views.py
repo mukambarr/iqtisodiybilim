@@ -178,3 +178,30 @@ class ToggleSaveArticleView(LoginRequiredMixin, View):
             messages.success(request, "Maqola muvaffaqiyatli saqlandi.")
 
         return redirect(request.META.get('HTTP_REFERER', '/'))
+
+
+class SavedArticlesView(LoginRequiredMixin, View):
+    login_url = reverse_lazy('user:login')
+
+    def get(self, request):
+        basket = get_object_or_404(
+            SavedBasket.objects.select_related('user'), user=request.user)
+
+        items = SavedBasketItem.objects.filter(
+            saved_basket=basket).select_related("saved_basket", "article")
+        items_count = items.count()
+
+        if not items.exists():
+            context = {
+                "items": [],
+                "items_count": 0,
+            }
+            messages.info(request, "Siz saqlangan maqolalarga ega emassiz.")
+            return render(request, 'saved_articles.html', context)
+
+        context = {
+            "items": items,
+            "items_count": items_count,
+        }
+
+        return render(request, 'saved_articles.html', context)

@@ -4,6 +4,29 @@
 
 {% block title %}Shaxsiy kabinet | iqtisodiybilim.uz{% endblock %}
 
+{% block extra_css %}
+<style>
+    .sidebar-nav-link {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+        transition: color 0.15s, background 0.15s;
+        background: transparent;
+    }
+
+    .sidebar-nav-link:hover {
+        color: var(--text);
+        background: var(--accent-light);
+    }
+
+    .sidebar-nav-link.active {
+        color: var(--accent);
+        background: var(--accent-light);
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <div class="row g-4 py-4">
@@ -31,19 +54,21 @@
 
         <!-- NAV MENU -->
         <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-            <a href="{% url 'user:change-profile' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
-                style="font-size:14px; color:#0f172a; background:var(--accent-light); font-weight:600">
+            <a href="{% url 'article:saved-articles' %}"
+                class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none border-bottom sidebar-nav-link {% if request.resolver_match.url_name == 'saved-articles' %}active{% endif %}">
+                <span style="font-size:16px;">🔖</span>
+                <span>Saqlangan maqolalar</span>
+            </a>
+            <a href="{% url 'user:change-email' %}"
+                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 👤 Profilni tahrirlash
             </a>
             <a href="{% url 'user:change-email' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
-                style="font-size:14px; color:#374151">
+                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 ✉️ Emailni o'zgartirish
             </a>
             <a href="{% url 'user:change-password' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom"
-                style="font-size:14px; color:#374151">
+                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 🔑 Parolni o'zgartirish
             </a>
             <form method="post" action="{% url 'user:delete-account' %}" style="margin:0;">
