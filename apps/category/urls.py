@@ -7,5 +7,5 @@ app_name = 'category'
 
 
 urlpatterns = [
-    path('categories/<slug:slug>/', CategoryPageView.as_view(), name='categories'),
+    path('categories/<slug:category_slug>/', CategoryPageView.as_view(), name='categories'),
 ]

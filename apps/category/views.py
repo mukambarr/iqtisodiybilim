@@ -6,8 +6,8 @@ from .models import Category
 
 
 class CategoryPageView(View):
-    def get(self, request, slug):
-        category = get_object_or_404(Category, slug=slug)
+    def get(self, request, category_slug):
+        category = get_object_or_404(Category, slug=category_slug)
 
         base_articles = (
             Article.objects
