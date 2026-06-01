@@ -1,115 +1,12 @@
 {% extends "main/base.html" %}
 
+{% load static %}
+
 {% block title %}Emailni o'zgartirish | iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
 
-<style>
-    .settings-wrapper {
-        max-width: 520px;
-        margin: 0 auto;
-    }
-
-    .settings-card {
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 28px;
-        background: #fff;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
-    }
-
-    .settings-title {
-        font-size: 22px;
-        font-weight: 700;
-        margin-bottom: 6px;
-    }
-
-    .settings-subtitle {
-        font-size: 14px;
-        color: var(--muted);
-        margin-bottom: 22px;
-    }
-
-    .form-label {
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-    .form-control {
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-size: 14px;
-        border: 1px solid var(--border);
-    }
-
-    .form-control:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.1);
-    }
-
-    .form-text {
-        font-size: 13px;
-        color: var(--muted);
-    }
-
-    .btn-primary-custom {
-        background: var(--accent);
-        border: none;
-        border-radius: 10px;
-        padding: 10px 18px;
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-    .btn-primary-custom:hover {
-        background: #0d5f59;
-    }
-
-    .btn-ghost {
-        border-radius: 10px;
-        padding: 10px 18px;
-        font-size: 14px;
-        color: var(--muted);
-        text-decoration: none;
-        display: inline-block;
-    }
-
-    .btn-ghost:hover {
-        color: var(--text);
-        background: #f9fafb;
-    }
-
-    .info-box {
-        margin-top: 20px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 18px;
-        background: #f9fafb;
-    }
-
-    .info-box h6 {
-        font-weight: 600;
-        font-size: 14px;
-        margin-bottom: 10px;
-    }
-
-    .info-box ul {
-        padding-left: 18px;
-        margin: 0;
-    }
-
-    .info-box li {
-        font-size: 13px;
-        color: var(--muted);
-        margin-bottom: 6px;
-    }
-
-    @media (max-width: 576px) {
-        .settings-card {
-            padding: 20px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/change_email.css' %}">
 
 {% endblock %}
 
@@ -170,47 +67,6 @@
 
 {% block extra_js %}
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const form = document.getElementById('changeEmailForm');
-        // Djangodan keladigan email inputini ismi (name) orqali topamiz
-        const emailInput = document.querySelector('input[name="email"]');
-        const cancelBtn = document.getElementById('btnCancel');
-
-        // Boshqa sahifalar (login/register) bilan xotirada aralashib ketmasligi uchun maxsus kalit (key)
-        const storageKey = 'change_email_value';
-
-        // ==========================================
-        // 1. LOCALSTORAGE'DAN QAYTA TIKLASH
-        // ==========================================
-        if (emailInput) {
-            const savedEmail = localStorage.getItem(storageKey);
-            if (savedEmail !== null) {
-                emailInput.value = savedEmail;
-            }
-
-            // Foydalanuvchi har safar email yozganda xotiraga yozib borish
-            emailInput.addEventListener('input', () => {
-                localStorage.setItem(storageKey, emailInput.value);
-            });
-        }
-
-        // Xotirani tozalash funksiyasi
-        function clearEmailStorage() {
-            localStorage.removeItem(storageKey);
-        }
-
-        // ==========================================
-        // 2. FORM SUBMIT VA BEKOR QILIShDA TOZALASH
-        // ==========================================
-        if (form) {
-            form.addEventListener('submit', clearEmailStorage);
-        }
-
-        if (cancelBtn) {
-            cancelBtn.addEventListener('click', clearEmailStorage);
-        }
-    });
-</script>
+<script src="{% static 'js/change_email.js' %}" defer></script>
 
 {% endblock %}

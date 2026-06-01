@@ -1,0 +1,18 @@
+.sidebar-nav-link {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.15s, background 0.15s;
+    background: transparent;
+}
+
+.sidebar-nav-link:hover {
+    color: var(--text);
+    background: var(--accent-light);
+}
+
+.sidebar-nav-link.active {
+    color: var(--accent);
+    background: var(--accent-light);
+    font-weight: 600;
+}

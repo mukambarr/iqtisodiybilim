@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.urls import path, include, re_path
 
+from django.views.generic.base import RedirectView
+
 from django.conf import settings
 
 from django.views.static import serve
@@ -9,6 +11,8 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin-dashboard/', admin.site.urls),
+
+    path('favicon.ico', RedirectView.as_view(url=settings.STATIC_URL + 'img/favicon.ico')),
 
     path('', include('apps.user.urls')),
     path('', include('apps.category.urls')),
