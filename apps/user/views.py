@@ -27,7 +27,7 @@ User = get_user_model()
 
 
 class RegisterView(FormView):
-    template_name = 'register.html'
+    template_name = 'pages/register.html'
     form_class = RegisterForm
     success_url = reverse_lazy('user:dashboard')
 
@@ -56,7 +56,7 @@ class RegisterView(FormView):
 
 
 class LoginView(FormView):
-    template_name = "login.html"
+    template_name = "pages/login.html"
     form_class = LoginForm
     url = reverse_lazy("user:dashboard")
 
@@ -95,7 +95,7 @@ class LoginView(FormView):
 
 
 class ProfileView(LoginRequiredMixin, TemplateView):
-    template_name = "dashboard.html"
+    template_name = "pages/dashboard.html"
     login_url = reverse_lazy("user:login")
 
     def get_context_data(self, **kwargs):
@@ -119,7 +119,7 @@ class DeleteAccountView(LoginRequiredMixin, View):
 
     def get(self, request):
         # render confirmation page
-        return render(request, 'confirm_delete.html')
+        return render(request, 'pages/confirm_delete.html')
 
     def post(self, request):
         user = request.user
@@ -131,7 +131,7 @@ class DeleteAccountView(LoginRequiredMixin, View):
 
 
 class ChangeProfileView(LoginRequiredMixin, UpdateView):
-    template_name = "change_profile.html"
+    template_name = "pages/change_profile.html"
     form_class = ChangeProfileForm
     success_url = reverse_lazy("user:dashboard")
     login_url = reverse_lazy("user:login")
@@ -149,7 +149,7 @@ class ChangeProfileView(LoginRequiredMixin, UpdateView):
 
 
 class ChangeEmailView(LoginRequiredMixin, FormView):
-    template_name = "change_email.html"
+    template_name = "pages/change_email.html"
     form_class = ChangeEmailForm
     success_url = reverse_lazy("user:dashboard")
     login_url = reverse_lazy("user:login")
@@ -175,7 +175,7 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
 
 
 class ChangePasswordView(LoginRequiredMixin, FormView):
-    template_name = "change_password.html"
+    template_name = "pages/change_password.html"
     form_class = ChangePasswordForm
     success_url = reverse_lazy("user:dashboard")
     login_url = reverse_lazy("user:login")

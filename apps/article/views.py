@@ -45,7 +45,7 @@ class ArticleDetailPage(View):
                 article=article,
             ).exists()
 
-        return render(request, 'article-detail.html', {
+        return render(request, 'pages/article-detail.html', {
             'article': article,
             'related_articles': related_articles,
             'comments': comments,
@@ -85,7 +85,7 @@ class ArticleDetailPage(View):
             article=article,
         ).exists()
 
-        return render(request, 'article-detail.html', {
+        return render(request, 'pages/article-detail.html', {
             'article': article,
             'comments': comments,
             'form': form,
@@ -111,7 +111,7 @@ class ArticleListPage(View):
         if tag:
             articles = articles.filter(tags__slug__exact=tag)
 
-        return render(request, 'articles.html', context={'articles': articles})
+        return render(request, 'pages/articles.html', context={'articles': articles})
 
 
 class HomePage(View):
@@ -131,12 +131,12 @@ class HomePage(View):
             'popular': popular_articles
         }
 
-        return render(request, 'index.html', context)
+        return render(request, 'main/index.html', context)
 
 
 class AboutPageView(ListView):
     model = Agent
-    template_name = "about.html"
+    template_name = "pages/about.html"
     context_object_name = "agents"
 
     def get_queryset(self):
@@ -197,11 +197,11 @@ class SavedArticlesView(LoginRequiredMixin, View):
                 "items_count": 0,
             }
             messages.info(request, "Siz saqlangan maqolalarga ega emassiz.")
-            return render(request, 'saved_articles.html', context)
+            return render(request, 'pages/saved_articles.html', context)
 
         context = {
             "items": items,
             "items_count": items_count,
         }
 
-        return render(request, 'saved_articles.html', context)
+        return render(request, 'pages/saved_articles.html', context)

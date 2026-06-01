@@ -26,4 +26,4 @@ class CategoryPageView(View):
             'popular_articles': popular_articles
         }
 
-        return render(request, 'categories.html', context)
+        return render(request, 'pages/categories.html', context)
