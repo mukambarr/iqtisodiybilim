@@ -10,10 +10,10 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin-dashboard/', admin.site.urls),
 
-    path('', include('user.urls')),
-    path('', include('category.urls')),
-    path('', include('contact.urls')),
-    path('', include('article.urls'))
+    path('', include('apps.user.urls')),
+    path('', include('apps.category.urls')),
+    path('', include('apps.contact.urls')),
+    path('', include('apps.article.urls'))
 ]
 
 if settings.DEBUG:

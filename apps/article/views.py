@@ -7,7 +7,7 @@ from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 
-from user.models import Agent
+from apps.user.models import Agent
 
 from .forms import CommentForm
 from .models import Article, Comment, SavedBasket, SavedBasketItem

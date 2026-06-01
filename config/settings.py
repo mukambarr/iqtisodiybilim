@@ -4,14 +4,23 @@ import environ
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-env = environ.Env()
-env.read_env(os.path.join(BASE_DIR, '.env'))
+dev_env = environ.Env()
+dev_env.read_env(os.path.join(BASE_DIR, '.envs/.env.dev'))
 
-SECRET_KEY = env("SECRET_KEY")
+prod_env = environ.Env()
+prod_env.read_env(os.path.join(BASE_DIR, '.envs/.env.prod'))
 
-DEBUG = env.bool('DEBUG')
+SECRET_KEY = dev_env("SECRET_KEY")
 
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
+# SECRET_KEY = prod_env("SECRET_KEY")
+
+DEBUG = dev_env.bool('DEBUG')
+
+# DEBUG = prod_env.bool('DEBUG')
+
+ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
+
+# ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
@@ -34,10 +43,10 @@ INSTALLED_APPS = [
 
     'django_cleanup.apps.CleanupConfig',
 
-    'user',
-    'category',
-    'contact',
-    'article',
+    'apps.user',
+    'apps.category',
+    'apps.contact',
+    'apps.article',
 ]
 
 MIDDLEWARE = [
@@ -71,7 +80,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {'default': env.db("DATABASE_URL")}
+DATABASES = {'default': dev_env.db("DATABASE_URL")}
+
+# DATABASES = {'default': prod_env.db("DATABASE_URL")}
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {

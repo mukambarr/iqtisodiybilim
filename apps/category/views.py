@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 from django.views import View
 
-from article.models import Article
+from apps.article.models import Article
 from .models import Category
 
 

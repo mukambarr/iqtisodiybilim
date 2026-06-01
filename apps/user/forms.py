@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 
 from django.contrib.auth import get_user_model
 
-from user.models import Profile
+from apps.user.models import Profile
 
 
 User = get_user_model()

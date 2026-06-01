@@ -1,5 +1,4 @@
 # Django core
-from multiprocessing import context
 
 from django.contrib import messages
 from django.contrib.auth import login, logout, update_session_auth_hash, get_user_model
@@ -11,7 +10,7 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import TemplateView
 from django.views.generic.edit import FormView, UpdateView
-from article.models import SavedBasketItem
+from apps.article.models import SavedBasketItem
 
 
 # Local apps

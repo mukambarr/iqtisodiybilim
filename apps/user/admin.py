@@ -13,8 +13,8 @@ from .models import (
 
 admin.site.site_header = "iqtisodiybilim.uz Admin Dashboard"
 admin.site.site_title = "iqtisodiybilim.uz Admin Dashboard"
-admin.site.index_title = "Welcome to iqtisodiybilim.uz Admin Dashboard"
-admin.site.empty_value_display = "None"
+admin.site.index_title = "iqtisodiybilim.uz Admin Dashboard'iga xush kelibsiz!"
+admin.site.empty_value_display = "Mavjud emas"
 
 
 @admin.register(CustomUser)
