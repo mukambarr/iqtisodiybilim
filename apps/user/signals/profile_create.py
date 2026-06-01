@@ -1,7 +1,8 @@
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from .models import CustomUser, Profile
+from ..models.custom_user import CustomUser
+from ..models.profile import Profile
 
 
 @receiver(post_save, sender=CustomUser)

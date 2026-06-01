@@ -30,7 +30,7 @@ AUTH_USER_MODEL = 'user.CustomUser'
 # SECURE_SSL_REDIRECT = True
 
 LOGIN_URL = 'user:login'
-LOGIN_REDIRECT_URL = 'user:dashboard'
+LOGIN_REDIRECT_URL = 'user:my-profile'
 LOGOUT_REDIRECT_URL = 'article:home'
 
 DEFAULT_APPS = [

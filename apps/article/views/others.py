@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from django.views.generic import ListView
 
-from apps.user.models import Agent
+from apps.user.models.agents import Agent
 from ..models.article import Article
 from ..models.comment import Comment
 
