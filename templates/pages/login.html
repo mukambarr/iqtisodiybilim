@@ -40,6 +40,15 @@
                     </div>
                 </div>
 
+                <!-- FORGOT PASSWORD -->
+                <div class="text-end mb-3">
+                    <a href="{% url 'password_reset' %}" 
+                    class="text-decoration-none"
+                    style="font-size:13px; color:var(--accent); font-weight:500;">
+                        Parolni unutdingizmi?
+                    </a>
+                </div>
+
                 <!-- REMEMBER ME -->
                 <div class="form-check mb-3">
                     {{ form.remember_me }}
