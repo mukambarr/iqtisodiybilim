@@ -10,14 +10,26 @@ from django.conf.urls.static import static
 
 
 urlpatterns = [
-    path('admin-panel/', admin.site.urls),
-
-    path('favicon.ico', RedirectView.as_view(url=settings.STATIC_URL + 'img/favicon.ico')),
-
-    path('', include('apps.user.urls')),
-    path('', include('apps.category.urls')),
-    path('', include('apps.contact.urls')),
-    path('', include('apps.article.urls')),
+    path(
+        'admin-panel/',
+        admin.site.urls),
+    path(
+        'favicon.ico',
+        RedirectView.as_view(
+            url=settings.STATIC_URL +
+            'img/favicon.ico')),
+    path(
+        '',
+        include('apps.user.urls')),
+    path(
+        '',
+        include('apps.category.urls')),
+    path(
+        '',
+        include('apps.contact.urls')),
+    path(
+        '',
+        include('apps.article.urls')),
 ]
 
 if settings.DEBUG:

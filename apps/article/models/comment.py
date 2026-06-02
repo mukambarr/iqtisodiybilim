@@ -16,7 +16,10 @@ class Comment(models.Model):
     article = models.ForeignKey(
         Article, on_delete=models.CASCADE, related_name='comment_article')
     user = models.ForeignKey(
-        'user.CustomUser', on_delete=models.SET_NULL, null=True, related_name='comment_user')
+        'user.CustomUser',
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='comment_user')
     rate = models.IntegerField(choices=RATE_CHOICES)
     comment = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -24,8 +24,7 @@ class ProfileAdmin(admin.ModelAdmin):
         if obj.profile_image:
             return format_html(
                 '<img src="{}" width="50" height="50" style="object-fit: cover; border-radius: 50%;">',
-                obj.profile_image.url
-            )
+                obj.profile_image.url)
         return "No Image"
 
     image_preview.short_description = "Profile Image"

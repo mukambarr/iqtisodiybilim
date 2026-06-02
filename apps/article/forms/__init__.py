@@ -1,1 +1,1 @@
-from .comment import CommentForm # noqa: F401
+from .comment import CommentForm  # noqa: F401

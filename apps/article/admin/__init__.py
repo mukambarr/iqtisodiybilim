@@ -1,3 +1,3 @@
-from .article import ArticleAdmin # noqa: F401
-from .comment import CommentAdmin # noqa: F401
-from .saved_basket import SavedBasketAdmin, SavedBasketItemAdmin # noqa: F401
+from .article import ArticleAdmin  # noqa: F401
+from .comment import CommentAdmin  # noqa: F401
+from .saved_basket import SavedBasketAdmin, SavedBasketItemAdmin  # noqa: F401

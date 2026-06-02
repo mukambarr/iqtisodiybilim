@@ -1,1 +1,1 @@
-from .custom_user import CustomUserManager # noqa: F401
+from .custom_user import CustomUserManager  # noqa: F401
