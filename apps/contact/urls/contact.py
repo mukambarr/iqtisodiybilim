@@ -1,9 +1,6 @@
 from django.urls import path
 
-from .views import ContactView
-
-
-app_name = 'contact'
+from ..views.contact import ContactView
 
 
 urlpatterns = [

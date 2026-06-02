@@ -1,8 +1,8 @@
 from django.shortcuts import get_object_or_404, render
 from django.views import View
 
-from apps.article.models import Article
-from .models import Category
+from apps.article.models.article import Article
+from ..models.categories import Category
 
 
 class CategoryPageView(View):

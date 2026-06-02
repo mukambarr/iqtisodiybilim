@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Contact
+from ..models.contact import Contact
 
 
 @admin.register(Contact)

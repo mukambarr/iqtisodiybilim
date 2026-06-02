@@ -4,7 +4,7 @@ from django.urls import reverse_lazy
 
 from django.views.generic import FormView
 
-from .forms import ContactForm
+from ..forms.contact import ContactForm
 
 
 class ContactView(FormView):
@@ -20,5 +20,6 @@ class ContactView(FormView):
 
     def form_invalid(self, form):
         messages.error(
-            self.request, "Xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.")
+            self.request,
+            "Xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.")
         return super().form_invalid(form)
