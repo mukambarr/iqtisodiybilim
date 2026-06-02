@@ -1,40 +1,52 @@
-# 📰 IqtisodiyBilim
+<div align="center">
 
-**IqtisodiyBilim** — iqtisodiyot sohasidagi bilimlarni keng auditoriyaga yetkazish maqsadida yaratilgan maqolalar va blog platforma veb-sayti. Django asosida qurilgan.
+# IqtisodiyBilim
 
----
+**Iqtisodiyot sohasidagi bilimlarni keng auditoriyaga yetkazish maqsadida yaratilgan maqolalar va blog platforma veb-sayti.**
 
-## 🌐 Demo
+[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Django](https://img.shields.io/badge/Django-5.x-092E20?style=flat-square&logo=django&logoColor=white)](https://djangoproject.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-336791?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-> [iqtisodiybilim.uz](https://iqtisodiybilim.uz) *(mavjud bo'lsa)*
+**[🌐 iqtisodiybilim.uz](https://iqtisodiybilim.uz)** — Live demo
 
----
-
-## 🚀 Xususiyatlar
-
-- 📝 Maqolalar yaratish, tahrirlash va o'chirish
-- 🗂️ Kategoriyalar bo'yicha filtrlash
-- 🔍 Maqolalar bo'yicha qidiruv
-- 👤 Foydalanuvchi autentifikatsiyasi (ro'yxatdan o'tish / kirish)
-- 🖼️ Rasm yuklash imkoniyati
-- 📱 Responsiv dizayn
-- 🔒 Admin panel orqali boshqaruv
+</div>
 
 ---
 
-## 🛠️ Texnologiyalar
+## Loyiha haqida
 
-| Texnologiya     | Versiya  |
-|-----------------|----------|
-| Python          | 3.10+    |
-| Django          | 4.x+     |
-| PostgreSQL      | 14+      |
-| HTML/CSS        | —        |
-| Bootstrap       | 5.x      |
+**IqtisodiyBilim** — iqtisodiyot, moliya va biznes sohasidagi bilimlarni o'zbek tilida keng auditoriyaga yetkazish uchun qurilgan Django asosidagi blog va maqolalar platformasi.
 
 ---
 
-## ⚙️ O'rnatish
+## Xususiyatlar
+
+- **Maqolalar boshqaruvi** — yaratish, tahrirlash va o'chirish
+- **Kategoriyalar** — bo'limlar bo'yicha filtrlash va navigatsiya
+- **Qidiruv** — maqolalar bo'yicha to'liq matnli qidiruv
+- **Autentifikatsiya** — ro'yxatdan o'tish va kirish tizimi
+- **Rasm yuklash** — maqolalarga media fayl biriktirish
+- **Responsiv dizayn** — barcha qurilmalar uchun moslashgan
+- **Admin panel** — kontent va foydalanuvchilarni boshqarish
+
+---
+
+## Texnologiyalar
+
+| Texnologiya | Versiya |
+|-------------|---------|
+| Python | 3.12+ |
+| Django | 5.x+ |
+| PostgreSQL | 16+ |
+| Bootstrap | 5.x |
+| HTML / CSS | — |
+
+---
+
+## O'rnatish
 
 ### 1. Reponi clone qilish
 
@@ -54,16 +66,18 @@ venv\Scripts\activate           # Windows
 ### 3. Kutubxonalarni o'rnatish
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements/dev.txt
 ```
 
 ### 4. `.env` faylini sozlash
 
-`.env.example` faylini nusxalab, `.env` nomi bilan saqlang va qiymatlarni to'ldiring:
+`.env.example` faylini nusxalab, `.env` nomi bilan saqlang:
 
 ```bash
 cp .env.example .env
 ```
+
+Keyin qiymatlarni to'ldiring:
 
 ```env
 SECRET_KEY=your-secret-key
@@ -94,7 +108,7 @@ Brauzerda oching: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 ---
 
-## 📁 Loyiha tuzilmasi
+## Loyiha tuzilmasi
 
 ```
 iqtisodiybilim/
@@ -104,14 +118,15 @@ iqtisodiybilim/
 ├── templates/            # HTML shablonlar
 ├── static/               # CSS, JS, rasmlar
 ├── media/                # Yuklangan fayllar
-├── requirements.txt
+├── requirements/
+│   └── dev.txt
 ├── manage.py
 └── .env.example
 ```
 
 ---
 
-## 🧪 Testlarni ishga tushirish
+## Testlarni ishga tushirish
 
 ```bash
 python manage.py test
@@ -119,9 +134,9 @@ python manage.py test
 
 ---
 
-## 🤝 Hissa qo'shish
+## Hissa qo'shish
 
-Pull request va issues qabul qilinadi. Katta o'zgartirishlar uchun avval `issue` oching.
+Pull request va issue'lar qabul qilinadi. Katta o'zgartirishlar uchun avval `issue` oching.
 
 1. Fork qiling
 2. Yangi branch yarating: `git checkout -b feature/yangi-xususiyat`
@@ -131,14 +146,16 @@ Pull request va issues qabul qilinadi. Katta o'zgartirishlar uchun avval `issue`
 
 ---
 
-## 📄 Litsenziya
+## Litsenziya
 
 Bu loyiha [MIT](LICENSE) litsenziyasi ostida tarqatiladi.
 
 ---
 
-## 👨‍💻 Muallif
+<div align="center">
 
 **Turdiali Xasanbayev**
-- GitHub: [@turdialixasanbayev](https://github.com/turdialixasanbayev)
-- Veb-sayt: [xasanbayev.uz](https://xasanbayev.uz)
+
+[GitHub](https://github.com/turdialixasanbayev) · [xasanbayev.uz](https://xasanbayev.uz)
+
+</div>
