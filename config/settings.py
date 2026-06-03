@@ -134,7 +134,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
-EMAIL_HOST_USER = 'your@gmail.com'
-EMAIL_HOST_PASSWORD = 'app_password'
+EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
 
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 12  # 12 soat

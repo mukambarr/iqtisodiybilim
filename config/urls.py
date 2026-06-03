@@ -9,6 +9,8 @@ from django.conf import settings
 from django.views.static import serve
 from django.conf.urls.static import static
 
+from .views import CustomPasswordResetView
+
 
 urlpatterns = [
     path(
@@ -35,7 +37,7 @@ urlpatterns = [
     # reset password urls
 
     path('password-reset/',
-         auth_views.PasswordResetView.as_view(),
+         CustomPasswordResetView.as_view(),
          name='password_reset'),
 
     path('password-reset/done/',
