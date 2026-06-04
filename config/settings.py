@@ -122,12 +122,13 @@ MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# SMTP CONFIGURATION
+# SMTP CONFIGURATION (with Brevo email service)
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST = 'smtp-relay.brevo.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
 
 EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
