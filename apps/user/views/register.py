@@ -1,35 +1,37 @@
 from django.views.generic.edit import FormView
 
-from django.contrib.auth import login
 from django.contrib import messages
+from django.shortcuts import redirect
 
 from django.urls import reverse_lazy
 
 from ..forms.register import RegisterForm
+from ..utils.send_verification_link import send_verification_link
 
 
 class RegisterView(FormView):
     template_name = 'pages/register.html'
     form_class = RegisterForm
-    success_url = reverse_lazy('user:my-profile')
+    success_url = reverse_lazy('user:verify-email-sent')
+    dispatch_url = 'user:my-profile'
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect(self.dispatch_url)
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = form.save(commit=False)
 
         user.set_password(form.cleaned_data['password'])
+        user.is_active = False
         user.save()
 
-        login(self.request, user)
+        self.request.session['pending_verify_user_id'] = user.pk
 
-        remember_me = form.cleaned_data.get('remember_me')
+        send_verification_link(self.request, user)
 
-        if remember_me:
-            self.request.session.set_expiry(1209600)  # 14 days
-        else:
-            self.request.session.set_expiry(604800)   # 7 days
-
-        messages.success(self.request, "Ro'yxatdan o'tish muvaffaqiyatli!")
-
+        messages.success(self.request, "Emailingizga tasdiqlash havolasi yuborildi!")
         return super().form_valid(form)
 
     def form_invalid(self, form):

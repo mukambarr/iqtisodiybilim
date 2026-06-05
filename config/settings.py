@@ -37,6 +37,12 @@ DEFAULT_APPS = [
     'django.contrib.staticfiles',
 ]
 
+DEFAULT_APPS += [
+    'django.contrib.sites',  # get_current_site uchun kerak
+]
+
+SITE_ID = 1
+
 THIRD_PARTY_APPS = [
     'django_cleanup.apps.CleanupConfig',
 ]

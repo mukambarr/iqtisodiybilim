@@ -24,14 +24,6 @@ class RegisterForm(forms.ModelForm):
         })
     )
 
-    remember_me = forms.BooleanField(
-        required=False,
-        widget=forms.CheckboxInput(attrs={
-            'class': 'form-check-input',
-            'id': 'id_remember_me',
-        })
-    )
-
     class Meta:
         model = User
         fields = ['email']
@@ -49,7 +41,8 @@ class RegisterForm(forms.ModelForm):
     def clean_email(self):
         email = self.cleaned_data.get('email').strip().lower()
 
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email=email,
+                               is_active=True).exists():
             raise forms.ValidationError("Bu email allaqachon mavjud")
 
         return email

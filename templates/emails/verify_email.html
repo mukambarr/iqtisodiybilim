@@ -1,0 +1,9 @@
+<p>Salom, {{ user.profile.full_name|default:user.email }}!</p>
+
+<p>Ro'yxatdan o'tishni yakunlash uchun quyidagi havolani bosing:</p>
+
+<a href="http://{{ domain }}{% url 'user:verify-email' uid token %}">
+    Emailni tasdiqlash
+</a>
+
+<p>Havola 12 soat amal qiladi.</p>

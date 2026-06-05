@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const form = document.querySelector('form');
     // Saqlanishi kerak bo'lgan elementlar id ro'yxati (Xavfsizlik uchun parollar kiritilmaydi)
-    const fieldsToSave = ['id_email', 'id_remember_me'];
+    const fieldsToSave = ['id_email'];
 
     // Sahifa yuklanganda LocalStorage'dan ma'lumotlarni qayta tiklash
     fieldsToSave.forEach(id => {
