@@ -1,3 +1,5 @@
+import time
+
 from django.views.generic.edit import FormView
 
 from django.contrib import messages
@@ -28,6 +30,8 @@ class RegisterView(FormView):
         user.save()
 
         self.request.session['pending_verify_user_id'] = user.pk
+        self.request.session['verify_email'] = user.email
+        self.request.session['verify_time'] = time.time()
 
         send_verification_link(self.request, user)
 

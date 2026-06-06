@@ -24,7 +24,7 @@
         {% if user and user.email %}
         Tasdiqlash havolasi <strong>{{ user.email }}</strong> manziliga yuborildi.
         {% else %}
-        emailingizga tasdiqlash xati yuborildi.
+        emailingizga tasdiqlash linki yuborildi.
         {% endif %}
     </p>
 
@@ -35,7 +35,7 @@
             <div>
                 <p style="font-weight: 600; margin: 0 0 2px; font-size: 14px;">Kiruvchi xatlarni tekshiring</p>
                 <p style="color: #6b7280; font-size: 13px; margin: 0; line-height: 1.6;">
-                    Emailingizga tasdiqlash xati yuborildi. Havolani bosing va hisobingiz faollashtiriladi.
+                    Emailingizga tasdiqlash linki yuborildi. Havolani bosing va hisobingiz faollashtiriladi.
                 </p>
             </div>
         </div>
@@ -57,7 +57,7 @@
         <div style="display: flex; gap: 12px; align-items: flex-start;">
             <span style="color: #9ca3af; font-size: 18px; margin-top: 2px;">⚠️</span>
             <div>
-                <p style="font-weight: 600; margin: 0 0 2px; font-size: 14px;">Xat kelmadimi?</p>
+                <p style="font-weight: 600; margin: 0 0 2px; font-size: 14px;">Link kelmadimi?</p>
                 <p style="color: #6b7280; font-size: 13px; margin: 0; line-height: 1.6;">
                     Spam yoki keraksiz xatlar papkasini tekshiring.
                 </p>
@@ -73,12 +73,18 @@
     </a>
 
     <p style="margin-top: 1.5rem; font-size: 13px; color: #9ca3af;">
-        Xat kelmadimi?
-        <a href="#" style="color: #3b82f6; text-decoration: none;">
+        Link kelmadimi?
+        <a href="{% url 'user:verify_email_resend' %}" id="resend-btn" style="color: #3b82f6; text-decoration: none;">
             Qayta yuborish
         </a>
     </p>
 
 </div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/resend.js' %}" defer></script>
 
 {% endblock %}

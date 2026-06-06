@@ -7,3 +7,4 @@ from .logout import CustomLogoutView  # noqa: F401
 from .profile import ProfileView  # noqa: F401
 from .register import RegisterView  # noqa: F401
 from .verify_email import VerifyEmailView, VerifyEmailSentView  # noqa: F401
+from .resend_verify_email import ResendVerifyEmailView  # noqa: F401
