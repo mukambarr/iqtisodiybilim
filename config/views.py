@@ -3,7 +3,7 @@ import time
 from django.contrib import messages
 from django.shortcuts import redirect
 from django.views import View
-from django.contrib.auth.views import PasswordResetView
+from django.contrib.auth.views import PasswordResetView, PasswordResetConfirmView
 from django.urls import reverse_lazy
 
 from .forms import CustomPasswordResetForm
@@ -49,3 +49,13 @@ class PasswordResetResendView(View):
             messages.success(request, "Email qayta yuborildi")
 
         return redirect('password_reset_done')
+
+
+class CustomPasswordResetConfirmView(PasswordResetConfirmView):
+    def form_valid(self, form):
+        response = super().form_valid(form)
+
+        self.request.session.pop('reset_email', None)
+        self.request.session.pop('last_reset_time', None)
+
+        return response

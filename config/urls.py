@@ -12,6 +12,7 @@ from django.conf.urls.static import static
 from .views import (
     CustomPasswordResetView,
     PasswordResetResendView,
+    CustomPasswordResetConfirmView,
 )
 
 
@@ -48,7 +49,7 @@ urlpatterns = [
          name='password_reset_done'),
 
     path('reset/<uidb64>/<token>/',
-         auth_views.PasswordResetConfirmView.as_view(),
+         CustomPasswordResetConfirmView.as_view(),
          name='password_reset_confirm'),
 
     path('reset/done/',
