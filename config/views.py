@@ -5,9 +5,12 @@ from django.shortcuts import redirect
 from django.views import View
 from django.contrib.auth.views import PasswordResetView, PasswordResetConfirmView
 from django.urls import reverse_lazy
+from django.template.loader import render_to_string
+from django.utils.timezone import now
 
 from .forms import CustomPasswordResetForm
 from apps.user.utils.rate_limit import SimpleRateLimit
+from apps.common.utils.async_send_email import async_send_email
 
 
 class CustomPasswordResetView(PasswordResetView):
@@ -70,8 +73,40 @@ class PasswordResetResendView(View):
 class CustomPasswordResetConfirmView(PasswordResetConfirmView):
     def form_valid(self, form):
         response = super().form_valid(form)
+        request = self.request
+        user = form.user
 
-        self.request.session.pop('reset_email', None)
-        self.request.session.pop('last_reset_time', None)
+        request.session.pop('reset_email', None)
+        request.session.pop('last_reset_time', None)
+
+        ip = request.META.get("REMOTE_ADDR")
+        user_agent = request.META.get("HTTP_USER_AGENT")
+
+        message = f"""
+        Assalomu alaykum,
+
+        Sizning parolingiz muvaffaqiyatli o'zgartirildi.
+
+        IP: {ip}
+        Device: {user_agent}
+
+        Vaqt: {now().strftime('%Y-%m-%d %H:%M:%S')}
+
+        Agar bu amalni siz bajarmagan bo'lsangiz, darhol support bilan bog'laning.
+        """.strip()
+
+        html_message = render_to_string("emails/password_changed.html", {
+            "user": user,
+            "time": now(),
+            'ip': ip,
+            'user_agent': user_agent,
+        })
+
+        async_send_email(
+            subject="Parolingiz o'zgartirildi",
+            message=message,
+            to_email=user.email,
+            html_message=html_message,
+        )
 
         return response
