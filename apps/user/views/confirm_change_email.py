@@ -54,6 +54,7 @@ class ConfirmEmailChangeView(View):
         login(request=request, user=user)
 
         request.session.pop('new_email', None)
+        request.session.pop('email_last_sent', None)
 
         messages.success(request, "Email muvaffaqiyatli yangilandi")
 

@@ -14,6 +14,7 @@ from ..views.change_password import (
 
 from ..views.confirm_change_email import ConfirmEmailChangeView
 from ..views.change_email_sent import ChangeEmailSentView
+from ..views.resend_change_email_verify_link import ResendChangeEmailView
 
 
 urlpatterns = [
@@ -29,5 +30,10 @@ urlpatterns = [
         "change-email/sent/",
         ChangeEmailSentView.as_view(),
         name="change-email-sent"
+    ),
+    path(
+        "change-email/resend/",
+        ResendChangeEmailView.as_view(),
+        name="change-email-resend"
     ),
 ]

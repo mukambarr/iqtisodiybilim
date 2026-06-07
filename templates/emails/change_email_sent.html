@@ -45,7 +45,7 @@
         <div style="display: flex; gap: 12px; align-items: flex-start;">
             <span style="color: #9ca3af; font-size: 18px; margin-top: 2px;">⏰</span>
             <div>
-                <p style="font-weight: 600; margin: 0 0 2px; font-size: 14px;">Havola 24 soat amal qiladi</p>
+                <p style="font-weight: 600; margin: 0 0 2px; font-size: 14px;">Havola 12 soat amal qiladi</p>
                 <p style="color: #6b7280; font-size: 13px; margin: 0; line-height: 1.6;">
                     Muddati o'tgan bo'lsa, yangi havola so'rashingiz mumkin.
                 </p>
@@ -74,7 +74,7 @@
 
     <p style="margin-top: 1.5rem; font-size: 13px; color: #9ca3af;">
         Link kelmadimi?
-        <a href="#" id="resend-btn" style="color: #3b82f6; text-decoration: none;">
+        <a href="{% url 'user:change-email-resend' %}" id="resend-btn" style="color: #3b82f6; text-decoration: none;">
             Qayta yuborish
         </a>
     </p>

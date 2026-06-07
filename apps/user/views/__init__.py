@@ -10,3 +10,4 @@ from .verify_email import VerifyEmailView, VerifyEmailSentView  # noqa: F401
 from .resend_verify_email import ResendVerifyEmailView  # noqa: F401
 from .confirm_change_email import ConfirmEmailChangeView  # noqa: F401
 from .change_email_sent import ChangeEmailSentView  # noqa: F401
+from .resend_change_email_verify_link import ResendChangeEmailView  # noqa: F401
