@@ -6,6 +6,7 @@ from django.urls import reverse_lazy
 from django.views.generic.edit import FormView
 
 from ..utils.rate_limit import SimpleRateLimit
+from apps.common.utils.async_send_email import async_send_email
 
 
 from ..forms.login import (
@@ -47,6 +48,26 @@ class LoginView(FormView):
             self.request.session.set_expiry(1209600)  # 2 hafta
         else:
             self.request.session.set_expiry(0)  # browser yopilganda logout
+
+        ip = self.request.META.get("REMOTE_ADDR")
+        user_agent = self.request.META.get("HTTP_USER_AGENT")
+
+        async_send_email(
+            subject="Akkauntga kirish amalga oshirildi",
+            message=f"""
+            Assalomu alaykum,
+
+            Sizning akkauntingizga kirish amalga oshirildi.
+
+            IP manzil: {ip}
+            Qurilma: {user_agent}
+
+            Agar bu siz bo'lmasangiz:
+                - darhol parolingizni o'zgartiring
+                - support bilan bog'laning
+            """.strip(),
+            to_email=user.email,
+        )
 
         messages.success(
             self.request,

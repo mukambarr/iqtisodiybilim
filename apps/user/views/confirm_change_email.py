@@ -9,6 +9,7 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.tokens import default_token_generator
 
 from django.core.signing import TimestampSigner, BadSignature, SignatureExpired
+from apps.common.utils.async_send_email import async_send_email
 
 
 User = get_user_model()
@@ -52,6 +53,22 @@ class ConfirmEmailChangeView(View):
         user.save()
 
         login(request=request, user=user)
+
+        async_send_email(
+            subject="Sizning emailingiz o'zgartirildi.",
+            message=f"""
+            Agar bu siz bo'lmasangiz:
+                - darhol parolni o'zgartiring
+                - support bilan bog'laning
+            """,
+            to_email=user.email,
+        )
+
+        async_send_email(
+            subject="Sizning emailingiz muvaffaqiyatli yangilandi.",
+            message="Endi ushbu email orqali tizimga kirishingiz mumkin.",
+            to_email=new_email,
+        )
 
         request.session.pop('new_email', None)
         request.session.pop('email_last_sent', None)

@@ -12,6 +12,7 @@ from ..forms.change_password import (
 )
 
 from ..utils.rate_limit import SimpleRateLimit
+from apps.common.utils.async_send_email import async_send_email
 
 
 class ChangePasswordView(LoginRequiredMixin, FormView):
@@ -53,6 +54,26 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
             if data.get("_auth_user_id") == str(user.id):
                 if session.session_key != self.request.session.session_key:
                     session.delete()
+
+        ip = self.request.META.get("REMOTE_ADDR")
+        user_agent = self.request.META.get("HTTP_USER_AGENT")
+
+        async_send_email(
+            subject="Parolingiz o'zgartirildi",
+            message=f"""
+            Assalomu alaykum,
+
+            Sizning akkauntingiz paroli muvaffaqiyatli o'zgartirildi.
+
+            IP: {ip}
+            Qurilma: {user_agent}
+
+            Agar bu amalni siz bajarmagan bo'lsangiz:
+            - darhol parolingizni o'zgartiring
+            - support bilan bog'laning
+            """.strip(),
+            to_email=user.email,
+        )
 
         messages.success(
             self.request, "Parolingiz muvaffaqiyatli o'zgartirildi")

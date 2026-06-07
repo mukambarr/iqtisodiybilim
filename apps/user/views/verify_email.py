@@ -6,6 +6,8 @@ from django.utils.http import urlsafe_base64_decode
 from django.utils.encoding import force_str
 from django.contrib.auth.tokens import default_token_generator
 
+from apps.common.utils.async_send_email import async_send_email
+
 
 User = get_user_model()
 
@@ -21,6 +23,19 @@ class VerifyEmailView(View):
         if user is not None and default_token_generator.check_token(user, token):
             user.is_active = True
             user.save()
+            async_send_email(
+                subject="Xush kelibsiz! Akkauntingiz tayyor 🎉",
+                message=f"""
+                Assalomu alaykum {user.email},
+
+                Siz muvaffaqiyatli ro'yxatdan o'tdingiz va emailingiz tasdiqlandi.
+
+                Endi tizimdan to'liq foydalanishingiz mumkin.
+
+                — Team iqtisodiybilim.uz
+                """.strip(),
+                to_email=user.email,
+            )
             request.session.pop('pending_verify_user_id', None)
             request.session.pop('verify_email', None)
             request.session.pop('verify_time', None)
