@@ -20,7 +20,7 @@ class ResendVerifyEmailView(View):
             messages.error(request, "60 soniya kuting")
             return redirect('user:verify-email-sent')
 
-        email = request.session.get('verify_email')
+        email = request.session.get('verify_email', None)
 
         if not email:
             messages.error(request, "Email topilmadi")

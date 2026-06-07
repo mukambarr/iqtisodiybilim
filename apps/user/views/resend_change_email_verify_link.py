@@ -11,7 +11,7 @@ class ResendChangeEmailView(View):
     COOLDOWN = 60
 
     def get(self, request):
-        new_email = request.session.get("new_email")
+        new_email = request.session.get("new_email", None)
 
         if not new_email:
             messages.error(request, "Email topilmadi. Qaytadan urinib ko'ring.")

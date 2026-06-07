@@ -9,6 +9,7 @@ from django.urls import reverse_lazy
 
 from ..forms.register import RegisterForm
 from ..utils.send_verification_link import send_verification_link
+from ..utils.rate_limit import SimpleRateLimit
 
 
 class RegisterView(FormView):
@@ -17,9 +18,19 @@ class RegisterView(FormView):
     success_url = reverse_lazy('user:verify-email-sent')
     dispatch_url = 'user:my-profile'
 
+    rate_limiter = SimpleRateLimit(limit=3, window=60)
+
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             return redirect(self.dispatch_url)
+
+        ip = request.META.get("REMOTE_ADDR")
+        key = f"register_rate_{ip}"
+
+        if self.rate_limiter.is_limited(request, key):
+            messages.error(request, "Juda ko‘p urinish. Keyinroq qayta urinib ko‘ring.")
+            return redirect("user:register")
+
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):

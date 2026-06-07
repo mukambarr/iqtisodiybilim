@@ -22,6 +22,8 @@ class VerifyEmailView(View):
             user.is_active = True
             user.save()
             request.session.pop('pending_verify_user_id', None)
+            request.session.pop('verify_email', None)
+            request.session.pop('verify_time', None)
             login(request, user)
             messages.success(request, "Email tasdiqlandi! Xush kelibsiz.")
             return redirect('user:my-profile')
@@ -34,7 +36,7 @@ class VerifyEmailSentView(View):
     template_name = 'emails/verify_email_sent.html'
 
     def get(self, request):
-        user_id = request.session.get('pending_verify_user_id')
+        user_id = request.session.get('pending_verify_user_id', None)
         user = None
 
         if user_id:

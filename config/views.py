@@ -7,6 +7,7 @@ from django.contrib.auth.views import PasswordResetView, PasswordResetConfirmVie
 from django.urls import reverse_lazy
 
 from .forms import CustomPasswordResetForm
+from apps.user.utils.rate_limit import SimpleRateLimit
 
 
 class CustomPasswordResetView(PasswordResetView):
@@ -14,6 +15,21 @@ class CustomPasswordResetView(PasswordResetView):
 
     template_name = "registration/password_reset_form.html"
     success_url = reverse_lazy("password_reset_done")
+
+    rate_limiter = SimpleRateLimit(limit=3, window=60)
+
+    def dispatch(self, request, *args, **kwargs):
+        ip = request.META.get("REMOTE_ADDR")
+        key = f"password_reset_{ip}"
+
+        if self.rate_limiter.is_limited(request, key):
+            messages.error(
+                request,
+                "Juda ko'p urinish. 1 daqiqa kuting va qayta urinib ko'ring."
+            )
+            return redirect("password_reset")
+
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         self.request.session['reset_email'] = form.cleaned_data['email']
@@ -24,7 +40,7 @@ class CustomPasswordResetView(PasswordResetView):
 class PasswordResetResendView(View):
     def get(self, request):
         last_sent = request.session.get('last_reset_time', 0)
-        email = request.session.get('reset_email')
+        email = request.session.get('reset_email', None)
 
         if time.time() - last_sent < 60:
             messages.error(request, "60 soniya kuting")

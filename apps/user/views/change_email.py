@@ -2,10 +2,12 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 from django.urls import reverse_lazy
+from django.shortcuts import redirect
 from django.views.generic.edit import FormView
 
 from ..forms.change_email import ChangeEmailForm
 from ..utils.change_email_verification_link import send_change_email_verification_link
+from ..utils.rate_limit import SimpleRateLimit
 
 
 class ChangeEmailView(LoginRequiredMixin, FormView):
@@ -14,10 +16,25 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
     success_url = reverse_lazy("user:change-email-sent")
     login_url = reverse_lazy("user:login")
 
+    rate_limiter = SimpleRateLimit(limit=3, window=60)
+
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         kwargs["user"] = self.request.user
         return kwargs
+
+    def dispatch(self, request, *args, **kwargs):
+        ip = request.META.get("REMOTE_ADDR")
+        key = f"change_email_{ip}"
+
+        if self.rate_limiter.is_limited(request, key):
+            messages.error(
+                request,
+                "Juda ko'p urinish. 1 daqiqa kuting."
+            )
+            return redirect("user:change-email")
+
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         new_email = form.cleaned_data["email"]

@@ -4,11 +4,14 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.sessions.models import Session
 
 from django.urls import reverse_lazy
+from django.shortcuts import redirect
 from django.views.generic.edit import FormView
 
 from ..forms.change_password import (
     ChangePasswordForm,
 )
+
+from ..utils.rate_limit import SimpleRateLimit
 
 
 class ChangePasswordView(LoginRequiredMixin, FormView):
@@ -17,10 +20,25 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
     success_url = reverse_lazy("user:my-profile")
     login_url = reverse_lazy("user:login")
 
+    rate_limiter = SimpleRateLimit(limit=3, window=60)
+
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         kwargs["user"] = self.request.user
         return kwargs
+
+    def dispatch(self, request, *args, **kwargs):
+        ip = request.META.get("REMOTE_ADDR")
+        key = f"change_email_{ip}"
+
+        if self.rate_limiter.is_limited(request, key):
+            messages.error(
+                request,
+                "Juda ko'p urinish. 1 daqiqa kuting."
+            )
+            return redirect("user:change-password")
+
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = self.request.user

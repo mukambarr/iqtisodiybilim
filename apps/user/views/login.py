@@ -5,6 +5,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic.edit import FormView
 
+from ..utils.rate_limit import SimpleRateLimit
+
 
 from ..forms.login import (
     LoginForm,
@@ -16,10 +18,20 @@ class LoginView(FormView):
     form_class = LoginForm
     url = reverse_lazy("user:my-profile")
 
+    rate_limiter = SimpleRateLimit(limit=5, window=60)
+
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             messages.info(request, "Siz allaqachon tizimga kirgansiz!")
             return redirect(self.url)
+
+        ip = request.META.get("REMOTE_ADDR")
+        key = f"login_rate_{ip}"
+
+        if self.rate_limiter.is_limited(request, key):
+            messages.error(request, "Juda ko'p urinish. 1 daqiqa kuting.")
+            return redirect("user:login")
+
         return super().dispatch(request, *args, **kwargs)
 
     def get_form_kwargs(self):
