@@ -1,6 +1,14 @@
 const form = document.getElementById('contactForm');
 
-const fields = ['full_name', 'email', 'message'];
+const fields = [
+    'full_name',
+    'instagram_username',
+    'telegram_username',
+    'phone_number',
+    'subject',
+    'email',
+    'message',
+];
 
 // LOAD (page ochilganda)
 window.addEventListener('load', () => {
