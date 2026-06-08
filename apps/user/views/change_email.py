@@ -8,6 +8,7 @@ from django.views.generic.edit import FormView
 from ..forms.change_email import ChangeEmailForm
 from ..utils.change_email_verification_link import send_change_email_verification_link
 from ..utils.rate_limit import SimpleRateLimit
+from apps.common.utils.network import get_client_ip
 
 
 class ChangeEmailView(LoginRequiredMixin, FormView):
@@ -24,7 +25,7 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
         return kwargs
 
     def dispatch(self, request, *args, **kwargs):
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         key = f"change_email_{ip}"
 
         if self.rate_limiter.is_limited(request, key):

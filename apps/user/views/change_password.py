@@ -13,6 +13,7 @@ from ..forms.change_password import (
 
 from ..utils.rate_limit import SimpleRateLimit
 from apps.common.utils.async_send_email import async_send_email
+from apps.common.utils.network import get_client_ip
 
 
 class ChangePasswordView(LoginRequiredMixin, FormView):
@@ -29,7 +30,7 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
         return kwargs
 
     def dispatch(self, request, *args, **kwargs):
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         key = f"change_email_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
@@ -55,7 +56,7 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
                 if session.session_key != self.request.session.session_key:
                     session.delete()
 
-        ip = self.request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(self.request)
         user_agent = self.request.META.get("HTTP_USER_AGENT")
 
         async_send_email(

@@ -7,6 +7,7 @@ from django.views.generic.edit import FormView
 
 from ..utils.rate_limit import SimpleRateLimit
 from apps.common.utils.async_send_email import async_send_email
+from apps.common.utils.network import get_client_ip
 
 
 from ..forms.login import (
@@ -26,7 +27,7 @@ class LoginView(FormView):
             messages.info(request, "Siz allaqachon tizimga kirgansiz!")
             return redirect(self.url)
 
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         key = f"login_rate_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
@@ -49,7 +50,7 @@ class LoginView(FormView):
         else:
             self.request.session.set_expiry(0)  # browser yopilganda logout
 
-        ip = self.request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(self.request)
         user_agent = self.request.META.get("HTTP_USER_AGENT")
 
         async_send_email(

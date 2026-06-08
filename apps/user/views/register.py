@@ -10,6 +10,7 @@ from django.urls import reverse_lazy
 from ..forms.register import RegisterForm
 from ..utils.send_verification_link import send_verification_link
 from ..utils.rate_limit import SimpleRateLimit
+from apps.common.utils.network import get_client_ip
 
 
 class RegisterView(FormView):
@@ -24,11 +25,11 @@ class RegisterView(FormView):
         if request.user.is_authenticated:
             return redirect(self.dispatch_url)
 
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         key = f"register_rate_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
-            messages.error(request, "Juda ko‘p urinish. Keyinroq qayta urinib ko‘ring.")
+            messages.error(request, "Juda ko'p urinish. Keyinroq qayta urinib ko'ring.")
             return redirect("user:register")
 
         return super().dispatch(request, *args, **kwargs)

@@ -1,15 +1,17 @@
 import logging
 
-from django.contrib.auth.forms import PasswordResetForm
-from django.core.mail import EmailMultiAlternatives
-from django.template import loader
-
 from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import PasswordResetForm
+
+from django.core.mail import EmailMultiAlternatives
+
+from django.template import loader
 
 from apps.common.utils.run_in_background import run_in_background
 
 
 logger = logging.getLogger(__name__)
+
 
 UserModel = get_user_model()
 

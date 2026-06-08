@@ -1,9 +1,9 @@
 import time
 
 from django.contrib import messages
+from django.contrib.auth.views import PasswordResetView, PasswordResetConfirmView
 from django.shortcuts import redirect
 from django.views import View
-from django.contrib.auth.views import PasswordResetView, PasswordResetConfirmView
 from django.urls import reverse_lazy
 from django.template.loader import render_to_string
 from django.utils.timezone import now
@@ -11,6 +11,7 @@ from django.utils.timezone import now
 from .forms import CustomPasswordResetForm
 from apps.user.utils.rate_limit import SimpleRateLimit
 from apps.common.utils.async_send_email import async_send_email
+from apps.common.utils.network import get_client_ip
 
 
 class CustomPasswordResetView(PasswordResetView):
@@ -22,14 +23,13 @@ class CustomPasswordResetView(PasswordResetView):
     rate_limiter = SimpleRateLimit(limit=3, window=60)
 
     def dispatch(self, request, *args, **kwargs):
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         key = f"password_reset_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
             messages.error(
                 request,
-                "Juda ko'p urinish. 1 daqiqa kuting va qayta urinib ko'ring."
-            )
+                "Juda ko'p urinish amalga oshirildi. Iltimos, 1 daqiqa kutib, qayta urinib ko'ring")
             return redirect("password_reset")
 
         return super().dispatch(request, *args, **kwargs)
@@ -46,13 +46,15 @@ class PasswordResetResendView(View):
         email = request.session.get('reset_email', None)
 
         if time.time() - last_sent < 60:
-            messages.error(request, "60 soniya kuting")
+            messages.error(request, "Iltimos, 60 soniya kutib, qayta urinib ko'ring")
             return redirect('password_reset_done')
 
         request.session['last_reset_time'] = time.time()
 
         if not email:
-            messages.error(request, "Email topilmadi")
+            messages.error(
+                request,
+                "So'rov muddati tugagan. Iltimos, qaytadan urinib ko'ring")
             return redirect('password_reset')
 
         form = CustomPasswordResetForm({'email': email})
@@ -65,7 +67,9 @@ class PasswordResetResendView(View):
                 email_template_name='registration/password_reset_email.html'
             )
 
-            messages.success(request, "Email qayta yuborildi")
+            messages.success(
+                request,
+                "Agar kiritilgan email manzil tizimda mavjud bo'lsa, parolni tiklash bo'yicha ko'rsatmalar yuborildi")
 
         return redirect('password_reset_done')
 
@@ -79,31 +83,32 @@ class CustomPasswordResetConfirmView(PasswordResetConfirmView):
         request.session.pop('reset_email', None)
         request.session.pop('last_reset_time', None)
 
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(self.request)
         user_agent = request.META.get("HTTP_USER_AGENT")
 
         message = f"""
         Assalomu alaykum,
 
-        Sizning parolingiz muvaffaqiyatli o'zgartirildi.
+        Sizning akkauntingiz paroli muvaffaqiyatli o'zgartirildi.
 
-        IP: {ip}
-        Device: {user_agent}
+        Vaqt: {now().strftime('%d-%m-%Y %H:%M')}
+        IP manzil: {ip}
+        Qurilma: {user_agent}
 
-        Vaqt: {now().strftime('%Y-%m-%d %H:%M:%S')}
+        Agar bu amalni siz bajarmagan bo'lsangiz, iltimos darhol parolingizni qayta o'zgartiring va support bilan bog'laning.
 
-        Agar bu amalni siz bajarmagan bo'lsangiz, darhol support bilan bog'laning.
+        Bu xabar xavfsizlik maqsadida yuborildi.
         """.strip()
 
-        html_message = render_to_string("emails/password_changed.html", {
+        html_message = render_to_string("registration/password_changed.html", {
             "user": user,
-            "time": now(),
+            "time": now().strftime('%d-%m-%Y %H:%M'),
             'ip': ip,
             'user_agent': user_agent,
         })
 
         async_send_email(
-            subject="Parolingiz o'zgartirildi",
+            subject="Parolingiz muvaffaqiyatli o'zgartirildi",
             message=message,
             to_email=user.email,
             html_message=html_message,

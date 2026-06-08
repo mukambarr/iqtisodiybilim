@@ -8,6 +8,7 @@ from django.contrib.sessions.models import Session
 from django.utils import timezone
 
 from apps.common.utils.async_send_email import async_send_email
+from apps.common.utils.network import get_client_ip
 
 
 def delete_user_sessions(user):
@@ -29,7 +30,7 @@ class DeleteAccountView(LoginRequiredMixin, View):
     def post(self, request):
         user = request.user
 
-        ip = request.META.get("REMOTE_ADDR")
+        ip = get_client_ip(request)
         user_agent = request.META.get("HTTP_USER_AGENT")
 
         async_send_email(
