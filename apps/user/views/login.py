@@ -1,3 +1,5 @@
+import hashlib
+
 from django.contrib import messages
 from django.contrib.auth import login
 
@@ -7,8 +9,11 @@ from django.views.generic.edit import FormView
 from django.utils import timezone
 
 from ..utils.rate_limit import SimpleRateLimit
+from ..utils.generate_code import generate_6_digit_code
 from apps.common.utils.async_send_email import async_send_email
 from apps.common.utils.network import get_client_ip
+
+from ..models.two_fa import TwoFACode
 
 
 from ..forms.login import (
@@ -46,6 +51,36 @@ class LoginView(FormView):
 
     def form_valid(self, form):
         user = form.get_user()
+
+        if user.is_2fa_enabled:
+            TwoFACode.objects.filter(user=user).delete()
+
+            code = generate_6_digit_code()
+            hashed_code = hashlib.sha256(code.encode()).hexdigest()
+
+            TwoFACode.objects.create(user=user, code=hashed_code)
+
+            async_send_email(
+                subject="Tasdiqlash kodi",
+                message=f"""
+                Assalomu alaykum,
+
+                Tizimga kirish uchun tasdiqlash kodingiz:
+
+                {code}
+
+                Kod 5 daqiqa davomida amal qiladi.
+                Agar bu siz bo'lmasangiz, ushbu xabarni e'tiborsiz qoldiring.
+                """.strip(),
+                to_email=user.email,
+            )
+
+            self.request.session['pre_2fa_user_id'] = user.id
+            self.request.session['pre_2fa_remember_me'] = form.cleaned_data.get(
+                'remember_me', False)
+
+            return redirect('user:login-verify')
+
         login(self.request, user)
 
         if form.cleaned_data.get("remember_me"):
