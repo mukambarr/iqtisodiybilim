@@ -15,11 +15,11 @@ class ContactView(FormView):
     def form_valid(self, form):
         form.save()
         messages.success(
-            self.request, 'Sizning xabaringiz muvaffaqiyatli yuborildi!')
+            self.request, "Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz")
         return super().form_valid(form)
 
     def form_invalid(self, form):
         messages.error(
             self.request,
-            "Xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.")
+            "Xabaringizni yuborib bo'lmadi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring")
         return super().form_invalid(form)

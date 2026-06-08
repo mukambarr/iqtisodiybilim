@@ -56,7 +56,7 @@ class ArticleDetailPage(View):
 
         if not request.user.is_authenticated:
             messages.info(
-                request, "Fikr qoldirish uchun tizimga kirishingiz kerak")
+                request, "Fikr qoldirish uchun tizimga kirishingiz kerak 😊")
             return redirect(url)
 
         article = get_object_or_404(Article, slug__exact=article_slug)
@@ -70,7 +70,7 @@ class ArticleDetailPage(View):
             comment.save()
 
             messages.success(
-                request, "Fikringiz muvaffaqiyatli joylashtirildi")
+                request, "Fikringiz uchun rahmat! U muvaffaqiyatli joylashtirildi")
             return redirect(article.get_absolute_url())
 
         comments = Comment.objects.filter(

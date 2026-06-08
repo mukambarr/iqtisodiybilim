@@ -22,11 +22,11 @@ class ToggleSaveArticleView(LoginRequiredMixin, View):
 
         if saved_item.exists():
             saved_item.delete()
-            messages.success(request, "Maqola saqlanganlardan olib tashlandi.")
+            messages.success(request, "Maqola saqlanganlardan olib tashlandi")
         else:
             SavedBasketItem.objects.create(
                 saved_basket=basket, article=article)
-            messages.success(request, "Maqola muvaffaqiyatli saqlandi.")
+            messages.success(request, "Maqola saqlab qo'yildi")
 
         return redirect(request.META.get('HTTP_REFERER', '/'))
 
@@ -47,7 +47,7 @@ class SavedArticlesView(LoginRequiredMixin, View):
                 "items": [],
                 "items_count": 0,
             }
-            messages.info(request, "Siz saqlangan maqolalarga ega emassiz.")
+            messages.info(request, "Sizda saqlangan maqolalar yo'q")
             return render(request, 'pages/saved_articles.html', context)
 
         context = {

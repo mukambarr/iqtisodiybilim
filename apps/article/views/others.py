@@ -43,9 +43,10 @@ class DeleteComment(View):
             Comment.objects.select_related('user', 'article'), id=comment_id)
 
         if request.user != comment.user:
-            messages.error(request, "Bu fikrni o'chirishga ruxsat yo'q")
+            messages.error(
+                request, "Siz faqat o'zingiz yozgan fikrlarni o'chira olasiz")
             return redirect(comment.article.get_absolute_url())
 
         comment.delete()
-        messages.success(request, "Fikr muvaffaqiyatli o'chirildi")
+        messages.success(request, "Fikringiz o'chirildi")
         return redirect(comment.article.get_absolute_url())
