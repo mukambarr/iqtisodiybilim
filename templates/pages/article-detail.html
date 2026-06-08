@@ -56,12 +56,12 @@
 
     <!-- AUTHOR -->
     <div class="author-row">
-        <img src="{% if article.author.profile_image %}{{ article.author.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
-            alt="{{ article.author.get_full_name }}">
+        <img src="{% if article.author.profile.profile_image %}{{ article.author.profile.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+            alt="{{ article.author.profile.full_name }}">
         <div>
-            <strong>{{ article.author.get_full_name|default:"Admin" }}</strong>
-            {% if article.author.bio %}
-            <span>{{ article.author.bio|truncatechars:80 }}</span>
+            <strong>{{ article.author.profile.full_name|default:"Foydalanuvchi" }}</strong>
+            {% if article.author.profile.bio %}
+            <span>{{ article.author.profile.bio|truncatechars:80 }}</span>
             {% endif %}
         </div>
     </div>
@@ -141,11 +141,11 @@
             {% for comment in comments %}
             <div class="comment-card">
                 <div class="comment-head">
-                    {% if comment.user.profile_image %}
-                    <img src="{{ comment.user.profile_image.url }}" alt="{{ comment.user.get_full_name }}">
+                    {% if comment.user.profile.profile_image %}
+                    <img src="{{ comment.user.profile.profile_image.url }}" alt="{{ comment.user.profile.full_name }}">
                     {% endif %}
                     <div>
-                        <strong>{{ comment.user.get_full_name }}</strong>
+                        <strong>{{ comment.user.profile.full_name }}</strong>
                         <time>{{ comment.created_at|date:"d.m.Y H:i" }}</time>
                     </div>
                     {% if comment.rate %}
