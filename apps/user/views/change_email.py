@@ -31,8 +31,7 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
         if self.rate_limiter.is_limited(request, key):
             messages.error(
                 request,
-                "Juda ko'p urinish. 1 daqiqa kuting."
-            )
+                "Siz juda tez-tez urinmoqdasiz. Iltimos, 1 daqiqa kutib, yana urinib ko'ring")
             return redirect("user:change-email")
 
         return super().dispatch(request, *args, **kwargs)
@@ -50,11 +49,13 @@ class ChangeEmailView(LoginRequiredMixin, FormView):
 
         messages.success(
             self.request,
-            "Tasdiqlash havolasi yangi emailingizga yuborildi"
+            "Yangi emailingizga tasdiqlash havolasi yuborildi. Iltimos, emailingizni tekshirib ko'ring"
         )
 
         return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(self.request, "Iltimos, xatolarni tuzating")
+        messages.error(
+            self.request,
+            "Iltimos, kiritilgan ma'lumotlarni tekshirib qayta urinib ko'ring")
         return super().form_invalid(form)

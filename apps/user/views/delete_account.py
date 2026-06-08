@@ -42,10 +42,11 @@ class DeleteAccountView(LoginRequiredMixin, View):
 
             IP: {ip}
             Qurilma: {user_agent}
+            Vaqt: {timezone.now().strftime('%Y-%m-%d %H:%M')}
 
             Agar bu amalni siz bajarmagan bo'lsangiz:
-            - darhol support bilan bog'laning
-            - imkon qadar tezroq murojaat qiling
+                - darhol support bilan bog'laning
+                - imkon qadar tezroq murojaat qiling
             """.strip(),
             to_email=user.email,
         )
@@ -57,5 +58,5 @@ class DeleteAccountView(LoginRequiredMixin, View):
         user.delete()
 
         messages.success(
-            request, "Sizning hisobingiz muvaffaqiyatli o'chirildi")
+            request, "Sizning akkauntingiz muvaffaqiyatli o'chirildi")
         return redirect('article:home')

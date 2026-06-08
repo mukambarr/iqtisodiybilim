@@ -4,6 +4,7 @@ from django.contrib.auth import login
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic.edit import FormView
+from django.utils import timezone
 
 from ..utils.rate_limit import SimpleRateLimit
 from apps.common.utils.async_send_email import async_send_email
@@ -31,7 +32,9 @@ class LoginView(FormView):
         key = f"login_rate_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
-            messages.error(request, "Juda ko'p urinish. 1 daqiqa kuting.")
+            messages.error(
+                request,
+                "Xavfsizlik sababli login urinishlari vaqtincha cheklangan. Iltimos, 1 daqiqa kuting")
             return redirect("user:login")
 
         return super().dispatch(request, *args, **kwargs)
@@ -54,31 +57,35 @@ class LoginView(FormView):
         user_agent = self.request.META.get("HTTP_USER_AGENT")
 
         async_send_email(
-            subject="Akkauntga kirish amalga oshirildi",
+            subject="Xavfsizlik ogohlantirishi: yangi login aniqlandi",
             message=f"""
             Assalomu alaykum,
 
-            Sizning akkauntingizga kirish amalga oshirildi.
+            Sizning akkauntingizga yangi qurilmadan kirish amalga oshirildi.
 
             IP manzil: {ip}
             Qurilma: {user_agent}
+            Vaqt: {timezone.now().strftime('%Y-%m-%d %H:%M')}
 
             Agar bu siz bo'lmasangiz:
                 - darhol parolingizni o'zgartiring
+                - barcha faol sessiyalarni tekshiring
                 - support bilan bog'laning
+
+            Bu xabar xavfsizlik maqsadida yuborildi.
             """.strip(),
             to_email=user.email,
         )
 
         messages.success(
             self.request,
-            "Kirish muvaffaqiyatli! qaytib kelganingizdan xursandmiz"
+            "Xush kelibsiz! Siz muvaffaqiyatli tizimga kirdingiz"
         )
         return redirect(self.url)
 
     def form_invalid(self, form):
         messages.error(
             self.request,
-            "Yaroqsiz email yoki parol"
+            "Kiritilgan ma'lumotlar noto'g'ri. Iltimos, qayta urinib ko'ring"
         )
         return super().form_invalid(form)

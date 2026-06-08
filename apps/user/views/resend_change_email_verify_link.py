@@ -14,13 +14,17 @@ class ResendChangeEmailView(View):
         new_email = request.session.get("new_email", None)
 
         if not new_email:
-            messages.error(request, "Email topilmadi. Qaytadan urinib ko'ring.")
+            messages.error(
+                request,
+                "Tasdiqlash jarayoni topilmadi. Iltimos, qaytadan urinib ko'ring")
             return redirect("user:change-email")
 
         last_sent = request.session.get("email_last_sent", 0)
 
         if time.time() - last_sent < self.COOLDOWN:
-            messages.error(request, "60 soniya kuting, qayta yuborish mumkin emas.")
+            messages.error(
+                request,
+                "Xavfsizlik sababli qayta yuborish vaqtincha cheklangan. Iltimos, 60 soniya kuting")
             return redirect("user:change-email-sent")
 
         send_change_email_verification_link(
@@ -31,6 +35,6 @@ class ResendChangeEmailView(View):
 
         request.session["email_last_sent"] = time.time()
 
-        messages.success(request, "Tasdiqlash linki qayta yuborildi")
+        messages.success(request, "Yangi tasdiqlash havolasi emailingizga yuborildi")
 
         return redirect("user:change-email-sent")

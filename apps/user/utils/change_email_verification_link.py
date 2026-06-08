@@ -22,12 +22,10 @@ def send_change_email_verification_link(request, user, new_email):
 
     html_message = render_to_string('emails/change_email_verify.html', {
         'user': user,
-        "new_email": new_email,
         "email": signed_email,
         'domain': current_site.domain,
         'uid': urlsafe_base64_encode(force_bytes(user.pk)),
         'token': default_token_generator.make_token(user),
-        'name': user.profile.full_name or new_email,
     })
 
     async_send_email(

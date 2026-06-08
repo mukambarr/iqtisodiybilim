@@ -24,15 +24,17 @@ class VerifyEmailView(View):
             user.is_active = True
             user.save()
             async_send_email(
-                subject="Xush kelibsiz! Akkauntingiz tayyor 🎉",
+                subject="Akkauntingiz muvaffaqiyatli faollashtirildi",
                 message=f"""
                 Assalomu alaykum {user.email},
 
-                Siz muvaffaqiyatli ro'yxatdan o'tdingiz va emailingiz tasdiqlandi.
+                Sizning akkauntingiz muvaffaqiyatli faollashtirildi.
 
-                Endi tizimdan to'liq foydalanishingiz mumkin.
+                Endi siz tizimdan to'liq foydalanishingiz mumkin.
 
-                — Team iqtisodiybilim.uz
+                Agar bu amalni siz bajarmagan bo'lsangiz, darhol parolingizni o'zgartiring.
+
+                — Iqtisodiybilim jamoasi
                 """.strip(),
                 to_email=user.email,
             )
@@ -40,10 +42,13 @@ class VerifyEmailView(View):
             request.session.pop('verify_email', None)
             request.session.pop('verify_time', None)
             login(request, user)
-            messages.success(request, "Email tasdiqlandi! Xush kelibsiz.")
+            messages.success(
+                request, "Akkauntingiz muvaffaqiyatli faollashtirildi. Xush kelibsiz!")
             return redirect('user:my-profile')
         else:
-            messages.error(request, "Havola yaroqsiz yoki muddati o'tgan.")
+            messages.error(
+                request,
+                "Tasdiqlash havolasi eskirgan. Iltimos, qaytadan urinib ko'ring")
             return redirect('user:login')
 
 

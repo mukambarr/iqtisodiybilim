@@ -6,6 +6,7 @@ from django.contrib.sessions.models import Session
 from django.urls import reverse_lazy
 from django.shortcuts import redirect
 from django.views.generic.edit import FormView
+from django.utils.timezone import now
 
 from ..forms.change_password import (
     ChangePasswordForm,
@@ -36,8 +37,7 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
         if self.rate_limiter.is_limited(request, key):
             messages.error(
                 request,
-                "Juda ko'p urinish. 1 daqiqa kuting."
-            )
+                "Siz juda tez-tez urinmoqdasiz. Iltimos, 1 daqiqa kutib, yana urinib ko'ring")
             return redirect("user:change-password")
 
         return super().dispatch(request, *args, **kwargs)
@@ -60,22 +60,26 @@ class ChangePasswordView(LoginRequiredMixin, FormView):
         user_agent = self.request.META.get("HTTP_USER_AGENT")
 
         async_send_email(
-            subject="Parolingiz o'zgartirildi",
+            subject="Akkauntingiz paroli muvaffaqiyatli o'zgartirildi",
             message=f"""
             Assalomu alaykum,
 
             Sizning akkauntingiz paroli muvaffaqiyatli o'zgartirildi.
 
-            IP: {ip}
+            Vaqt: {now().strftime('%Y-%m-%d %H:%M')}
+            IP manzil: {ip}
             Qurilma: {user_agent}
 
             Agar bu amalni siz bajarmagan bo'lsangiz:
             - darhol parolingizni o'zgartiring
             - support bilan bog'laning
+
+            Bu xabar xavfsizlik maqsadida yuborildi.
             """.strip(),
             to_email=user.email,
         )
 
         messages.success(
-            self.request, "Parolingiz muvaffaqiyatli o'zgartirildi")
+            self.request,
+            "Parolingiz muvaffaqiyatli o'zgartirildi. Hisobingiz endi xavfsiz")
         return super().form_valid(form)

@@ -15,9 +15,11 @@ class ChangeProfileView(LoginRequiredMixin, UpdateView):
         return self.request.user.profile
 
     def form_valid(self, form):
-        messages.success(self.request, "Profil muvaffaqiyatli yangilandi")
+        messages.success(self.request, "Profilingiz muvaffaqiyatli yangilandi")
         return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(self.request, "Quyidagi xatolarni tuzating")
+        messages.error(
+            self.request,
+            "Iltimos, ma'lumotlarni tekshirib, xatolarni to'g'rilang")
         return super().form_invalid(form)

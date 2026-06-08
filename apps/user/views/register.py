@@ -29,7 +29,9 @@ class RegisterView(FormView):
         key = f"register_rate_{ip}"
 
         if self.rate_limiter.is_limited(request, key):
-            messages.error(request, "Juda ko'p urinish. Keyinroq qayta urinib ko'ring.")
+            messages.error(
+                request,
+                "Xavfsizlik sababli ro'yxatdan o'tish vaqtincha cheklangan. Iltimos, keyinroq urinib ko'ring")
             return redirect("user:register")
 
         return super().dispatch(request, *args, **kwargs)
@@ -47,9 +49,13 @@ class RegisterView(FormView):
 
         send_verification_link(self.request, user)
 
-        messages.success(self.request, "Emailingizga tasdiqlash havolasi yuborildi!")
+        messages.success(
+            self.request,
+            "Ro'yxatdan o'tish yakunlash uchun tasdiqlash havolasi emailingizga yuborildi")
         return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(self.request, "Formada xatolik bor")
+        messages.error(
+            self.request,
+            "Kiritilgan ma'lumotlarda xatolik bor. Iltimos, tekshirib qayta urinib ko'ring")
         return super().form_invalid(form)
