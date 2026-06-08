@@ -52,6 +52,10 @@
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 🔑 Parolni o'zgartirish
             </a>
+            <a href="{% url 'user:two-fa-toggle' %}"
+                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
+                🔐 2 bosqichli tekshiruv
+            </a>
             <form method="post" action="{% url 'user:delete-account' %}" style="margin:0;">
                 {% csrf_token %}
 

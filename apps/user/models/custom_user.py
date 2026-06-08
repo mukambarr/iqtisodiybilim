@@ -16,6 +16,8 @@ class CustomUser(AbstractUser):
 
     email = models.EmailField(unique=True)
 
+    is_2fa_enabled = models.BooleanField(default=False)
+
     objects = CustomUserManager()
 
     USERNAME_FIELD = "email"

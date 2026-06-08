@@ -1,0 +1,40 @@
+{% extends "main/base.html" %}
+
+{% load static %}
+
+{% block title %}2 bosqichli tekshiruv | iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    {% if two_factor_status %}
+    <div class="d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <span>🔐</span>
+            <div>
+                <p class="mb-0">2 bosqichli tekshiruv</p>
+                <small class="text-success">Yoqilgan</small>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-danger">
+            O'chirish
+        </button>
+    </div>
+    {% else %}
+    <div class="d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <span>🔓</span>
+            <div>
+                <p class="mb-0">2 bosqichli tekshiruv</p>
+                <small class="text-muted">O'chiq</small>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-success">
+            Yoqish
+        </button>
+    </div>
+    {% endif %}
+</form>
+
+{% endblock %}
