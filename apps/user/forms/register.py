@@ -43,7 +43,8 @@ class RegisterForm(forms.ModelForm):
 
         if User.objects.filter(email=email,
                                is_active=True).exists():
-            raise forms.ValidationError("Bu email allaqachon mavjud")
+            raise forms.ValidationError(
+                "Bu email allaqachon ro'yxatdan o'tgan. Iltimos, boshqa email kiriting")
 
         return email
 
@@ -56,13 +57,17 @@ class RegisterForm(forms.ModelForm):
 
         if password and email and password == email:
             self.add_error(
-                'password', "Parol email bilan bir xil bo'lmasligi kerak")
+                'password',
+                "Parol email bilan bir xil bo'lishi mumkin emas. Boshqa parol tanlang")
 
         if password and len(password) < 8:
             self.add_error(
-                'password', "Parol kamida 8 ta belgidan iborat bo'lishi kerak")
+                'password',
+                "Parol kamida 8 ta belgidan iborat bo'lishi kerak. Kuchliroq parol tanlang")
 
         if password != repeat_password:
-            self.add_error('repeat_password', "Parollar mos kelmadi")
+            self.add_error(
+                'repeat_password',
+                "Parollar mos kelmadi. Iltimos, yana bir bor tekshiring")
 
         return cleaned_data

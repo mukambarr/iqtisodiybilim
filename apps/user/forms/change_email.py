@@ -23,9 +23,10 @@ class ChangeEmailForm(forms.Form):
 
         if self.user and email == self.user.email:
             raise forms.ValidationError(
-                "Bu allaqachon sizning joriy emailingiz")
+                "Bu sizning hozirgi emailingiz. Iltimos, boshqa email kiriting")
 
         if User.objects.filter(email=email).exists():
-            raise forms.ValidationError("Bu email allaqachon ishlatilmoqda")
+            raise forms.ValidationError(
+                "Bu email allaqachon ro'yxatdan o'tgan. Iltimos, boshqa email kiriting")
 
         return email

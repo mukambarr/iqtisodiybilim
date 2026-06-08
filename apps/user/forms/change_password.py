@@ -38,12 +38,18 @@ class ChangePasswordForm(forms.Form):
         repeat = cleaned.get("repeat_password")
 
         if self.user and not self.user.check_password(current):
-            self.add_error("current_password", "Joriy parol noto'g'ri")
+            self.add_error(
+                "current_password",
+                "Joriy parol noto'g'ri. Iltimos, qayta tekshirib kiriting")
 
         if new and repeat and new != repeat:
-            self.add_error("repeat_password", "Parollar mos emas")
+            self.add_error(
+                "repeat_password",
+                "Yangi parollar mos kelmadi. Iltimos, yana bir bor tekshiring")
 
         if new and len(new) < 8:
-            self.add_error("new_password", "Parol kamida 8 ta belgidan iborat")
+            self.add_error(
+                "new_password",
+                "Parol kamida 8 ta belgidan iborat bo'lishi kerak. Kuchliroq parol tanlang")
 
         return cleaned

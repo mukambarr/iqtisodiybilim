@@ -25,13 +25,13 @@ class ProfileAdmin(admin.ModelAdmin):
             return format_html(
                 '<img src="{}" width="50" height="50" style="object-fit: cover; border-radius: 50%;">',
                 obj.profile_image.url)
-        return "No Image"
+        return "Mavjud emas"
 
     image_preview.short_description = "Profile Image"
 
     def short_bio(self, obj):
         if obj.bio:
             return obj.bio[:50] + "..." if len(obj.bio) > 50 else obj.bio
-        return "No Bio"
+        return "Mavjud emas"
 
     short_bio.short_description = "Bio"

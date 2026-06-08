@@ -21,8 +21,8 @@ def send_verification_link(request, user):
     })
 
     async_send_email(
-        subject="Emailingizni tasdiqlang",
-        message="Emailingizni tasdiqlash uchun HTML versiyani oching.",
+        subject="Akkauntingizni tasdiqlash",
+        message="Emailingizni tasdiqlash uchun yuborilgan xabar",
         to_email=user.email,
         html_message=html_message,
     )

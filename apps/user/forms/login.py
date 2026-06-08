@@ -44,7 +44,7 @@ class LoginForm(forms.Form):
 
             if not self.user:
                 raise forms.ValidationError(
-                    "Email yoki parol noto'g'ri"
+                    "Kiritilgan ma'lumotlar noto'g'ri. Iltimos, yana bir bor tekshirib ko'ring"
                 )
 
         return cleaned_data

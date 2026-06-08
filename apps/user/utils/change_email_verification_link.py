@@ -27,11 +27,12 @@ def send_change_email_verification_link(request, user, new_email):
         'domain': current_site.domain,
         'uid': urlsafe_base64_encode(force_bytes(user.pk)),
         'token': default_token_generator.make_token(user),
+        'name': user.profile.full_name or new_email,
     })
 
     async_send_email(
-        subject="Emailingizni tasdiqlang",
-        message="Emailingizni tasdiqlash uchun HTML versiyani oching.",
+        subject="Yangi email manzilingizni tasdiqlash",
+        message="Yangi emailingizni tasdiqlash uchun yuborilgan xabar",
         to_email=new_email,
         html_message=html_message,
     )
