@@ -2,6 +2,25 @@ import time
 
 
 class SimpleRateLimit:
+
+    """
+    Simple rate limit class.
+
+    Args:
+        limit: The maximum number of requests allowed.
+        window: The time window in seconds.
+
+    Returns:
+        True if the request is limited, False otherwise.
+
+    Example:
+        >>> SimpleRateLimit(limit=5, window=60).is_limited(request, key)
+        True
+
+        >>> SimpleRateLimit(limit=5, window=60).is_limited(request, key)
+        False
+    """
+
     def __init__(self, limit=5, window=60):
         self.limit = limit
         self.window = window

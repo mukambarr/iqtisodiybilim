@@ -11,6 +11,21 @@ from apps.common.utils.async_send_email import async_send_email
 
 
 def send_verification_link(request, user):
+    """
+    Send a verification link to the user.
+
+    Args:
+        request: The request object.
+        user: The user object.
+
+    Returns:
+        True if the link is sent successfully, False otherwise.
+
+    Example:
+        >>> send_verification_link(request, user)
+        True if the link is sent successfully, False otherwise.
+    """
+
     current_site = get_current_site(request)
 
     html_message = render_to_string('emails/verify_email.html', {

@@ -16,6 +16,23 @@ signer = TimestampSigner()
 
 
 def send_change_email_verification_link(request, user, new_email):
+    """
+    Send a change email verification link to the user.
+
+    Args:
+        request: The request object.
+        user: The user object.
+        new_email: The new email address.
+
+    Returns:
+        True if the link is sent successfully, False otherwise.
+
+    Example:
+        >>> send_change_email_verification_link(request, user, new_email)
+
+        True if the link is sent successfully, False otherwise.
+    """
+
     current_site = get_current_site(request)
 
     signed_email = signer.sign(new_email)
