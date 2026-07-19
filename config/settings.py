@@ -5,10 +5,10 @@ import environ
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 dev_env = environ.Env()
-dev_env.read_env(os.path.join(BASE_DIR, '.envs/.env.dev'))
+dev_env.read_env(os.path.join(BASE_DIR, '.envs/.dev'))
 
 prod_env = environ.Env()
-prod_env.read_env(os.path.join(BASE_DIR, '.envs/.env.prod'))
+prod_env.read_env(os.path.join(BASE_DIR, '.envs/.prod'))
 
 SECRET_KEY = dev_env("SECRET_KEY")
 
@@ -21,6 +21,18 @@ DEBUG = dev_env.bool('DEBUG')
 ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 
 # ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
+
+# CSRF_TRUSTED_ORIGINS=#
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_SSL_REDIRECT = True
+
+SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7  # 1 week
+
+CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_AGE = SESSION_COOKIE_AGE
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
@@ -140,4 +152,4 @@ EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
 DEFAULT_FROM_EMAIL = dev_env("DEFAULT_FROM_EMAIL")
 
-PASSWORD_RESET_TIMEOUT = 60 * 60 * 12  # 12 soat
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 12  # 12 hour
