@@ -2,15 +2,12 @@
 
 # IqtisodiyBilim
 
-**Iqtisodiyot sohasidagi bilimlarni keng auditoriyaga yetkazish maqsadida yaratilgan maqolalar va blog platforma veb-sayti.**
+**Iqtisodiyot, moliya va biznes sohasidagi bilimlarni o'zbek tilida keng auditoriyaga yetkazish uchun qurilgan Django asosidagi maqolalar va blog platformasi.**
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Django](https://img.shields.io/badge/Django-5.x-092E20?style=flat-square&logo=django&logoColor=white)](https://djangoproject.com)
+[![Django](https://img.shields.io/badge/Django-6.0-092E20?style=flat-square&logo=django&logoColor=white)](https://djangoproject.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-336791?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-
-**[🌐 iqtisodiybilim.uz](https://iqtisodiybilim.uz)** — Live demo
 
 </div>
 
@@ -18,37 +15,66 @@
 
 ## Loyiha haqida
 
-**IqtisodiyBilim** — iqtisodiyot, moliya va biznes sohasidagi bilimlarni o'zbek tilida keng auditoriyaga yetkazish uchun qurilgan Django asosidagi blog va maqolalar platformasi.
+**IqtisodiyBilim** — maqolalar, kategoriyalar/teglar, foydalanuvchi profillari, izoh-reyting tizimi va ikki bosqichli autentifikatsiya (2FA) kabi funksiyalarga ega Django blog platformasi.
 
 ---
 
 ## Xususiyatlar
 
-- **Maqolalar boshqaruvi** — yaratish, tahrirlash va o'chirish
-- **Kategoriyalar** — bo'limlar bo'yicha filtrlash va navigatsiya
-- **Qidiruv** — maqolalar bo'yicha to'liq matnli qidiruv
-- **Autentifikatsiya** — ro'yxatdan o'tish va kirish tizimi
-- **Rasm yuklash** — maqolalarga media fayl biriktirish
-- **Responsiv dizayn** — barcha qurilmalar uchun moslashgan
-- **Admin panel** — kontent va foydalanuvchilarni boshqarish
+- **Maqolalar** — kategoriya va teglar bo'yicha, ko'rishlar soni, o'qish vaqti va nashr sanasi bilan
+- **Kategoriya va teglar** — maqolalarni bo'lim va teg bo'yicha filtrlash
+- **Izoh va reyting** — maqolalarga 1–5 yulduzli baho va izoh qoldirish
+- **Saqlangan maqolalar** — foydalanuvchi o'ziga yoqqan maqolalarni "savatga" saqlashi mumkin
+- **Foydalanuvchi tizimi** — email orqali ro'yxatdan o'tish/kirish (`CustomUser`, username emas)
+- **Email tasdiqlash** — ro'yxatdan o'tgandan so'ng emailni tasdiqlash, qayta yuborish imkoniyati
+- **Ikki bosqichli autentifikatsiya (2FA)** — kirishda email orqali tasdiqlash kodi
+- **Parolni tiklash/o'zgartirish** — to'liq parol tiklash oqimi
+- **Profil boshqaruvi** — ism, familiya, bio, profil rasmi; emailni o'zgartirish (tasdiqlash orqali)
+- **Akkauntni o'chirish** — foydalanuvchi o'z akkauntini o'chira oladi
+- **Bog'lanish (Contact)** — ism, email, telegram/instagram, telefon orqali murojaat formasi
+- **Maxsus xatolik sahifalari** — masalan, 404
 
 ---
 
 ## Texnologiyalar
 
-| Texnologiya | Versiya |
-|-------------|---------|
+| Texnologiya | Versiya / Kutubxona |
+|-------------|---------------------|
 | Python | 3.12+ |
-| Django | 5.x+ |
-| PostgreSQL | 16+ |
-| Bootstrap | 5.x |
-| HTML / CSS | — |
+| Django | 6.0.1 |
+| Ma'lumotlar bazasi | SQLite (dev) / PostgreSQL (prod, `psycopg`) |
+| Sozlamalar | `django-environ` |
+| Rasm bilan ishlash | `Pillow` |
+| Fayl tozalash | `django-cleanup` |
+| Prod server | `gunicorn` |
+
+---
+
+## Loyiha tuzilmasi
+
+```
+iqtisodiybilim/
+├── config/          # Django sozlamalari (settings, urls, wsgi/asgi, errors)
+├── apps/
+│   ├── user/        # Foydalanuvchi, profil, 2FA, autentifikatsiya
+│   ├── article/     # Maqolalar, izohlar, saqlangan maqolalar
+│   ├── category/    # Kategoriya va teglar
+│   ├── contact/     # Bog'lanish formasi
+│   └── common/      # Umumiy yordamchi funksiyalar
+├── templates/       # HTML shablonlar (main, pages, emails, registration, two_fa)
+├── static/          # CSS, JS, rasmlar
+├── requirements/
+│   ├── base.txt
+│   ├── dev.txt
+│   └── prod.txt
+├── manage.py
+```
 
 ---
 
 ## O'rnatish
 
-### 1. Reponi clone qilish
+### 1. Reponi clone qilish / papkani ochish
 
 ```bash
 git clone https://github.com/turdialixasanbayev/iqtisodiybilim.git
@@ -59,31 +85,42 @@ cd iqtisodiybilim
 
 ```bash
 python -m venv venv
-source venv/bin/activate        # Linux / macOS
-venv\Scripts\activate           # Windows
+
+# Linux / macOS
+source venv/bin/activate
+
+# Windows
+venv\Scripts\activate
 ```
 
 ### 3. Kutubxonalarni o'rnatish
+
+Development uchun:
 
 ```bash
 pip install -r requirements/dev.txt
 ```
 
-### 4. `.env` faylini sozlash
-
-`.env.example` faylini nusxalab, `.env` nomi bilan saqlang:
+Production uchun:
 
 ```bash
-cp .env.example .env
+pip install -r requirements/prod.txt
 ```
 
-Keyin qiymatlarni to'ldiring:
+### 4. Muhit o'zgaruvchilarini sozlash
+
+Loyiha `config/settings.py` faylida `.envs/.env.dev` va `.envs/.env.prod` fayllaridan o'qiydi. `.env.example` namunasiga qarab kerakli faylni to'ldiring:
 
 ```env
 SECRET_KEY=your-secret-key
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
-DATABASE_URL=postgres://user:password@localhost:5432/iqtisodiybilim
+CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+DATABASE_URL=sqlite:///db.sqlite3
+EMAIL_HOST_USER=your-email-user
+EMAIL_HOST_PASSWORD=your-email-password
+DEFAULT_FROM_NAME=IqtisodiyBilim
+DEFAULT_FROM_EMAIL=noreply@example.com
 ```
 
 ### 5. Migratsiyalarni bajarish
@@ -92,51 +129,44 @@ DATABASE_URL=postgres://user:password@localhost:5432/iqtisodiybilim
 python manage.py migrate
 ```
 
-### 6. Superuser yaratish
+### 6. Superuser (admin) yaratish
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 7. Serverni ishga tushirish
+### 7. Static fayllarni yig'ish (production uchun)
+
+```bash
+python manage.py collectstatic
+```
+
+### 8. Serverni ishga tushirish
 
 ```bash
 python manage.py runserver
 ```
 
 Brauzerda oching: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-
 ---
 
-## Loyiha tuzilmasi
+## Asosiy URL manzillar
 
-```
-iqtisodiybilim/
-├── config/               # Django sozlamalari (settings, urls, wsgi)
-├── articles/             # Maqolalar ilovasi
-├── users/                # Foydalanuvchilar ilovasi
-├── templates/            # HTML shablonlar
-├── static/               # CSS, JS, rasmlar
-├── media/                # Yuklangan fayllar
-├── requirements/
-│   └── dev.txt
-├── manage.py
-└── .env.example
-```
-
----
-
-## Testlarni ishga tushirish
-
-```bash
-python manage.py test
-```
+| Bo'lim | Manzil |
+|--------|--------|
+| Bosh sahifa | `/` |
+| Maqolalar ro'yxati | `/articles/` |
+| Maqola tafsiloti | `/article-detail/<slug>/` |
+| Kategoriya | `/categories/<slug>/` |
+| Saqlangan maqolalar | `/saved-articles/` |
+| Ro'yxatdan o'tish | `/register/` |
+| Kirish | `/login/` |
+| Profil | `/my-profile/` |
+| Bog'lanish | `/contact/` |
 
 ---
 
 ## Hissa qo'shish
-
-Pull request va issue'lar qabul qilinadi. Katta o'zgartirishlar uchun avval `issue` oching.
 
 1. Fork qiling
 2. Yangi branch yarating: `git checkout -b feature/yangi-xususiyat`
@@ -149,13 +179,3 @@ Pull request va issue'lar qabul qilinadi. Katta o'zgartirishlar uchun avval `iss
 ## Litsenziya
 
 Bu loyiha [MIT](LICENSE) litsenziyasi ostida tarqatiladi.
-
----
-
-<div align="center">
-
-**Turdiali Xasanbayev**
-
-[GitHub](https://github.com/turdialixasanbayev) · [xasanbayev.uz](https://xasanbayev.uz)
-
-</div>
