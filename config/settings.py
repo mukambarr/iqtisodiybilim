@@ -13,16 +13,12 @@ prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
 SECRET_KEY = prod_env("SECRET_KEY")
-# SECRET_KEY = dev_env("SECRET_KEY")
 
 DEBUG = prod_env.bool('DEBUG')
-# DEBUG = dev_env.bool('DEBUG')
 
 ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
-# ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 
 CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
-# CSRF_TRUSTED_ORIGINS = dev_env.list("CSRF_TRUSTED_ORIGINS")
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
@@ -93,7 +89,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {'default': prod_env.db("DATABASE_URL")}
-# DATABASES = {'default': dev_env.db("DATABASE_URL")}
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -138,10 +133,3 @@ DEFAULT_FROM_EMAIL = formataddr((
     prod_env("DEFAULT_FROM_NAME"),
     prod_env("DEFAULT_FROM_EMAIL"),
 ))
-
-# EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
-# EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
-# DEFAULT_FROM_EMAIL = formataddr((
-#     dev_env("DEFAULT_FROM_NAME"),
-#     dev_env("DEFAULT_FROM_EMAIL"),
-# ))
