@@ -1,35 +1,30 @@
-from pathlib import Path
-import os
 import environ
+
+from email.utils import formataddr
+from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 dev_env = environ.Env()
-dev_env.read_env(os.path.join(BASE_DIR, '.envs/.dev'))
+dev_env.read_env(BASE_DIR / '.envs/.env.dev')
 
 prod_env = environ.Env()
-prod_env.read_env(os.path.join(BASE_DIR, '.envs/.prod'))
+prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
-SECRET_KEY = dev_env("SECRET_KEY")
+SECRET_KEY = prod_env("SECRET_KEY")
 
-# SECRET_KEY = prod_env("SECRET_KEY")
+DEBUG = prod_env.bool('DEBUG')
 
-DEBUG = dev_env.bool('DEBUG')
+ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
 
-# DEBUG = prod_env.bool('DEBUG')
-
-ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
-
-# ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
-
-# CSRF_TRUSTED_ORIGINS=#
+CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = True
 
 SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 7  # 1 week
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
 
 CSRF_COOKIE_SECURE = True
 CSRF_COOKIE_AGE = SESSION_COOKIE_AGE
@@ -39,6 +34,8 @@ AUTH_USER_MODEL = 'user.CustomUser'
 LOGIN_URL = 'user:login'
 LOGIN_REDIRECT_URL = 'user:my-profile'
 LOGOUT_REDIRECT_URL = 'article:home'
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 12
+SITE_ID = 1
 
 DEFAULT_APPS = [
     'django.contrib.admin',
@@ -46,14 +43,9 @@ DEFAULT_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'django.contrib.sites',
     'django.contrib.staticfiles',
 ]
-
-DEFAULT_APPS += [
-    'django.contrib.sites',  # get_current_site uchun kerak
-]
-
-SITE_ID = 1
 
 THIRD_PARTY_APPS = [
     'django_cleanup.apps.CleanupConfig',
@@ -69,7 +61,7 @@ LOCAL_APPS = [
 
 INSTALLED_APPS = DEFAULT_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
-DEFAULT_MIDDLEWARE = [
+MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -78,8 +70,6 @@ DEFAULT_MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
-MIDDLEWARE = DEFAULT_MIDDLEWARE
 
 ROOT_URLCONF = 'config.urls'
 
@@ -94,7 +84,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
 
-                'config.global_context.global_context'
+                'config.global_context.global_context',
             ],
         },
     },
@@ -102,10 +92,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {'default': dev_env.db("DATABASE_URL")}
-
-# DATABASES = {'default': prod_env.db("DATABASE_URL")}
-
+DATABASES = {'default': prod_env.db("DATABASE_URL")}
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -140,16 +127,15 @@ MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# SMTP CONFIGURATION (with Brevo email service)
-
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp-relay.brevo.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 
-EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = dev_env("DEFAULT_FROM_EMAIL")
-
-PASSWORD_RESET_TIMEOUT = 60 * 60 * 12  # 12 hour
+EMAIL_HOST_USER = prod_env("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = prod_env("EMAIL_HOST_PASSWORD")
+DEFAULT_FROM_EMAIL = formataddr((
+    prod_env("DEFAULT_FROM_NAME"),
+    prod_env("DEFAULT_FROM_EMAIL"),
+))
