@@ -1,7 +1,8 @@
 import environ
 
-from email.utils import formataddr
 from pathlib import Path
+
+from email.utils import formataddr
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -12,29 +13,29 @@ prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
 SECRET_KEY = prod_env("SECRET_KEY")
+# SECRET_KEY = dev_env("SECRET_KEY")
 
 DEBUG = prod_env.bool('DEBUG')
+# DEBUG = dev_env.bool('DEBUG')
 
 ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
+# ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 
 CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
+# CSRF_TRUSTED_ORIGINS = dev_env.list("CSRF_TRUSTED_ORIGINS")
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT = True
 
-SESSION_COOKIE_SECURE = True
-SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
-
-CSRF_COOKIE_SECURE = True
-CSRF_COOKIE_AGE = SESSION_COOKIE_AGE
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
 LOGIN_URL = 'user:login'
 LOGIN_REDIRECT_URL = 'user:my-profile'
 LOGOUT_REDIRECT_URL = 'article:home'
-PASSWORD_RESET_TIMEOUT = 60 * 60 * 12
+
 SITE_ID = 1
 
 DEFAULT_APPS = [
@@ -76,14 +77,13 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-
                 'config.global_context.global_context',
             ],
         },
@@ -93,6 +93,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {'default': prod_env.db("DATABASE_URL")}
+# DATABASES = {'default': dev_env.db("DATABASE_URL")}
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -128,14 +129,19 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp-relay.brevo.com'
+EMAIL_HOST = "smtp-relay.brevo.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_USE_SSL = False
-
 EMAIL_HOST_USER = prod_env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = prod_env("EMAIL_HOST_PASSWORD")
 DEFAULT_FROM_EMAIL = formataddr((
     prod_env("DEFAULT_FROM_NAME"),
     prod_env("DEFAULT_FROM_EMAIL"),
 ))
+
+# EMAIL_HOST_USER = dev_env("EMAIL_HOST_USER")
+# EMAIL_HOST_PASSWORD = dev_env("EMAIL_HOST_PASSWORD")
+# DEFAULT_FROM_EMAIL = formataddr((
+#     dev_env("DEFAULT_FROM_NAME"),
+#     dev_env("DEFAULT_FROM_EMAIL"),
+# ))
