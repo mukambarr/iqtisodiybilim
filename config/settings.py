@@ -58,7 +58,7 @@ LOCAL_APPS = [
 
 INSTALLED_APPS = DEFAULT_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
-MIDDLEWARE = [
+DEFAULT_MIDDLEWARES = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -67,6 +67,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+CUSTOM_MIDDLEWARES = [
+    'config.custom_middlewares.HostBasedRoutingMiddleware',
+]
+
+MIDDLEWARE = DEFAULT_MIDDLEWARES + CUSTOM_MIDDLEWARES
 
 ROOT_URLCONF = 'config.urls'
 
@@ -113,13 +119,13 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = '/static/'
+STATIC_URL = "https://static.iqtisodiybilim.uz/"
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-MEDIA_URL = '/media/'
+MEDIA_URL = "https://media.iqtisodiybilim.uz/"
 
 MEDIA_ROOT = BASE_DIR / 'media'
 

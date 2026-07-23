@@ -1,4 +1,3 @@
-from django.contrib import admin
 from django.urls import path, include
 
 from django.contrib.auth import views as auth_views
@@ -11,8 +10,6 @@ from .views import (
 )
 
 urlpatterns = [
-    path('admin-panel/', admin.site.urls),
-
     path('', include('apps.user.urls')),
     path('', include('apps.category.urls')),
     path('', include('apps.contact.urls')),
