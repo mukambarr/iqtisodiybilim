@@ -39,20 +39,16 @@ class SavedArticlesView(LoginRequiredMixin, View):
     login_url = reverse_lazy('user:login')
 
     def get(self, request):
-        basket = get_object_or_404(
-            SavedBasket.objects.select_related('user'), user=request.user)
+        basket = SavedBasket.objects.filter(user=request.user).first()
 
         items = SavedBasketItem.objects.filter(
-            saved_basket=basket).select_related("saved_basket", "article")
+            saved_basket=basket
+        ).select_related("article", "article__author", "article__category")
+
         items_count = items.count()
 
-        if not items.exists():
-            context = {
-                "items": [],
-                "items_count": 0,
-            }
+        if items_count == 0:
             messages.info(request, "Sizda saqlangan maqolalar yo'q")
-            return render(request, 'pages/saved_articles.html', context)
 
         context = {
             "items": items,
