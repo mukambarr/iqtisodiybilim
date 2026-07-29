@@ -23,6 +23,10 @@ class ToggleSaveArticleView(LoginRequiredMixin, View):
         if saved_item.exists():
             saved_item.delete()
             messages.success(request, "Maqola saqlanganlardan olib tashlandi")
+
+            if not basket.items.exists():
+                basket.delete()
+
         else:
             SavedBasketItem.objects.create(
                 saved_basket=basket, article=article)
