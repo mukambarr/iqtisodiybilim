@@ -8,7 +8,7 @@ class Contact(models.Model):
     instagram_username = models.CharField(max_length=100, null=True, blank=True)
     phone_number = models.CharField(max_length=20, null=True, blank=True)
     subject = models.CharField(max_length=100, null=True, blank=True)
-    message = models.TextField(null=True, blank=True)
+    message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
