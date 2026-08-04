@@ -6,9 +6,7 @@ def global_context(request):
     categories = Category.objects.all()
     tags = Tag.objects.all()
 
-    data = {
+    return {
         'categories': categories,
         'tags': tags,
     }
-
-    return data

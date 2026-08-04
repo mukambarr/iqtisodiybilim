@@ -1,4 +1,4 @@
-{% extends "main/base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}{{ event.title }} | iqtisodiybilim.uz{% endblock %}
@@ -8,7 +8,7 @@
 
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{% url 'article:event_list' %}">Tadbirlar</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'article:events' %}">Tadbirlar</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{ event.title }}</li>
         </ol>
     </nav>
@@ -38,7 +38,7 @@
 
                     <hr class="my-4">
 
-                    <a href="{% url 'article:event_list' %}" class="btn btn-outline-secondary">
+                    <a href="{% url 'article:events' %}" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left"></i> Orqaga qaytish
                     </a>
                 </div>

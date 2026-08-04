@@ -43,7 +43,7 @@ class ArticleDetailPage(View):
                 article=article,
             ).exists()
 
-        return render(request, 'pages/article-detail.html', {
+        return render(request, 'article_detail.html', {
             'article': article,
             'related_articles': related_articles,
             'comments': comments,
@@ -83,7 +83,7 @@ class ArticleDetailPage(View):
             article=article,
         ).exists()
 
-        return render(request, 'pages/article-detail.html', {
+        return render(request, 'article_detail.html', {
             'article': article,
             'comments': comments,
             'form': form,
@@ -105,4 +105,4 @@ class ArticleListPage(View):
         if tag:
             articles = articles.filter(tags__slug__exact=tag)
 
-        return render(request, 'pages/articles.html', context={'articles': articles})
+        return render(request, 'articles.html', context={'articles': articles})

@@ -11,5 +11,5 @@ urlpatterns = [
     path('about/', AboutPageView.as_view(), name='about'),
     path('', HomePage.as_view(), name='home'),
     path('delete-comment/<int:comment_id>/',
-         DeleteComment.as_view(), name='delete-comment'),
+         DeleteComment.as_view(), name='delete_comment'),
 ]

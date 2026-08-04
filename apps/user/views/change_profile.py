@@ -6,9 +6,9 @@ from ..forms.change_profile import ChangeProfileForm
 
 
 class ChangeProfileView(LoginRequiredMixin, UpdateView):
-    template_name = "pages/change_profile.html"
+    template_name = "change_profile.html"
     form_class = ChangeProfileForm
-    success_url = reverse_lazy("user:my-profile")
+    success_url = reverse_lazy("user:my_profile")
     login_url = reverse_lazy("user:login")
 
     def get_object(self):

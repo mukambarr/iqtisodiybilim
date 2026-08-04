@@ -1,11 +1,11 @@
-{% extends "main/base.html" %}
+{% extends "base.html" %}
 
 {% load static %}
 
 {% block title %}{{ article.title }} | iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/article-detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/article_detail.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -37,7 +37,7 @@
         <!-- MAQOLANI SAQLASH TUGMASI -->
         {% if request.user.is_authenticated %}
         <div class="save-article-action">
-            <form action="{% url 'article:toggle-save-article' article.id %}" method="post" style="display: inline;">
+            <form action="{% url 'article:toggle_save_article' article.id %}" method="post" style="display: inline;">
                 {% csrf_token %}
                 <button type="submit" class="btn-save-toggle"
                     style="background: none; border: none; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; transition: background 0.2s;">
@@ -143,7 +143,7 @@
                     {% endif %}
                     <!-- SHU YERGA TUGMA QO'SHILDI -->
                     {% if comment.user == request.user %}
-                    <form action="{% url 'article:delete-comment' comment.id %}" method="post"
+                    <form action="{% url 'article:delete_comment' comment.id %}" method="post"
                         style="display: inline; margin-left: auto;">
                         {% csrf_token %}
                         <button type="submit" class="btn-delete-comment"

@@ -55,4 +55,4 @@ class SavedArticlesView(LoginRequiredMixin, View):
             "items_count": items_count,
         }
 
-        return render(request, 'pages/saved_articles.html', context)
+        return render(request, 'saved_articles.html', context)

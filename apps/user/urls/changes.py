@@ -6,5 +6,5 @@ from ..views.change_profile import (
 
 
 urlpatterns = [
-    path('change-profile/', ChangeProfileView.as_view(), name='change-profile'),
+    path('change-profile/', ChangeProfileView.as_view(), name='change_profile'),
 ]

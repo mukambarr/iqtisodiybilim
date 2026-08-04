@@ -12,9 +12,9 @@ from ..forms.login import (
 
 
 class LoginView(FormView):
-    template_name = "pages/login.html"
+    template_name = "login.html"
     form_class = LoginForm
-    url = reverse_lazy("user:my-profile")
+    url = reverse_lazy("user:my_profile")
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:

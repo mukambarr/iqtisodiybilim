@@ -1,4 +1,4 @@
-{% extends "main/base.html" %}
+{% extends "base.html" %}
 
 {% load static %}
 
@@ -62,7 +62,7 @@
 
         <div class="article-footer">
             <a class="btn-read" href="{{ item.article.get_absolute_url }}">O'qish →</a>
-            <form method="post" action="{% url 'article:toggle-save-article' item.article.pk %}"
+            <form method="post" action="{% url 'article:toggle_save_article' item.article.pk %}"
                 style="display:inline;">
                 {% csrf_token %}
                 <button type="submit" class="btn-unsave">🗑 Olib tashlash</button>

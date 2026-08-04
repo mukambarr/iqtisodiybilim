@@ -8,6 +8,6 @@ from ..views.articles import (
 
 urlpatterns = [
     path('article-detail/<slug:article_slug>/',
-         ArticleDetailPage.as_view(), name='article-detail'),
+         ArticleDetailPage.as_view(), name='article_detail'),
     path('articles/', ArticleListPage.as_view(), name='articles'),
 ]

@@ -24,11 +24,11 @@ class HomePage(View):
             'popular': popular_articles
         }
 
-        return render(request, 'main/index.html', context)
+        return render(request, 'index.html', context)
 
 
 class AboutPageView(TemplateView):
-    template_name = "pages/about.html"
+    template_name = "about.html"
 
 
 class DeleteComment(View):

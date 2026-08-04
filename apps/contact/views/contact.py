@@ -8,7 +8,7 @@ from ..forms.contact import ContactForm
 
 
 class ContactView(FormView):
-    template_name = 'pages/contact.html'
+    template_name = 'contact.html'
     form_class = ContactForm
     success_url = reverse_lazy('contact:contact')
 

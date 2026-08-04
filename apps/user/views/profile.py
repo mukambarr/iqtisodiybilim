@@ -6,7 +6,7 @@ from apps.article.models import SavedBasketItem
 
 
 class ProfileView(LoginRequiredMixin, TemplateView):
-    template_name = "pages/my-profile.html"
+    template_name = "my_profile.html"
     login_url = reverse_lazy("user:login")
 
     def get_context_data(self, **kwargs):
