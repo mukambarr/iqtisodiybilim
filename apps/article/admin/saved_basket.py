@@ -8,7 +8,7 @@ from ..models.saved_basket import (
 
 @admin.register(SavedBasket)
 class SavedBasketAdmin(admin.ModelAdmin):
-    list_display = ('id', 'user__email', 'created_at')
+    list_display = ('id', 'user__email',)
     search_fields = ('user__email',)
     autocomplete_fields = ('user',)
 

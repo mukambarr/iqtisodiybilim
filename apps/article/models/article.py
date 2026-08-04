@@ -22,7 +22,6 @@ class Article(models.Model):
     reading_time = models.PositiveSmallIntegerField(null=True, blank=True)
     last_viewed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
@@ -31,10 +30,6 @@ class Article(models.Model):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
-
-    class Meta:
-        verbose_name = 'Article'
-        verbose_name_plural = 'Articles'
 
     def get_absolute_url(self, *args, **kwargs):
         return reverse('article:article_detail', kwargs={'article_slug': self.slug})

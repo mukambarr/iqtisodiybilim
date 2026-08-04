@@ -23,12 +23,7 @@ class Comment(models.Model):
     rate = models.IntegerField(choices=RATE_CHOICES)
     comment = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         user_email = self.user.email if self.user else "Deleted User"
         return f"{user_email} --> {self.article.title}"
-
-    class Meta:
-        verbose_name = 'Comment'
-        verbose_name_plural = 'Comments'

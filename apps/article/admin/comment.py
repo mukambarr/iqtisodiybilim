@@ -8,7 +8,7 @@ from ..models.comment import (
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
     list_display = ('id', 'article__title', 'user__email',
-                    'rate', 'created_at', 'updated_at')
+                    'rate', 'created_at',)
     search_fields = ('article__title', 'user__email', 'rate',)
     autocomplete_fields = ('user', 'article',)
     list_filter = ('rate',)

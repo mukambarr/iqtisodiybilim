@@ -16,7 +16,6 @@ class ArticleAdmin(admin.ModelAdmin):
         'comment_count',
         'published_at',
         "created_at",
-        'updated_at',
     )
     search_fields = ('title',)
     prepopulated_fields = {'slug': ("title",)}

@@ -4,9 +4,8 @@ from ..models.article import Article
 
 
 class SavedBasket(models.Model):
-    user = models.ForeignKey(
-        'user.CustomUser', on_delete=models.CASCADE, related_name='saved_baskets')
-    created_at = models.DateTimeField(auto_now_add=True)
+    user = models.OneToOneField(
+        'user.CustomUser', on_delete=models.CASCADE, related_name='saved_basket')
 
     def __str__(self):
         return f"{self.user.email} - Saved Basket"
@@ -14,10 +13,6 @@ class SavedBasket(models.Model):
     class Meta:
         verbose_name = 'Saved Basket'
         verbose_name_plural = 'Saved Baskets'
-        constraints = [
-            models.UniqueConstraint(
-                fields=['user'], name='unique_saved_basket_user')
-        ]
 
 
 class SavedBasketItem(models.Model):

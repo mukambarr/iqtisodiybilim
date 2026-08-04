@@ -12,21 +12,19 @@ class ToggleSaveArticleView(LoginRequiredMixin, View):
     login_url = reverse_lazy('user:login')
 
     def post(self, request, article_id):
-        article = get_object_or_404(Article.objects.select_related(
-            'author', 'category').prefetch_related("tags"), id=article_id)
+        article = get_object_or_404(Article, id=article_id)
 
-        basket, created = SavedBasket.objects.get_or_create(user=request.user)
+        basket, _ = SavedBasket.objects.get_or_create(user=request.user)
 
-        saved_item = SavedBasketItem.objects.filter(
-            saved_basket=basket, article=article)
+        deleted_count, _ = SavedBasketItem.objects.filter(
+            saved_basket=basket, article=article
+        ).delete()
 
-        if saved_item.exists():
-            saved_item.delete()
+        if deleted_count:
             messages.success(request, "Maqola saqlanganlardan olib tashlandi")
 
             if not basket.items.exists():
                 basket.delete()
-
         else:
             SavedBasketItem.objects.create(
                 saved_basket=basket, article=article)
@@ -39,13 +37,13 @@ class SavedArticlesView(LoginRequiredMixin, View):
     login_url = reverse_lazy('user:login')
 
     def get(self, request):
-        basket = SavedBasket.objects.filter(user=request.user).first()
+        items = list(
+            SavedBasketItem.objects.filter(saved_basket__user=request.user)
+            .select_related('article', 'article__author', 'article__category')
+            .order_by('-created_at')
+        )
 
-        items = SavedBasketItem.objects.filter(
-            saved_basket=basket
-        ).select_related("article", "article__author", "article__category")
-
-        items_count = items.count()
+        items_count = len(items)
 
         if items_count == 0:
             messages.info(request, "Sizda saqlangan maqolalar yo'q")
