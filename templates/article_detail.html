@@ -93,7 +93,7 @@
         <div class="article-tags">
             <h4>Teglar</h4>
             {% for tag in article.tags.all %}
-            <a href="{% url 'article:articles' %}?tag={{ tag.slug }}" class="tag-pill">
+            <a href="#" class="tag-pill">
                 #{{ tag.name }}
             </a>
             {% endfor %}
@@ -207,7 +207,7 @@
             <div class="widget-head">Teglar</div>
             <div class="widget-tags">
                 {% for tag in tags %}
-                <a href="{% url 'article:articles' %}?tag={{ tag.slug }}" class="tag-pill">
+                <a href="#" class="tag-pill">
                     #{{ tag.name }}
                 </a>
                 {% endfor %}
