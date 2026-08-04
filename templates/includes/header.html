@@ -32,6 +32,10 @@
                         href="{% url 'article:articles' %}">Maqolalar</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'event_list' %}active{% endif %}"
+                        href="{% url 'article:event_list' %}">Tadbirlar</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
                         href="{% url 'article:about' %}">Biz haqimizda</a>
                 </li>

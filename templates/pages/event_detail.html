@@ -1,0 +1,50 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}{{ event.title }} | iqtisodiybilim.uz{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'article:event_list' %}">Tadbirlar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ event.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+            <div class="card border-0 shadow-sm">
+
+                {% if event.image %}
+                <img src="{{ event.image.url }}" class="card-img-top" alt="{{ event.title }}" style="max-height: 450px; object-fit: cover;">
+                {% else %}
+                <div class="bg-secondary-subtle d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <span class="text-muted">Rasm mavjud emas</span>
+                </div>
+                {% endif %}
+
+                <div class="card-body p-4">
+                    <h1 class="fw-bold mb-3">{{ event.title }}</h1>
+
+                    {% if event.description %}
+                    <div class="event-description">
+                        {{ event.description|linebreaks }}
+                    </div>
+                    {% else %}
+                    <p class="text-muted fst-italic">Tavsif mavjud emas.</p>
+                    {% endif %}
+
+                    <hr class="my-4">
+
+                    <a href="{% url 'article:event_list' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Orqaga qaytish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
