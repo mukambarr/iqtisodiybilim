@@ -7,7 +7,7 @@ from ..models.article import Article
 from ..models.comment import Comment
 
 
-class HomePage(View):
+class HomeView(View):
     def get(self, request):
         base_articles = (
             Article.objects
@@ -27,11 +27,11 @@ class HomePage(View):
         return render(request, 'index.html', context)
 
 
-class AboutPageView(TemplateView):
+class AboutView(TemplateView):
     template_name = "about.html"
 
 
-class DeleteComment(View):
+class DeleteCommentView(View):
     def post(self, request, comment_id):
         comment = get_object_or_404(
             Comment.objects.select_related('user', 'article'), id=comment_id)

@@ -1,13 +1,13 @@
 from django.urls import path
 
 from ..views.articles import (
-    ArticleDetailPage,
-    ArticleListPage,
+    ArticleDetailView,
+    ArticleListView,
 )
 
 
 urlpatterns = [
     path('article-detail/<slug:article_slug>/',
-         ArticleDetailPage.as_view(), name='article_detail'),
-    path('articles/', ArticleListPage.as_view(), name='articles'),
+         ArticleDetailView.as_view(), name='article_detail'),
+    path('articles/', ArticleListView.as_view(), name='articles'),
 ]

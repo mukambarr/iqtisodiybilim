@@ -1,1 +1,1 @@
-from .categories import CategoryPageView  # noqa: F401
+from .categories import CategoryView  # noqa: F401

@@ -5,7 +5,7 @@ from apps.article.models.article import Article
 from ..models.categories import Category
 
 
-class CategoryPageView(View):
+class CategoryView(View):
     def get(self, request, category_slug):
         tag = request.GET.get('tag', '').strip()
         category = get_object_or_404(Category, slug=category_slug)

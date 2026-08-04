@@ -2,13 +2,16 @@ import environ
 
 from pathlib import Path
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 dev_env = environ.Env()
 dev_env.read_env(BASE_DIR / '.envs/.env.dev')
 
 prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
+
 
 SECRET_KEY = dev_env("SECRET_KEY")
 
@@ -80,7 +83,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'config.global_context.global_context',
+
+                'config.global_context.custom_global_context',
             ],
         },
     },

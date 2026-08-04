@@ -5,6 +5,6 @@ from ..models.event import Event
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
-    list_display = ('title',)
+    list_display = ('id', 'title',)
     search_fields = ('title',)
     prepopulated_fields = {'slug': ('title',)}

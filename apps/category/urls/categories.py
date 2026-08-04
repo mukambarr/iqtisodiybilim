@@ -1,11 +1,11 @@
 from django.urls import path
 
-from ..views.categories import CategoryPageView
+from ..views.categories import CategoryView
 
 
 urlpatterns = [
     path(
         'categories/<slug:category_slug>/',
-        CategoryPageView.as_view(),
+        CategoryView.as_view(),
         name='categories'),
 ]

@@ -11,7 +11,7 @@ from ..models.comment import Comment
 from ..models.saved_basket import SavedBasketItem
 
 
-class ArticleDetailPage(View):
+class ArticleDetailView(View):
 
     def get(self, request, article_slug):
         article = get_object_or_404(
@@ -91,7 +91,7 @@ class ArticleDetailPage(View):
         })
 
 
-class ArticleListPage(View):
+class ArticleListView(View):
     def get(self, request):
         tag = request.GET.get('tag', '').strip()
 
