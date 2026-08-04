@@ -39,32 +39,9 @@
 
                     <div class="input-group">
                         {{ form.password }}
-
-                        <button type="button" class="btn btn-outline-secondary toggle-password"
-                            data-target-id="{{ form.password.id_for_label }}"
-                            style="border-radius:0 8px 8px 0; background:#fff">
-                            👁
-                        </button>
                     </div>
 
                     {{ form.password.errors }}
-                </div>
-
-                <!-- REPEAT PASSWORD -->
-                <div class="mb-4">
-                    Parolni tasdiqlang
-
-                    <div class="input-group">
-                        {{ form.repeat_password }}
-
-                        <button type="button" class="btn btn-outline-secondary toggle-password"
-                            data-target-id="{{ form.repeat_password.id_for_label }}"
-                            style="border-radius:0 8px 8px 0; background:#fff">
-                            👁
-                        </button>
-                    </div>
-
-                    {{ form.repeat_password.errors }}
                 </div>
 
                 <!-- SUBMIT -->
@@ -86,11 +63,5 @@
         </div>
     </div>
 </div>
-
-{% endblock %}
-
-{% block extra_js %}
-
-<script src="{% static 'js/register.js' %}" defer></script>
 
 {% endblock %}

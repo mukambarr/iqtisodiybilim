@@ -31,7 +31,7 @@
         <!-- MATN -->
         <div class="col-12 col-lg-7">
             <p style="font-size:15px; line-height:1.8; color:#374151">
-                <strong>iqtisodiybilim.uz</strong> 2025-yilda tashkil etilgan bo'lib, O'zbekistonda iqtisodiy
+                <strong>iqtisodiybilim.uz</strong> 2026-yilda tashkil etilgan bo'lib, O'zbekistonda iqtisodiy
                 savodxonlikni oshirishga qaratilgan mustaqil platformadir.
             </p>
             <p style="font-size:15px; line-height:1.8; color:#374151">
@@ -76,34 +76,6 @@
 
     </div>
 </section>
-
-<hr style="border-color:#e5e7eb" class="mb-5">
-
-<!-- ===== JAMOA ===== -->
-<section class="mb-5">
-    <div class="text-center mb-4">
-        <h2 class="fw-bold mb-1" style="font-size:20px">Jamoamiz</h2>
-        <p class="text-muted mb-0" style="font-size:14px">Platforma ortidagi mutaxassislar</p>
-    </div>
-
-    <div class="row g-3 justify-content-center">
-        {% for member in agents %}
-        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-            <article class="text-center border rounded-3 p-3 bg-white shadow-sm h-100">
-                <img src="{{ member.image.url }}" alt="{{ member.full_name }}" class="rounded-circle mb-2"
-                    loading="lazy"
-                    style="width:64px; height:64px; object-fit:cover; border:2px solid var(--accent-light)">
-                <h3 class="fw-bold mb-0" style="font-size:14px">{{ member.full_name }}</h3>
-                <p class="text-muted mb-0" style="font-size:12px">{{ member.job }}</p>
-            </article>
-        </div>
-        {% empty %}
-        <p class="text-muted" style="font-size:14px">Hozircha jamoa a'zolari mavjud emas.</p>
-        {% endfor %}
-    </div>
-</section>
-
-<hr style="border-color:#e5e7eb" class="mb-5">
 
 <!-- ===== VAZIFAMIZ ===== -->
 <section class="mb-5">

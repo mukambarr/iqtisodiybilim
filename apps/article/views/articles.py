@@ -93,7 +93,6 @@ class ArticleDetailPage(View):
 
 class ArticleListPage(View):
     def get(self, request):
-        query = request.GET.get('q', '').strip()
         tag = request.GET.get('tag', '').strip()
 
         articles = (
@@ -102,9 +101,6 @@ class ArticleListPage(View):
             .prefetch_related('tags')
             .order_by('-created_at')
         )
-
-        if query:
-            articles = articles.filter(title__icontains=query)
 
         if tag:
             articles = articles.filter(tags__slug__exact=tag)

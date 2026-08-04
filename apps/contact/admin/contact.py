@@ -10,16 +10,10 @@ class ContactAdmin(admin.ModelAdmin):
         'full_name',
         'email',
         'telegram_username',
-        'instagram_username',
-        'phone_number',
-        'subject',
         'created_at',
     )
     search_fields = (
         'full_name',
         'email',
         'telegram_username',
-        'instagram_username',
-        'phone_number',
-        'subject',
     )

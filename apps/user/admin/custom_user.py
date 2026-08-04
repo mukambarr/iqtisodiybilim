@@ -10,7 +10,6 @@ class CustomUserAdmin(UserAdmin):
     list_display = (
         'id',
         'email',
-        'is_2fa_enabled',
         'is_staff',
         'is_superuser',
         'is_active',
@@ -19,7 +18,7 @@ class CustomUserAdmin(UserAdmin):
     )
     ordering = ('email',)
     filter_horizontal = ('user_permissions', 'groups',)
-    list_filter = ('is_active', 'is_superuser', 'is_staff', 'is_2fa_enabled')
+    list_filter = ('is_active', 'is_superuser', 'is_staff')
     search_fields = ('email',)
     fieldsets = (
         ('Login', {
@@ -27,7 +26,7 @@ class CustomUserAdmin(UserAdmin):
             'classes': ('wide',),
         }),
         ("Permissions", {
-            'fields': ('is_superuser', 'is_staff', 'is_active', 'is_2fa_enabled',),
+            'fields': ('is_superuser', 'is_staff', 'is_active',),
             'classes': ('wide',),
         }),
         ("User Permissions and Groups", {
@@ -45,7 +44,7 @@ class CustomUserAdmin(UserAdmin):
             'classes': ('wide',),
         }),
         ("Permissions", {
-            'fields': ('is_superuser', 'is_staff', 'is_active', 'is_2fa_enabled',),
+            'fields': ('is_superuser', 'is_staff', 'is_active',),
             'classes': ('wide',),
         }),
         ("User Permissions and Groups", {

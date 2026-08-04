@@ -86,16 +86,6 @@
             {% if article.description %}
             {{ article.description|linebreaks }}
             {% endif %}
-
-            {% if article.image_2 %}
-            <div class="inline-img">
-                <img src="{{ article.image_2.url }}" alt="{{ article.title }}" loading="lazy">
-            </div>
-            {% endif %}
-
-            {% if article.description_2 %}
-            {{ article.description_2|linebreaks }}
-            {% endif %}
         </div>
 
         <!-- TEGLAR -->
@@ -228,8 +218,4 @@
 
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/article-detail.js' %}" defer></script>
 {% endblock %}

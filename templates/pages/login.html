@@ -32,29 +32,8 @@
                 <div class="mb-3">
                     <label class="form-label">Parol</label>
                     <div class="input-group">
-                        <!-- Django bu yerga id_password atributini o'zi beradi, lekin JavaScript topishi uchun muhim -->
                         {{ form.password }}
-                        <button type="button" class="btn btn-outline-secondary" id="toggle_password_btn">
-                            👁
-                        </button>
                     </div>
-                </div>
-
-                <!-- FORGOT PASSWORD -->
-                <div class="text-end mb-3">
-                    <a href="{% url 'password_reset' %}" 
-                    class="text-decoration-none"
-                    style="font-size:13px; color:var(--accent); font-weight:500;">
-                        Parolni unutdingizmi?
-                    </a>
-                </div>
-
-                <!-- REMEMBER ME -->
-                <div class="form-check mb-3">
-                    {{ form.remember_me }}
-                    <label class="form-check-label" for="id_remember_me">
-                        Meni eslab qol
-                    </label>
                 </div>
 
                 <!-- SUBMIT -->
@@ -75,11 +54,5 @@
         </div>
     </div>
 </div>
-
-{% endblock %}
-
-{% block extra_js %}
-
-<script src="{% static 'js/login.js' %}" defer></script>
 
 {% endblock %}

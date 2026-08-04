@@ -15,14 +15,6 @@ class RegisterForm(forms.ModelForm):
             'style': 'border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px',
         })
     )
-    repeat_password = forms.CharField(
-        widget=forms.PasswordInput(attrs={
-            'class': 'form-control border-end-0',
-            'placeholder': 'Parolni qayta kiriting',
-            'id': 'id_repeat_password',
-            'style': 'border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px',
-        })
-    )
 
     class Meta:
         model = User
@@ -41,8 +33,7 @@ class RegisterForm(forms.ModelForm):
     def clean_email(self):
         email = self.cleaned_data.get('email').strip().lower()
 
-        if User.objects.filter(email=email,
-                               is_active=True).exists():
+        if User.objects.filter(email=email).exists():
             raise forms.ValidationError(
                 "Bu email allaqachon ro'yxatdan o'tgan. Iltimos, boshqa email kiriting")
 
@@ -52,7 +43,6 @@ class RegisterForm(forms.ModelForm):
         cleaned_data = super().clean()
 
         password = cleaned_data.get('password')
-        repeat_password = cleaned_data.get('repeat_password')
         email = cleaned_data.get('email')
 
         if password and email and password == email:
@@ -64,10 +54,5 @@ class RegisterForm(forms.ModelForm):
             self.add_error(
                 'password',
                 "Parol kamida 8 ta belgidan iborat bo'lishi kerak. Kuchliroq parol tanlang")
-
-        if password != repeat_password:
-            self.add_error(
-                'repeat_password',
-                "Parollar mos kelmadi. Iltimos, yana bir bor tekshiring")
 
         return cleaned_data

@@ -44,18 +44,6 @@
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 👤 Profilni tahrirlash
             </a>
-            <a href="{% url 'user:change-email' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
-                ✉️ Emailni o'zgartirish
-            </a>
-            <a href="{% url 'user:change-password' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
-                🔑 Parolni o'zgartirish
-            </a>
-            <a href="{% url 'user:two-fa-toggle' %}"
-                class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
-                🔐 2 bosqichli tekshiruv
-            </a>
             <form method="post" action="{% url 'user:delete-account' %}" style="margin:0;">
                 {% csrf_token %}
 
@@ -117,12 +105,6 @@
 
         <!-- STATS -->
         <div class="row g-3">
-            <div class="col-12 col-sm-4">
-                <div class="border rounded-3 p-4 text-center bg-white shadow-sm">
-                    <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">0</strong>
-                    <span class="text-muted" style="font-size:13px">O'qilgan maqolalar</span>
-                </div>
-            </div>
             <div class="col-12 col-sm-4">
                 <div class="border rounded-3 p-4 text-center bg-white shadow-sm">
                     <strong class="d-block mb-1" style="font-size:26px; color:var(--accent)">{{ saved_count }}</strong>

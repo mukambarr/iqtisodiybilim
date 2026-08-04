@@ -1,27 +1,28 @@
-from django.urls import path, include
+from django.urls import path, include, re_path
+from django.contrib import admin
 
-from django.contrib.auth import views as auth_views
+from django.conf import settings
 
-from .views import (
-    CustomPasswordResetView,
-    CustomPasswordResetConfirmView,
-
-    PasswordResetResendView,
-)
+from django.conf.urls.static import static
+from django.views.static import serve
 
 urlpatterns = [
+    path('admin/', admin.site.urls),
+
     path('', include('apps.user.urls')),
     path('', include('apps.category.urls')),
     path('', include('apps.contact.urls')),
     path('', include('apps.article.urls')),
-
-    path('password-reset/', CustomPasswordResetView.as_view(), name='password_reset'),
-    path('reset/<uidb64>/<token>/', CustomPasswordResetConfirmView.as_view(), name='password_reset_confirm'),
-
-    path('password-reset/done/', auth_views.PasswordResetDoneView.as_view(), name='password_reset_done'),
-    path('reset/done/', auth_views.PasswordResetCompleteView.as_view(), name='password_reset_complete'),
-
-    path('password-reset/resend/', PasswordResetResendView.as_view(), name='password_reset_resend'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+else:
+    urlpatterns += [
+        re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),
+        re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+    ]
 
 handler404 = 'config.errors.page_not_found_view'

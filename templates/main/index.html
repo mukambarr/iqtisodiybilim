@@ -27,14 +27,6 @@
             Har kuni yangi tahlillar.
         </p>
 
-        <form method="get" action="{% url 'article:articles' %}" role="search">
-            <div class="hero-search-wrapper">
-                <input type="text" name="q" placeholder="Maqola yoki mavzu qidirish..."
-                    value="{{ request.GET.q|default:'' }}" aria-label="Qidirish">
-                <button type="submit">🔍 Qidirish</button>
-            </div>
-        </form>
-
         <div class="hero-stats">
             <div>
                 <strong>150+</strong>

@@ -8,16 +8,6 @@
 
 <section class="text-center py-5" role="alert" aria-labelledby="error-heading">
 
-    <!-- BREADCRUMB -->
-    <nav class="mb-4" aria-label="breadcrumb">
-        <ol class="breadcrumb justify-content-center mb-0" style="font-size:13px">
-            <li class="breadcrumb-item">
-                <a href="{% url 'article:home' %}" style="color:var(--accent); text-decoration:none">🏠 Bosh sahifa</a>
-            </li>
-            <li class="breadcrumb-item active text-muted">404</li>
-        </ol>
-    </nav>
-
     <!-- 404 RAQAM -->
     <div class="position-relative d-inline-block mb-2">
         <span id="error-heading"
@@ -49,39 +39,6 @@
             style="background:var(--accent); border-radius:8px; font-size:15px">
             ← Bosh sahifaga qaytish
         </a>
-        <a href="{% url 'article:articles' %}" class="btn px-4 py-2"
-            style="border:1px solid #e5e7eb; border-radius:8px; font-size:15px; color:#374151">
-            📚 Maqolalarni ko'rish
-        </a>
-    </div>
-
-    <!-- SEARCH -->
-    <div class="mx-auto mb-4" style="max-width:440px">
-        <p class="text-muted mb-2" style="font-size:14px">Yoki kerakli narsani shu yerda qidiring:</p>
-        <form action="{% url 'article:articles' %}" method="get" role="search">
-            <div class="input-group">
-                <input type="text" name="q" class="form-control" placeholder="Masalan: investitsiya, biznes..."
-                    aria-label="Qidirish" autocomplete="off"
-                    style="border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px">
-                <button type="submit" class="btn text-white"
-                    style="background:var(--accent); border-radius:0 8px 8px 0; padding:10px 18px">
-                    🔍
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <!-- QUICK LINKS -->
-    <div>
-        <p class="text-muted mb-2" style="font-size:14px">Quyidagilar sizga foydali bo'lishi mumkin:</p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{% url 'article:about' %}" style="font-size:14px; color:var(--accent); text-decoration:none">
-                Biz haqimizda
-            </a>
-            <a href="{% url 'contact:contact' %}" style="font-size:14px; color:var(--accent); text-decoration:none">
-                Aloqa
-            </a>
-        </div>
     </div>
 
 </section>

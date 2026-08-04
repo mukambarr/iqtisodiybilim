@@ -12,19 +12,19 @@ dev_env.read_env(BASE_DIR / '.envs/.env.dev')
 prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
-SECRET_KEY = prod_env("SECRET_KEY")
+SECRET_KEY = dev_env("SECRET_KEY")
 
-DEBUG = prod_env.bool('DEBUG')
+DEBUG = False
 
-ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
+ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 
-CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = dev_env.list("CSRF_TRUSTED_ORIGINS")
 
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-SECURE_SSL_REDIRECT = not DEBUG
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+# SECURE_SSL_REDIRECT = not DEBUG
+# SESSION_COOKIE_SECURE = not DEBUG
+# CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
@@ -32,15 +32,12 @@ LOGIN_URL = 'user:login'
 LOGIN_REDIRECT_URL = 'user:my-profile'
 LOGOUT_REDIRECT_URL = 'article:home'
 
-SITE_ID = 1
-
 DEFAULT_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.sites',
     'django.contrib.staticfiles',
 ]
 
@@ -53,7 +50,6 @@ LOCAL_APPS = [
     'apps.category',
     'apps.contact',
     'apps.article',
-    'apps.common',
 ]
 
 INSTALLED_APPS = DEFAULT_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -69,7 +65,7 @@ DEFAULT_MIDDLEWARES = [
 ]
 
 CUSTOM_MIDDLEWARES = [
-    'config.custom_middlewares.HostBasedRoutingMiddleware',
+    # 'config.custom_middlewares.HostBasedRoutingMiddleware',
 ]
 
 MIDDLEWARE = DEFAULT_MIDDLEWARES + CUSTOM_MIDDLEWARES
@@ -94,7 +90,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {'default': prod_env.db("DATABASE_URL")}
+DATABASES = {'default': dev_env.db("DATABASE_URL")}
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -119,24 +115,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = "https://static.iqtisodiybilim.uz/"
+# STATIC_URL = "https://static.iqtisodiybilim.uz/"
+
+STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-MEDIA_URL = "https://media.iqtisodiybilim.uz/"
+# MEDIA_URL = "https://media.iqtisodiybilim.uz/"
+
+MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / 'media'
-
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = "smtp.mailersend.net"
-EMAIL_PORT = 2525
-EMAIL_USE_TLS = True
-EMAIL_USE_SSL = False
-EMAIL_HOST_USER = prod_env("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = prod_env("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = formataddr((
-    prod_env("DEFAULT_FROM_NAME"),
-    prod_env("DEFAULT_FROM_EMAIL"),
-))

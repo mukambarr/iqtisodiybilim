@@ -18,13 +18,6 @@ class LoginForm(forms.Form):
         })
     )
 
-    remember_me = forms.BooleanField(
-        required=False,
-        widget=forms.CheckboxInput(attrs={
-            "class": "form-check-input"
-        })
-    )
-
     def __init__(self, request=None, *args, **kwargs):
         self.request = request
         self.user = None

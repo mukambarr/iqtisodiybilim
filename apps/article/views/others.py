@@ -1,9 +1,8 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
-from django.views.generic import ListView
+from django.views.generic import TemplateView
 
-from apps.user.models.agents import Agent
 from ..models.article import Article
 from ..models.comment import Comment
 
@@ -28,13 +27,8 @@ class HomePage(View):
         return render(request, 'main/index.html', context)
 
 
-class AboutPageView(ListView):
-    model = Agent
+class AboutPageView(TemplateView):
     template_name = "pages/about.html"
-    context_object_name = "agents"
-
-    def get_queryset(self):
-        return Agent.objects.all()[:3]
 
 
 class DeleteComment(View):

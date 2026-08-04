@@ -10,9 +10,7 @@ class Article(models.Model):
     title = models.CharField(max_length=250, unique=True)
     slug = models.SlugField(max_length=300, unique=True, null=True, blank=True)
     image = models.ImageField(upload_to='articles/', null=True, blank=True)
-    image_2 = models.ImageField(upload_to='articles/', null=True, blank=True)
     description = models.TextField(null=True, blank=True)
-    description_2 = models.TextField(null=True, blank=True)
     author = models.ForeignKey(
         'user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
     category = models.ForeignKey(

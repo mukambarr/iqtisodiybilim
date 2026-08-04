@@ -55,16 +55,6 @@
                 </div>
             </div>
 
-            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
-                <span style="font-size:20px">☎️</span>
-                <div>
-                    <strong style="font-size:14px; display:block">Telefon</strong>
-                    <a href="tel:+998901234567" style="font-size:13px; color:var(--accent); text-decoration:none">
-                        +998 90 123 45 67
-                    </a>
-                </div>
-            </div>
-
         </div>
     </div>
 
@@ -95,23 +85,8 @@
                         <label>Telegram</label>
                         {{ form.telegram_username }}
                     </div>
-                    <div class="col-12 col-sm-6">
-                        <label>Instagram</label>
-                        {{ form.instagram_username }}
-                    </div>
                 </div>
 
-                <!-- Boshqalar -->
-                <div class="row g-3 mb-3">
-                    <div class="col-12 col-sm-6">
-                        <label>Telefon raqam</label>
-                        {{ form.phone_number }}
-                    </div>
-                    <div class="col-12 col-sm-6">
-                        <label>Mavzu</label>
-                        {{ form.subject }}
-                    </div>
-                </div>
 
                 <!-- XABAR -->
                 <div class="mb-4">
@@ -130,11 +105,5 @@
     </div>
 
 </div>
-
-{% endblock %}
-
-{% block extra_js %}
-
-<script src="{% static 'js/contact.js' %}" defer></script>
 
 {% endblock %}
