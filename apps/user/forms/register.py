@@ -10,8 +10,7 @@ class RegisterForm(forms.ModelForm):
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={
             'class': 'form-control border-end-0',
-            'placeholder': 'Kuchli parol yarating',
-            'id': 'id_password',
+            'placeholder': 'Kamida 6 ta belgi',
             'style': 'border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px',
         })
     )
@@ -24,7 +23,6 @@ class RegisterForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'example@email.com',
-                'id': 'id_email',
                 'style': 'border-radius:8px; padding:10px 14px; font-size:14px',
                 'required': True,
             }),
@@ -50,9 +48,9 @@ class RegisterForm(forms.ModelForm):
                 'password',
                 "Parol email bilan bir xil bo'lishi mumkin emas. Boshqa parol tanlang")
 
-        if password and len(password) < 8:
+        if password and len(password) < 6:
             self.add_error(
                 'password',
-                "Parol kamida 8 ta belgidan iborat bo'lishi kerak. Kuchliroq parol tanlang")
+                "Parol kamida 6 ta belgidan iborat bo'lishi kerak. Kuchliroq parol tanlang")
 
         return cleaned_data

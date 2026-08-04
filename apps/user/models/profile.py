@@ -16,11 +16,7 @@ class Profile(models.Model):
     def full_name(self):
         if self.first_name and self.last_name:
             return f"{self.first_name} {self.last_name}"
-        return self.user.email
-
-    class Meta:
-        verbose_name = 'Profile'
-        verbose_name_plural = 'Profiles'
+        return f"{self.user.email}"
 
     def __str__(self):
         return f"Profile of {self.user.email}"

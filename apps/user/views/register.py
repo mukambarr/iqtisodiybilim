@@ -6,7 +6,6 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 
 from ..forms.register import RegisterForm
-# import login 
 from django.contrib.auth import login
 
 
@@ -14,11 +13,11 @@ class RegisterView(FormView):
     template_name = 'register.html'
     form_class = RegisterForm
     success_url = reverse_lazy('user:my_profile')
-    dispatch_url = 'user:my_profile'
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            return redirect(self.dispatch_url)
+            messages.info(request, "Siz allaqachon tizimga kirgansiz!")
+            return redirect(self.success_url)
 
         return super().dispatch(request, *args, **kwargs)
 

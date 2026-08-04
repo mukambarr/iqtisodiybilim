@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render, redirect
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views import View
 from django.contrib.sessions.models import Session
@@ -19,6 +19,7 @@ def delete_user_sessions(user):
 
 class DeleteAccountView(LoginRequiredMixin, View):
     login_url = reverse_lazy("user:login")
+    success_url = reverse_lazy("article:home")
 
     def post(self, request):
         user = request.user
@@ -31,4 +32,4 @@ class DeleteAccountView(LoginRequiredMixin, View):
 
         messages.success(
             request, "Sizning akkauntingiz muvaffaqiyatli o'chirildi")
-        return redirect('article:home')
+        return redirect(self.success_url)

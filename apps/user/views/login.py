@@ -14,12 +14,12 @@ from ..forms.login import (
 class LoginView(FormView):
     template_name = "login.html"
     form_class = LoginForm
-    url = reverse_lazy("user:my_profile")
+    success_url = reverse_lazy("user:my_profile")
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             messages.info(request, "Siz allaqachon tizimga kirgansiz!")
-            return redirect(self.url)
+            return redirect(self.success_url)
 
         return super().dispatch(request, *args, **kwargs)
 
@@ -37,7 +37,7 @@ class LoginView(FormView):
             self.request,
             "Xush kelibsiz! Siz muvaffaqiyatli tizimga kirdingiz"
         )
-        return redirect(self.url)
+        return redirect(self.success_url)
 
     def form_invalid(self, form):
         messages.error(
