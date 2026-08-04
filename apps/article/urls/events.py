@@ -1,6 +1,6 @@
 from django.urls import path
 
-from ..views.event import (
+from ..views.events import (
     EventListView,
     EventDetailView,
 )
