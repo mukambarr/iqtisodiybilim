@@ -18,7 +18,7 @@ class LoginView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            messages.info(request, "Siz allaqachon tizimga kirgansiz!")
+            messages.info(request, "Profilingizga xush kelibsiz")
             return redirect(self.success_url)
 
         return super().dispatch(request, *args, **kwargs)
@@ -33,15 +33,9 @@ class LoginView(FormView):
 
         login(self.request, user)
 
-        messages.success(
-            self.request,
-            "Xush kelibsiz! Siz muvaffaqiyatli tizimga kirdingiz"
-        )
-        return redirect(self.success_url)
+        messages.success(self.request,"Profilingizga xush kelibsiz")
+        return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(
-            self.request,
-            "Kiritilgan ma'lumotlar noto'g'ri. Iltimos, qayta urinib ko'ring"
-        )
+        messages.error(self.request, "Email yoki parol xato")
         return super().form_invalid(form)

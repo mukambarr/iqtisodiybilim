@@ -7,14 +7,16 @@ class LoginForm(forms.Form):
     email = forms.EmailField(
         widget=forms.EmailInput(attrs={
             "class": "form-control",
-            "placeholder": "example@email.com"
+            "placeholder": "sizningemail@email.com",
+            "required": True,
         })
     )
 
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={
             "class": "form-control",
-            "placeholder": "Parolingizni kiriting"
+            "placeholder": "parolingizni kiriting",
+            "required": True,
         })
     )
 
@@ -36,9 +38,7 @@ class LoginForm(forms.Form):
             )
 
             if not self.user:
-                raise forms.ValidationError(
-                    "Kiritilgan ma'lumotlar noto'g'ri. Iltimos, yana bir bor tekshirib ko'ring"
-                )
+                raise forms.ValidationError("email yoki parol xato")
 
         return cleaned_data
 

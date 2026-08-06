@@ -31,5 +31,5 @@ class DeleteAccountView(LoginRequiredMixin, View):
         user.delete()
 
         messages.success(
-            request, "Sizning akkauntingiz muvaffaqiyatli o'chirildi")
+            request, "Profilingiz o'chirildi")
         return redirect(self.success_url)

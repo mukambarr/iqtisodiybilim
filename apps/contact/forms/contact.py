@@ -16,19 +16,22 @@ class ContactForm(forms.ModelForm):
         widgets = {
             'full_name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Ismingiz va familiyangiz'
+                'placeholder': 'ismingiz va familiyangiz',
+                "required": True,
             }),
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'example@email.com'
+                'placeholder': 'sizningemail@email.com',
+                "required": True,
             }),
             'telegram_username': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Telegram Username...'
+                'placeholder': 'telegram username'
             }),
             'message': forms.Textarea(attrs={
                 'class': 'form-control',
                 'rows': 6,
-                'placeholder': 'Fikringiz yoki savolingizni yozing...'
+                'placeholder': 'fikringiz yoki savolingizni yozing...',
+                "required": True,
             }),
         }

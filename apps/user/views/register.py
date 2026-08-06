@@ -16,26 +16,18 @@ class RegisterView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            messages.info(request, "Siz allaqachon tizimga kirgansiz!")
+            messages.info(request, "Profilingizga xush kelibsiz")
             return redirect(self.success_url)
-
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = form.save(commit=False)
-
         user.set_password(form.cleaned_data['password'])
         user.save()
-
         login(self.request, user)
-
-        messages.success(
-            self.request,
-            "Ro'yxatdan o'tish yakunlash uchun tasdiqlash havolasi emailingizga yuborildi")
+        messages.success(self.request, "Profilingiz muvaffaqiyatli yaratildi, xush kelibsiz!")
         return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(
-            self.request,
-            "Kiritilgan ma'lumotlarda xatolik bor. Iltimos, tekshirib qayta urinib ko'ring")
+        messages.error(self.request, "Xatolarni tuzating")
         return super().form_invalid(form)

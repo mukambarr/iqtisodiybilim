@@ -7,5 +7,5 @@ class CustomLogoutView(LogoutView):
     next_page = reverse_lazy("article:home")
 
     def dispatch(self, request, *args, **kwargs):
-        messages.success(request, "Siz tizimdan muvaffaqiyatli chiqdingiz")
+        messages.success(request, "Profilingizdan chiqdingiz")
         return super().dispatch(request, *args, **kwargs)

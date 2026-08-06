@@ -14,7 +14,6 @@ class ArticleAdmin(admin.ModelAdmin):
         'average_rate',
         'rate_count',
         'comment_count',
-        'published_at',
         "created_at",
     )
     search_fields = ('title',)

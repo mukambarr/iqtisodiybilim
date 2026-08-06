@@ -2,44 +2,163 @@
 
 {% load static %}
 
-{% block title %}404 — Sahifa topilmadi | iqtisodiybilim.uz{% endblock %}
+{% block title %}404 - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 90px 16px 100px;
+    }
+
+    .error-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: var(--magenta);
+        background: rgba(255, 46, 159, 0.08);
+        border: 1px solid rgba(255, 46, 159, 0.3);
+        border-radius: 999px;
+        padding: 7px 16px;
+        margin-bottom: 30px;
+    }
+
+    .error-badge::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--magenta);
+        box-shadow: 0 0 8px var(--magenta);
+    }
+
+    .error-code {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 900;
+        font-size: clamp(5rem, 18vw, 9.5rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, var(--magenta), var(--cyan));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 8px;
+        user-select: none;
+    }
+
+    .error-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+        margin-bottom: 16px;
+    }
+
+    .error-desc {
+        max-width: 480px;
+        color: var(--text-dim);
+        font-size: 0.98rem;
+        line-height: 1.75;
+        margin-bottom: 40px;
+    }
+
+    .error-actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 56px;
+    }
+
+    .error-actions .btn {
+        padding: 12px 26px;
+        font-size: 0.92rem;
+    }
+
+    .btn--outline {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--card-border);
+    }
+
+    .btn--outline:hover {
+        border-color: rgba(0, 229, 255, 0.4);
+        color: var(--cyan);
+    }
+
+    .error-links {
+        width: 100%;
+        max-width: 560px;
+        border-top: 1px solid var(--card-border);
+        padding-top: 28px;
+    }
+
+    .error-links p {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 16px;
+    }
+
+    .error-links ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .error-links a {
+        display: inline-block;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 0.86rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--card-border);
+        border-radius: 999px;
+        padding: 8px 18px;
+        transition: color .2s ease, border-color .2s ease;
+    }
+
+    .error-links a:hover {
+        color: var(--green);
+        border-color: rgba(0, 255, 163, 0.35);
+    }
+
+    @media (max-width: 480px) {
+        .error-actions .btn {
+            width: 100%;
+        }
+
+        .error-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
-<section class="text-center py-5" role="alert" aria-labelledby="error-heading">
+<section class="error-section" role="alert" aria-labelledby="error-heading">
 
-    <!-- 404 RAQAM -->
-    <div class="position-relative d-inline-block mb-2">
-        <span id="error-heading"
-            style="font-size:clamp(6rem,20vw,10rem); font-weight:800; color:#f1f5f9; line-height:1; user-select:none">
-            404
-        </span>
-        <span class="position-absolute top-50 start-50 translate-middle"
-            style="font-size:clamp(4rem,14vw,7rem); font-weight:800; color:#0f172a; line-height:1; white-space:nowrap">
-            404
-        </span>
-    </div>
+    <p class="error-code" aria-hidden="true">404</p>
 
-    <!-- ICON -->
-    <div class="mb-3" style="font-size:48px">🔍</div>
-    <p class="text-muted mb-1" style="font-size:14px">Yo'qolib qoldingiz shekilli 😅</p>
+    <h1 id="error-heading" class="error-title">Siz izlagan sahifa topilmadi</h1>
 
-    <!-- TITLE -->
-    <h1 class="fw-bold mb-3" style="font-size:clamp(1.4rem,4vw,2rem)">Sahifa topilmadi</h1>
-
-    <!-- DESCRIPTION -->
-    <p class="text-muted mx-auto mb-4" style="font-size:15px; max-width:440px; line-height:1.7">
-        Siz izlayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.
-        Balki URL noto'g'ri yozilgandir 🤔
-    </p>
-
-    <!-- BUTTONS -->
-    <div class="d-flex justify-content-center gap-3 flex-wrap mb-5">
-        <a href="{% url 'article:home' %}" class="btn text-white px-4 py-2"
-            style="background:var(--accent); border-radius:8px; font-size:15px">
-            ← Bosh sahifaga qaytish
-        </a>
-    </div>
+    <nav class="error-actions" aria-label="Xato sahifasidan chiqish yo'llari">
+        <a href="{% url 'article:home' %}" class="btn btn--glow">Uyga qaytish</a>
+    </nav>
 
 </section>
 

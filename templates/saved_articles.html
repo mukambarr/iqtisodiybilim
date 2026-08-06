@@ -37,10 +37,8 @@
         <div class="article-top-meta">
             <span class="article-cat">{{ item.article.category }}</span>
             <span class="dot">·</span>
-            {% if item.article.reading_time %}
-            <span class="article-meta-item">⏱ {{ item.article.reading_time }} daqiqa</span>
+            <span class="article-meta-item">⏱ {{ reading_time }} daqiqa</span>
             <span class="dot">·</span>
-            {% endif %}
             <span class="article-meta-item">👁 {{ item.article.views }}</span>
         </div>
 

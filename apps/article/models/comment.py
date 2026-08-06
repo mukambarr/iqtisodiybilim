@@ -21,7 +21,7 @@ class Comment(models.Model):
         null=True,
         related_name='comment_user')
     rate = models.IntegerField(choices=RATE_CHOICES)
-    comment = models.TextField(null=True, blank=True)
+    comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

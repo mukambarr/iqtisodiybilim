@@ -8,7 +8,7 @@ from django.utils.text import slugify
 
 class Article(models.Model):
     title = models.CharField(max_length=250, unique=True)
-    slug = models.SlugField(max_length=300, unique=True, null=True, blank=True)
+    slug = models.SlugField(max_length=250, unique=True, null=True, blank=True)
     image = models.ImageField(upload_to='articles/', null=True, blank=True)
     description = models.TextField(null=True, blank=True)
     author = models.ForeignKey(
@@ -18,9 +18,6 @@ class Article(models.Model):
     tags = models.ManyToManyField(
         'category.Tag', blank=True, related_name='article_tags')
     views = models.PositiveIntegerField(default=0)
-    published_at = models.DateTimeField(null=True, blank=True)
-    reading_time = models.PositiveSmallIntegerField(null=True, blank=True)
-    last_viewed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

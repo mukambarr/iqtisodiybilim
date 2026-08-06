@@ -9,7 +9,8 @@ class CommentForm(forms.ModelForm):
         fields = ['rate', 'comment']
         widgets = {
             'rate': forms.Select(attrs={
-                'class': 'cf-select'
+                'class': 'cf-select',
+                'required': True
             }),
             'comment': forms.Textarea(attrs={
                 'class': 'cf-textarea',
