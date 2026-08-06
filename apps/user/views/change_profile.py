@@ -1,15 +1,13 @@
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic.edit import UpdateView
 from ..forms.change_profile import ChangeProfileForm
 
 
-class ChangeProfileView(LoginRequiredMixin, UpdateView):
+class ChangeProfileView(UpdateView):
     template_name = "change_profile.html"
     form_class = ChangeProfileForm
     success_url = reverse_lazy("my_profile")
-    login_url = reverse_lazy("login")
 
     def get_object(self):
         return self.request.user.profile

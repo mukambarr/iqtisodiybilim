@@ -50,14 +50,6 @@
         <p class="article-desc">{{ item.article.description|truncatewords:25 }}</p>
         {% endif %}
 
-        {% if item.article.tags.all %}
-        <div class="tag-list">
-            {% for tag in item.article.tags.all|slice:":4" %}
-            <span class="tag">#{{ tag.title }}</span>
-            {% endfor %}
-        </div>
-        {% endif %}
-
         <div class="article-footer">
             <a class="btn-read" href="{{ item.article.get_absolute_url }}">O'qish →</a>
             <form method="post" action="{% url 'toggle_save_article' item.article.pk %}"

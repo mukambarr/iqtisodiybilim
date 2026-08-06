@@ -1,8 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
 from django.views import View
-from django.contrib.auth.mixins import LoginRequiredMixin
 from ..models.article import Article
 from ..models.saved_basket import SavedBasket, SavedBasketItem
 
@@ -30,9 +28,7 @@ class ToggleSaveArticleView(View):
         return redirect(request.META.get('HTTP_REFERER', '/'))
 
 
-class SavedArticlesView(LoginRequiredMixin, View):
-    login_url = reverse_lazy('login')
-
+class SavedArticlesView(View):
     def get(self, request):
         items = list(
             SavedBasketItem.objects.filter(saved_basket__user=request.user)

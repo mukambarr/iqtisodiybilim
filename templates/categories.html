@@ -152,20 +152,6 @@
             </ul>
         </div>
 
-        <!-- TEGLAR -->
-        <div class="border rounded-3 p-3 bg-white shadow-sm">
-            <h3 class="fw-bold mb-3" style="font-size:15px">Teglar</h3>
-            <div>
-                {% for tag in tags %}
-                <a href="#" class="d-inline-block text-decoration-none me-1 mb-2 px-2 py-1 rounded"
-                    style="background:#f3f4f6; color:#374151; font-size:12px">
-                    #{{ tag.title }}
-                </a>
-                {% empty %}
-                <span class="text-muted" style="font-size:14px">Teglar yo'q</span>
-                {% endfor %}
-            </div>
-        </div>
 
     </aside>
 
