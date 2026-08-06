@@ -27,12 +27,12 @@ class CommentForm(forms.ModelForm):
             }),
             "comment": forms.Textarea(attrs={
                 "class": "cf-textarea",
-                "placeholder": "Fikringizni qoldiring..."
+                "placeholder": "fikringizni qoldiring..."
             }),
         }
 
     def clean_comment(self):
-        comment = self.cleaned_data["comment"].strip()
+        comment = self.cleaned_data.get("comment", "").strip()
 
         if not comment:
             raise forms.ValidationError(

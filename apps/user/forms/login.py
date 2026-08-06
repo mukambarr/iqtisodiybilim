@@ -22,7 +22,7 @@ class LoginForm(forms.Form):
         },
         widget=forms.PasswordInput(attrs={
             "class": "form-control",
-            "placeholder": "Parolingizni kiriting",
+            "placeholder": "parolingizni kiriting",
         }),
     )
 

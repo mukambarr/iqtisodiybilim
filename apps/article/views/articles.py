@@ -41,7 +41,7 @@ class ArticleDetailView(View):
     def _get_comments(self, article):
         return Comment.objects.filter(
             article=article,
-        ).select_related('user').order_by('-created_at')
+        ).select_related('user', "user__profile").order_by('-created_at')
 
     def _get_context(self, request, article, form=None):
         return {

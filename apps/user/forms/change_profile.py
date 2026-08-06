@@ -21,15 +21,15 @@ class ChangeProfileForm(forms.ModelForm):
         widgets = {
             "first_name": forms.TextInput(attrs={
                 "class": "form-control",
-                "placeholder": "Ismingiz"
+                "placeholder": "ismingiz"
             }),
             "last_name": forms.TextInput(attrs={
                 "class": "form-control",
-                "placeholder": "Familiyangiz"
+                "placeholder": "familiyangiz"
             }),
             "bio": forms.Textarea(attrs={
                 "class": "form-control",
-                "placeholder": "O'zingiz haqingizda yozing...",
+                "placeholder": "o'zingiz haqingizda yozing...",
                 "rows": 5
             }),
             "profile_image": forms.ClearableFileInput(attrs={
