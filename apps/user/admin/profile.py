@@ -1,10 +1,6 @@
 from django.contrib import admin
-
 from django.utils.html import format_html
-
-from ..models.profile import (
-    Profile,
-)
+from ..models.profile import Profile
 
 
 @admin.register(Profile)

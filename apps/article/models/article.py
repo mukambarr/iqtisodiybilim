@@ -1,22 +1,16 @@
 from django.db import models
 from django.db.models import Avg
-
 from django.urls import reverse
-
-from django.utils.text import slugify
 
 
 class Article(models.Model):
-    title = models.CharField(max_length=250, unique=True)
-    slug = models.SlugField(max_length=250, unique=True, null=True, blank=True)
-    image = models.ImageField(upload_to='articles/', null=True, blank=True)
-    description = models.TextField(null=True, blank=True)
-    author = models.ForeignKey(
-        'user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
-    category = models.ForeignKey(
-        'category.Category', on_delete=models.CASCADE, related_name='article_category')
-    tags = models.ManyToManyField(
-        'category.Tag', blank=True, related_name='article_tags')
+    title = models.CharField(max_length=200, unique=True)
+    slug = models.SlugField(max_length=200)
+    image = models.ImageField(upload_to='articles/')
+    description = models.TextField()
+    author = models.ForeignKey('user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
+    category = models.ForeignKey('category.Category', on_delete=models.CASCADE, related_name='article_category')
+    tags = models.ManyToManyField('category.Tag', blank=True, related_name='article_tags')
     views = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 

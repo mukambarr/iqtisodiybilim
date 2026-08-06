@@ -3,14 +3,11 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
-
 from ..models.article import Article
 from ..models.saved_basket import SavedBasket, SavedBasketItem
 
 
-class ToggleSaveArticleView(LoginRequiredMixin, View):
-    login_url = reverse_lazy('login')
-
+class ToggleSaveArticleView(View):
     def post(self, request, article_id):
         article = get_object_or_404(Article, id=article_id)
 

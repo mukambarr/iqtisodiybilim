@@ -1,15 +1,11 @@
 from django.db import models
 
-from ..models.custom_user import CustomUser
-
 
 class Profile(models.Model):
-    user = models.OneToOneField(
-        CustomUser, on_delete=models.CASCADE, related_name='profile')
+    user = models.OneToOneField("user.CustomUser", on_delete=models.CASCADE, related_name='profile')
     first_name = models.CharField(max_length=100, null=True, blank=True)
     last_name = models.CharField(max_length=100, null=True, blank=True)
-    profile_image = models.ImageField(
-        upload_to='profile_images', null=True, blank=True)
+    profile_image = models.ImageField(upload_to='profile_images', null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
 
     @property

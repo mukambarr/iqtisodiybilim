@@ -1,10 +1,7 @@
 import environ
-
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 dev_env = environ.Env()
 dev_env.read_env(BASE_DIR / '.envs/.env.dev')
@@ -12,10 +9,9 @@ dev_env.read_env(BASE_DIR / '.envs/.env.dev')
 prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
-
 SECRET_KEY = dev_env("SECRET_KEY")
 
-DEBUG = False
+DEBUG = dev_env.bool("DEBUG")
 
 ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 

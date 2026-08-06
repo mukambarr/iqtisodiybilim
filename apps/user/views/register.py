@@ -1,10 +1,7 @@
 from django.views.generic.edit import FormView
-
 from django.contrib import messages
 from django.shortcuts import redirect
-
 from django.urls import reverse_lazy
-
 from ..forms.register import RegisterForm
 from django.contrib.auth import login
 

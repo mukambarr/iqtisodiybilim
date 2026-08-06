@@ -1,5 +1,4 @@
 from django import forms
-
 from ..models.comment import Comment
 
 
@@ -10,11 +9,11 @@ class CommentForm(forms.ModelForm):
         widgets = {
             'rate': forms.Select(attrs={
                 'class': 'cf-select',
-                'required': True
+                'required': True,
             }),
             'comment': forms.Textarea(attrs={
                 'class': 'cf-textarea',
-                'placeholder': "Fikringizni yozing...",
-                'required': True
+                'placeholder': "Fikringizni qoldiring...",
+                'required': True,
             })
         }

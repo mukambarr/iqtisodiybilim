@@ -1,12 +1,5 @@
 class HostBasedRoutingMiddleware:
-    """
-    Route requests to different URLConfs based on hostname.
-    """
-
-    HOST_URLCONF_MAP = {
-        "admin.iqtisodiybilim.uz": "config.admin_urls",
-    }
-
+    HOST_URLCONF_MAP = {"admin.iqtisodiybilim.uz": "config.admin_urls"}
     DEFAULT_URLCONF = "config.urls"
 
     def __init__(self, get_response):

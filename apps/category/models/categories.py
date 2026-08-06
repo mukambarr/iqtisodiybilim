@@ -1,11 +1,9 @@
 from django.db import models
 
-from django.utils.text import slugify
-
 
 class Category(models.Model):
     title = models.CharField(max_length=100, unique=True)
-    slug = models.SlugField(max_length=100, unique=True, blank=True, null=True)
+    slug = models.SlugField(max_length=100)
 
     class Meta:
         verbose_name = 'Category'

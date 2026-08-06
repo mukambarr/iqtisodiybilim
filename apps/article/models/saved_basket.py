@@ -1,11 +1,8 @@
 from django.db import models
 
-from ..models.article import Article
-
 
 class SavedBasket(models.Model):
-    user = models.OneToOneField(
-        'user.CustomUser', on_delete=models.CASCADE, related_name='saved_basket')
+    user = models.OneToOneField('user.CustomUser', on_delete=models.CASCADE, related_name='saved_basket')
 
     def __str__(self):
         return f"{self.user.email} - Saved Basket"
@@ -16,11 +13,9 @@ class SavedBasket(models.Model):
 
 
 class SavedBasketItem(models.Model):
-    saved_basket = models.ForeignKey(
-        SavedBasket, on_delete=models.CASCADE, related_name='items')
-    article = models.ForeignKey(
-        Article, on_delete=models.CASCADE, related_name='saved_basket_items')
-    added_at = models.DateTimeField(auto_now_add=True)
+    saved_basket = models.ForeignKey("article.SavedBasket", on_delete=models.CASCADE, related_name='items')
+    article = models.ForeignKey("article.Article", on_delete=models.CASCADE, related_name='saved_basket_items')
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.saved_basket.user.email} - {self.article.title}"

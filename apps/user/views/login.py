@@ -1,14 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth import login
-
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic.edit import FormView
-
-
-from ..forms.login import (
-    LoginForm,
-)
+from ..forms.login import LoginForm
 
 
 class LoginView(FormView):
