@@ -9,7 +9,7 @@ from ..models.saved_basket import SavedBasket, SavedBasketItem
 
 
 class ToggleSaveArticleView(LoginRequiredMixin, View):
-    login_url = reverse_lazy('user:login')
+    login_url = reverse_lazy('login')
 
     def post(self, request, article_id):
         article = get_object_or_404(Article, id=article_id)
@@ -34,7 +34,7 @@ class ToggleSaveArticleView(LoginRequiredMixin, View):
 
 
 class SavedArticlesView(LoginRequiredMixin, View):
-    login_url = reverse_lazy('user:login')
+    login_url = reverse_lazy('login')
 
     def get(self, request):
         items = list(

@@ -533,7 +533,7 @@
     <header class="site-header">
         <div class="nav-inner">
 
-            <a class="brand" href="{% url 'article:home' %}">
+            <a class="brand" href="{% url 'home' %}">
                 <span class="brand-dot" aria-hidden="true">●</span>
                 <span>iqtisodiybilim.uz</span>
             </a>
@@ -545,18 +545,18 @@
 
             <nav class="primary-nav" id="primaryNav" aria-label="Asosiy navigatsiya">
                 <ul>
-                    <li><a href="{% url 'article:home' %}"
+                    <li><a href="{% url 'home' %}"
                             class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Uy</a></li>
-                    <li><a href="{% url 'article:articles' %}"
+                    <li><a href="{% url 'articles' %}"
                             class="{% if request.resolver_match.url_name == 'articles' %}is-active{% endif %}">Maqolalar</a>
                     </li>
-                    <li><a href="{% url 'article:events' %}"
+                    <li><a href="{% url 'events' %}"
                             class="{% if request.resolver_match.url_name == 'events' %}is-active{% endif %}">Tadbirlar</a>
                     </li>
-                    <li><a href="{% url 'article:about' %}"
+                    <li><a href="{% url 'about' %}"
                             class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">Haqimizda</a>
                     </li>
-                    <li><a href="{% url 'contact:contact' %}"
+                    <li><a href="{% url 'contact' %}"
                             class="{% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">Aloqa</a>
                     </li>
                 </ul>
@@ -564,14 +564,14 @@
 
             <div class="account-actions" id="accountActions">
                 {% if user.is_authenticated %}
-                <a href="{% url 'user:my_profile' %}" class="btn btn--glow">Profilim</a>
-                <form method="post" action="{% url 'user:logout' %}">
+                <a href="{% url 'my_profile' %}" class="btn btn--glow">Profilim</a>
+                <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn--ghost">Chiqish</button>
                 </form>
                 {% else %}
-                <a href="{% url 'user:login' %}" class="btn btn--ghost">Kirish</a>
-                <a href="{% url 'user:register' %}" class="btn btn--glow">Boshlash</a>
+                <a href="{% url 'login' %}" class="btn btn--ghost">Kirish</a>
+                <a href="{% url 'register' %}" class="btn btn--glow">Boshlash</a>
                 {% endif %}
             </div>
 

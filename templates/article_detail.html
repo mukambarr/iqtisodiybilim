@@ -14,8 +14,8 @@
 <div class="article-header">
 
     {% if article.category %}
-    <a href="{% url 'category:categories' article.category.slug %}" class="article-category-pill">
-        {{ article.category.name }}
+    <a href="{% url 'categories' article.category.slug %}" class="article-category-pill">
+        {{ article.category.title }}
     </a>
     {% endif %}
 
@@ -37,7 +37,7 @@
         <!-- MAQOLANI SAQLASH TUGMASI -->
         {% if request.user.is_authenticated %}
         <div class="save-article-action">
-            <form action="{% url 'article:toggle_save_article' article.id %}" method="post" style="display: inline;">
+            <form action="{% url 'toggle_save_article' article.id %}" method="post" style="display: inline;">
                 {% csrf_token %}
                 <button type="submit" class="btn-save-toggle"
                     style="background: none; border: none; cursor: pointer; font-size: 15px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; transition: background 0.2s;">
@@ -94,7 +94,7 @@
             <h4>Teglar</h4>
             {% for tag in article.tags.all %}
             <a href="#" class="tag-pill">
-                #{{ tag.name }}
+                #{{ tag.title }}
             </a>
             {% endfor %}
         </div>
@@ -143,7 +143,7 @@
                     {% endif %}
                     <!-- SHU YERGA TUGMA QO'SHILDI -->
                     {% if comment.user == request.user %}
-                    <form action="{% url 'article:delete_comment' comment.id %}" method="post"
+                    <form action="{% url 'delete_comment' comment.id %}" method="post"
                         style="display: inline; margin-left: auto;">
                         {% csrf_token %}
                         <button type="submit" class="btn-delete-comment"
@@ -181,7 +181,7 @@
             {% else %}
             <div class="login-note">
                 <p>Sharh qoldirish uchun tizimga kirish kerak.</p>
-                <a href="{% url 'user:login' %}">Kirish</a>
+                <a href="{% url 'login' %}">Kirish</a>
             </div>
             {% endif %}
 
@@ -195,8 +195,8 @@
         <div class="sidebar-widget">
             <div class="widget-head">Kategoriyalar</div>
             {% for cat in categories %}
-            <a href="{% url 'category:categories' cat.slug %}" class="widget-cat-item">
-                {{ cat.name }}
+            <a href="{% url 'categories' cat.slug %}" class="widget-cat-item">
+                {{ cat.title }}
                 <span>{{ cat.article_category.count }}</span>
             </a>
             {% endfor %}
@@ -208,7 +208,7 @@
             <div class="widget-tags">
                 {% for tag in tags %}
                 <a href="#" class="tag-pill">
-                    #{{ tag.name }}
+                    #{{ tag.title }}
                 </a>
                 {% endfor %}
             </div>

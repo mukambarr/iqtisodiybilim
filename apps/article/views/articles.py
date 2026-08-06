@@ -60,7 +60,7 @@ class ArticleDetailView(View):
         if not request.user.is_authenticated:
             messages.info(
                 request, "Fikr qoldirish uchun tizimga kiring")
-            return redirect(reverse_lazy('user:login'))
+            return redirect(reverse_lazy('login'))
 
         article = get_object_or_404(
             Article.objects.select_related('author', 'category')

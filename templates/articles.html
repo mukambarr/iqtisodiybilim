@@ -49,7 +49,7 @@
                         {% if article.category %}
                         <span class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded-pill"
                             style="background:var(--accent); color:#fff; font-size:11px; font-weight:600">
-                            {{ article.category.name }}
+                            {{ article.category.title }}
                         </span>
                         {% endif %}
                     </a>
@@ -93,7 +93,7 @@
                 <p class="text-muted mb-3" style="font-size:14px">
                     Qidiruv bo'yicha maqola mavjud emas.
                 </p>
-                <a href="{% url 'article:articles' %}" class="btn px-4"
+                <a href="{% url 'articles' %}" class="btn px-4"
                     style="border:1px solid #e5e7eb; border-radius:8px; font-size:14px; color:#374151">
                     Barcha maqolalar
                 </a>
@@ -114,11 +114,11 @@
             <ul class="list-unstyled mb-0">
                 {% for cat in categories %}
                 <li class="border-bottom">
-                    <a href="{% url 'category:categories' cat.slug %}"
+                    <a href="{% url 'categories' cat.slug %}"
                         class="d-flex justify-content-between align-items-center px-3 py-2 text-decoration-none"
                         style="font-size:14px; color:#374151" onmouseenter="this.style.background='#f9fafb'"
                         onmouseleave="this.style.background=''">
-                        {{ cat.name }}
+                        {{ cat.title }}
                         <span class="text-muted" style="font-size:12px">
                             {{ cat.article_category.count }}
                         </span>
@@ -135,7 +135,7 @@
                 {% for tag in tags %}
                 <a href="#" class="d-inline-block text-decoration-none me-1 mb-2 px-2 py-1 rounded"
                     style="background:#f3f4f6; color:#374151; font-size:12px">
-                    #{{ tag.name }}
+                    #{{ tag.title }}
                 </a>
                 {% empty %}
                 <span class="text-muted" style="font-size:14px">Teglar yo'q</span>

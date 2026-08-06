@@ -11,12 +11,7 @@ class Event(models.Model):
     image = models.ImageField(upload_to='events/', null=True, blank=True)
 
     def get_absolute_url(self):
-        return reverse('article:event_detail', kwargs={'event_slug': self.slug})
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)
-        super().save(*args, **kwargs)
+        return reverse('event_detail', kwargs={'event_slug': self.slug})
 
     def __str__(self):
         return self.title

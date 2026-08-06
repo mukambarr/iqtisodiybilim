@@ -8,7 +8,7 @@
 
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{% url 'article:events' %}">Tadbirlar</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'events' %}">Tadbirlar</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{ event.title }}</li>
         </ol>
     </nav>
@@ -38,7 +38,7 @@
 
                     <hr class="my-4">
 
-                    <a href="{% url 'article:events' %}" class="btn btn-outline-secondary">
+                    <a href="{% url 'events' %}" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left"></i> Orqaga qaytish
                     </a>
                 </div>

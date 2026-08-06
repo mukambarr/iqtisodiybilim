@@ -35,16 +35,16 @@
 
         <!-- NAV MENU -->
         <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-            <a href="{% url 'article:saved_articles' %}"
+            <a href="{% url 'saved_articles' %}"
                 class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none border-bottom sidebar-nav-link {% if request.resolver_match.url_name == 'saved_articles' %}active{% endif %}">
                 <span style="font-size:16px;">🔖</span>
                 <span>Saqlangan maqolalar</span>
             </a>
-            <a href="{% url 'user:change_profile' %}"
+            <a href="{% url 'change_profile' %}"
                 class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none border-bottom sidebar-nav-link">
                 👤 Profilni tahrirlash
             </a>
-            <form method="post" action="{% url 'user:delete_account' %}" style="margin:0;">
+            <form method="post" action="{% url 'delete_account' %}" style="margin:0;">
                 {% csrf_token %}
 
                 <button type="submit"
@@ -53,7 +53,7 @@
                     🗑️ Hisobni o'chirish
                 </button>
             </form>
-            <form method="post" action="{% url 'user:logout' %}" style="margin:0;">
+            <form method="post" action="{% url 'logout' %}" style="margin:0;">
                 {% csrf_token %}
                 <button type="submit" class="d-flex align-items-center gap-2 px-3 py-3 text-decoration-none"
                     style="font-size:14px; color:#6b7280; background:none; border:none; width:100%; text-align:left;">

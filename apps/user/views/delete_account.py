@@ -18,8 +18,8 @@ def delete_user_sessions(user):
 
 
 class DeleteAccountView(LoginRequiredMixin, View):
-    login_url = reverse_lazy("user:login")
-    success_url = reverse_lazy("article:home")
+    login_url = reverse_lazy("login")
+    success_url = reverse_lazy("home")
 
     def post(self, request):
         user = request.user

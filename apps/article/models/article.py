@@ -23,13 +23,8 @@ class Article(models.Model):
     def __str__(self):
         return self.title
 
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)
-        super().save(*args, **kwargs)
-
     def get_absolute_url(self, *args, **kwargs):
-        return reverse('article:article_detail', kwargs={'article_slug': self.slug})
+        return reverse('article_detail', kwargs={'article_slug': self.slug})
 
     @property
     def average_rate(self):

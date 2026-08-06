@@ -36,7 +36,7 @@ class DeleteCommentView(View):
         if not request.user.is_authenticated:
             messages.info(
                 request, "Bu amal uchun tizimga kirishingiz kerak")
-            return redirect(reverse_lazy('user:login'))
+            return redirect(reverse_lazy('login'))
         return super().dispatch(request, *args, **kwargs)
 
     def post(self, request, comment_id):

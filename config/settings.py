@@ -29,9 +29,9 @@ CSRF_TRUSTED_ORIGINS = dev_env.list("CSRF_TRUSTED_ORIGINS")
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
-LOGIN_URL = 'user:login'
-LOGIN_REDIRECT_URL = 'user:my_profile'
-LOGOUT_REDIRECT_URL = 'article:home'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'my_profile'
+LOGOUT_REDIRECT_URL = 'home'
 
 DEFAULT_APPS = [
     'django.contrib.admin',

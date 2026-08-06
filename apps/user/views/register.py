@@ -12,7 +12,7 @@ from django.contrib.auth import login
 class RegisterView(FormView):
     template_name = 'register.html'
     form_class = RegisterForm
-    success_url = reverse_lazy('user:my_profile')
+    success_url = reverse_lazy('my_profile')
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:

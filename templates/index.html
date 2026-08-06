@@ -516,7 +516,7 @@
 
     <div class="section-header">
         <h2 class="section-title">So'nggi maqolalar</h2>
-        <a href="{% url 'article:articles' %}" class="section-link">Barchasi →</a>
+        <a href="{% url 'articles' %}" class="section-link">Barchasi →</a>
     </div>
 
     <div class="grid grid--3">
@@ -533,7 +533,7 @@
 
             <div class="card-body">
                 {% if article.category %}
-                <span class="category-badge">{{ article.category.name }}</span>
+                <span class="category-badge">{{ article.category.title }}</span>
                 {% endif %}
 
                 <h3 class="card-title mb-2">
@@ -582,7 +582,7 @@
 
             <div>
                 {% if article.category %}
-                <span class="category-badge">{{ article.category.name }}</span>
+                <span class="category-badge">{{ article.category.title }}</span>
                 {% endif %}
 
                 <h5>
@@ -625,7 +625,7 @@
                     <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                     <div class="mini-card__meta">
                         {% if article.category %}
-                        <span>{{ article.category.name }}</span>
+                        <span>{{ article.category.title }}</span>
                         <span class="dot">•</span>
                         {% endif %}
                         <span>👁 {{ article.views|default:0 }}</span>
@@ -649,8 +649,8 @@
                 <ul>
                     {% for cat in categories %}
                     <li>
-                        <a href="{% url 'category:categories' cat.slug %}">
-                            {{ cat.name }}
+                        <a href="{% url 'categories' cat.slug %}">
+                            {{ cat.title }}
                             <span>({{ cat.article_category.count }})</span>
                         </a>
                     </li>

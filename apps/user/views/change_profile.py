@@ -8,8 +8,8 @@ from ..forms.change_profile import ChangeProfileForm
 class ChangeProfileView(LoginRequiredMixin, UpdateView):
     template_name = "change_profile.html"
     form_class = ChangeProfileForm
-    success_url = reverse_lazy("user:my_profile")
-    login_url = reverse_lazy("user:login")
+    success_url = reverse_lazy("my_profile")
+    login_url = reverse_lazy("login")
 
     def get_object(self):
         return self.request.user.profile
