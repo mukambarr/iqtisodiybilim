@@ -24,16 +24,20 @@
 
                 <!-- EMAIL -->
                 <div class="mb-3">
-                    <label class="form-label">Email</label>
+                    {{ form.email.label_tag(attrs={"class": "form-label"}) }}
                     {{ form.email }}
+                    {{ form.email.errors }}
                 </div>
 
                 <!-- PASSWORD -->
                 <div class="mb-3">
-                    <label class="form-label">Parol</label>
+                    {{ form.password.label_tag(attrs={"class": "form-label"}) }}
+
                     <div class="input-group">
                         {{ form.password }}
                     </div>
+
+                    {{ form.password.errors }}
                 </div>
 
                 <!-- SUBMIT -->

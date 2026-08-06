@@ -12,6 +12,19 @@ class ContactForm(forms.ModelForm):
             'message',
         ]
 
+        error_messages = {
+            "full_name": {
+                "required": "Ism-familiyangizni kiriting",
+            },
+            "email": {
+                "required": "Emailni kiriting.",
+                "invalid": "To'g'ri email manzilini kiriting",
+            },
+            "message": {
+                "required": "Xabarni kiriting",
+            },
+        }
+
         labels = {
             "full_name": "Ism-familiya",
             "email": "Email",
@@ -38,3 +51,13 @@ class ContactForm(forms.ModelForm):
                 'placeholder': 'fikringiz yoki savolingizni yozing...'
             }),
         }
+
+    def clean_message(self):
+            message = self.cleaned_data["message"].strip()
+    
+            if not message:
+                raise forms.ValidationError(
+                    "Xabar bo'sh bo'lishi mumkin emas"
+                )
+    
+            return message

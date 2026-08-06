@@ -72,11 +72,13 @@
                     <div class="col-12 col-sm-6">
                         {{ form.full_name.label_tag }}
                         {{ form.full_name }}
+                        {{ form.full_name.errors }}
                     </div>
 
                     <div class="col-12 col-sm-6">
                         {{ form.email.label_tag }}
                         {{ form.email }}
+                        {{ form.email.errors }}
                     </div>
                 </div>
 
@@ -92,6 +94,7 @@
                 <div class="mb-4">
                     {{ form.message.label_tag }}
                     {{ form.message }}
+                    {{ form.message.errors }}
                 </div>
 
                 <!-- SUBMIT -->

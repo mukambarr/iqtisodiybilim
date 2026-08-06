@@ -4,19 +4,26 @@ from django.contrib.auth import authenticate
 
 class LoginForm(forms.Form):
     email = forms.EmailField(
+        label="Email",
+        error_messages={
+            "required": "Emailni kiriting",
+            "invalid": "To'g'ri email manzilini kiriting",
+        },
         widget=forms.EmailInput(attrs={
             "class": "form-control",
             "placeholder": "sizningemail@email.com",
-            "required": True,
-        })
+        }),
     )
 
     password = forms.CharField(
+        label="Parol",
+        error_messages={
+            "required": "Parolni kiriting",
+        },
         widget=forms.PasswordInput(attrs={
             "class": "form-control",
-            "placeholder": "parolingizni kiriting",
-            "required": True,
-        })
+            "placeholder": "Parolingizni kiriting",
+        }),
     )
 
     def __init__(self, request=None, *args, **kwargs):
@@ -26,18 +33,26 @@ class LoginForm(forms.Form):
 
     def clean(self):
         cleaned_data = super().clean()
+
         email = cleaned_data.get("email")
         password = cleaned_data.get("password")
 
-        if email and password:
-            self.user = authenticate(
-                self.request,
-                email=email.lower(),
-                password=password
-            )
+        if not email or not password:
+            return cleaned_data
 
-            if not self.user:
-                raise forms.ValidationError("email yoki parol xato")
+        email = email.strip().lower()
+
+        self.user = authenticate(
+            self.request,
+            email=email,
+            password=password,
+        )
+
+        if self.user is None:
+            self.add_error(
+                "password",
+                "Email yoki parol noto'g'ri",
+            )
 
         return cleaned_data
 
