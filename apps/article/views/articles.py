@@ -16,7 +16,7 @@ class ArticleDetailView(View):
     def _get_article(self, article_slug):
         return get_object_or_404(
             Article.objects
-            .select_related('author', 'category')
+            .select_related('author', 'category', "author__profile")
             .prefetch_related('tags'),
             slug=article_slug,
         )
@@ -24,7 +24,7 @@ class ArticleDetailView(View):
     def _get_related_articles(self, article):
         return Article.objects.filter(
             category=article.category,
-        ).exclude(id=article.id).select_related('author')[:5]
+        ).exclude(id=article.id).select_related('author', "author__profile")[:5]
 
     def _get_reading_time_by_description_len(self, article):
         words = len(article.description.split())
@@ -104,6 +104,6 @@ class ArticleListView(ListView):
         return (
             super()
             .get_queryset()
-            .select_related("category", "author")
+            .select_related("category", "author", "author__profile")
             .prefetch_related("tags")
         )

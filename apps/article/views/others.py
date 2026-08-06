@@ -12,7 +12,7 @@ class HomeView(TemplateView):
     def get_queryset(self):
         return (
             Article.objects
-            .select_related("category", "author")
+            .select_related("category", "author", "author__profile")
             .prefetch_related("tags")
         )
 

@@ -11,7 +11,7 @@ class CategoryView(View):
         category_articles = (
             Article.objects
             .filter(category=category)
-            .select_related('author')
+            .select_related('author', "author__profile")
             .prefetch_related('tags')
         )
 
