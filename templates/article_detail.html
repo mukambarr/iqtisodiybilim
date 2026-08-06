@@ -94,7 +94,7 @@
             <h4>Teglar</h4>
             {% for tag in article.tags.all %}
             <a href="#" class="tag-pill">
-                #{{ tag.title }}
+                {{ tag.title }}
             </a>
             {% endfor %}
         </div>
