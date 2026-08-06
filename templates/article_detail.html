@@ -166,18 +166,24 @@
             {% if user.is_authenticated %}
             <div class="comment-form-box">
                 <h4>Izoh qoldiring</h4>
-                <form method="POST" id="commentForm">
+                <form method="POST">
                     {% csrf_token %}
 
-                    {{ form.rate.label_tag(attrs={"class": "cf-label"}) }}
+                    <label class="cf-label" for="{{ form.rate.id_for_label }}">
+                        {{ form.rate.label }}
+                    </label>
                     {{ form.rate }}
                     {{ form.rate.errors }}
 
-                    {{ form.comment.label_tag(attrs={"class": "cf-label"}) }}
+                    <label class="cf-label" for="{{ form.comment.id_for_label }}">
+                        {{ form.comment.label }}
+                    </label>
                     {{ form.comment }}
                     {{ form.comment.errors }}
 
-                    <button type="submit" class="cf-submit">Yuborish →</button>
+                    <button type="submit" class="cf-submit">
+                        Yuborish
+                    </button>
                 </form>
             </div>
             {% else %}

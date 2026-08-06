@@ -2,109 +2,323 @@
 
 {% load static %}
 
-{% block title %}Aloqa | iqtisodiybilim.uz{% endblock %}
+{% block title %}Aloqa - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ========================================================
+     HERO
+     ======================================================== */
+    .contact-hero {
+        text-align: center;
+        padding: 80px 0 60px;
+        border-bottom: 1px solid var(--card-border);
+        margin-bottom: 56px;
+    }
+
+    .contact-hero h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+        margin-bottom: 16px;
+    }
+
+    .contact-hero p {
+        max-width: 500px;
+        margin: 0 auto;
+        color: var(--text-dim);
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    /* ========================================================
+     Layout
+     ======================================================== */
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 32px;
+        padding-bottom: 80px;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .contact-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .contact-block__title {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 24px;
+    }
+
+    /* ========================================================
+     Aloqa ma'lumotlari
+     ======================================================== */
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .contact-info__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 16px;
+        transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .contact-info__item:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0, 229, 255, 0.3);
+    }
+
+    .contact-info__icon {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        color: var(--cyan);
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        border-radius: 10px;
+    }
+
+    .contact-info__icon svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .contact-info__item strong {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.92rem;
+        margin-bottom: 3px;
+    }
+
+    .contact-info__item span,
+    .contact-info__item a {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        word-break: break-word;
+    }
+
+    .contact-info__item a:hover {
+        color: var(--cyan);
+    }
+
+    /* ========================================================
+     Forma
+     ======================================================== */
+    .contact-form-card {
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 36px;
+    }
+
+    @media (max-width: 640px) {
+        .contact-form-card {
+            padding: 24px 20px;
+        }
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+
+    .input-field {
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-field::placeholder {
+        color: var(--text-dim);
+        opacity: 0.7;
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: rgba(0, 229, 255, 0.5);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+    }
+
+    textarea.input-field {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .field-error {
+        color: var(--magenta);
+        font-size: 0.8rem;
+        margin-top: 6px;
+    }
+
+    .form-submit {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
-<!-- HERO -->
-<div class="py-5 text-center border-bottom mb-5">
-    <h1 class="fw-bold mb-2" style="font-size:clamp(1.6rem,4vw,2.2rem)">
-        Biz bilan bog'laning
-    </h1>
-    <p class="text-muted mx-auto mb-0" style="font-size:15px; max-width:480px; line-height:1.7">
-        Savol, taklif yoki hamkorlik bo'yicha yozing — imkon qadar tez javob beramiz.
-    </p>
-</div>
+<!-- ===== HERO ===== -->
 
-<!-- LAYOUT -->
-<div class="row g-4 pb-5">
+<header class="contact-hero">
+    <h1>Biz bilan bog'laning</h1>
+    <p>Savol, taklif yoki hamkorlik bo'yicha yozing - imkon qadar tez javob beramiz</p>
+</header>
+
+<div class="contact-layout">
 
     <!-- ===== ALOQA MA'LUMOTLARI ===== -->
-    <div class="col-12 col-lg-4">
-        <h2 class="fw-bold mb-4" style="font-size:17px">Aloqa ma'lumotlari</h2>
 
-        <div class="d-flex flex-column gap-3">
+    <section aria-labelledby="contact-info-heading">
+        <h2 id="contact-info-heading" class="contact-block__title">Aloqa ma'lumotlari</h2>
 
-            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
-                <span style="font-size:20px">👤</span>
+        <address class="contact-info">
+
+            <div class="contact-info__item">
+                <span class="contact-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </span>
                 <div>
-                    <strong style="font-size:14px; display:block">Azizbek Akbaraliyev</strong>
-                    <span class="text-muted" style="font-size:13px">Loyiha asoschisi</span>
+                    <strong>Azizbek Akbaraliyev</strong>
+                    <span>Loyiha asoschisi</span>
                 </div>
             </div>
 
-            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
-                <span style="font-size:20px">✉️</span>
+            <div class="contact-info__item">
+                <span class="contact-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                    </svg>
+                </span>
                 <div>
-                    <strong style="font-size:14px; display:block">Email</strong>
-                    <a href="mailto:iqtisodiybilim@gmail.com"
-                        style="font-size:13px; color:var(--accent); text-decoration:none; word-break:break-all">
-                        iqtisodiybilim.uz@gmail.com
-                    </a>
+                    <strong>Email</strong>
+                    <a href="mailto:iqtisodiybilim.uz@gmail.com">iqtisodiybilim.uz@gmail.com</a>
                 </div>
             </div>
 
-            <div class="d-flex align-items-start gap-3 border rounded-3 p-3 bg-white shadow-sm">
-                <span style="font-size:20px">📱</span>
+            <div class="contact-info__item">
+                <span class="contact-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="m22 2-7 20-4-9-9-4Z" />
+                        <path d="M22 2 11 13" />
+                    </svg>
+                </span>
                 <div>
-                    <strong style="font-size:14px; display:block">Telegram</strong>
-                    <a href="https://t.me/username" target="_blank"
-                        style="font-size:13px; color:var(--accent); text-decoration:none">
-                        @username
-                    </a>
+                    <strong>Telegram</strong>
+                    <a href="https://t.me/username" target="_blank" rel="noopener">@username</a>
                 </div>
             </div>
 
-        </div>
-    </div>
+        </address>
+    </section>
 
     <!-- ===== FORM ===== -->
-    <div class="col-12 col-lg-8">
-        <div class="border rounded-3 p-4 p-md-5 bg-white shadow-sm">
 
-            <h2 class="fw-bold mb-4" style="font-size:17px">Xabar yuborish</h2>
+    <section aria-labelledby="contact-form-heading">
+        <div class="contact-form-card">
 
-            <form method="POST" id="contactForm">
+            <h2 id="contact-form-heading" class="contact-block__title">Xabar yuborish</h2>
+
+            <form method="POST" id="contactForm" novalidate>
                 {% csrf_token %}
 
-                <!-- ISM FAMILIYA + EMAIL -->
-                <div class="row g-3 mb-3">
-                    <div class="col-12 col-sm-6">
+                <div class="form-row">
+                    <div class="form-group">
                         {{ form.full_name.label_tag }}
                         {{ form.full_name }}
-                        {{ form.full_name.errors }}
+                        {% if form.full_name.errors %}
+                        <p class="field-error">{{ form.full_name.errors.0 }}</p>
+                        {% endif %}
                     </div>
 
-                    <div class="col-12 col-sm-6">
+                    <div class="form-group">
                         {{ form.email.label_tag }}
                         {{ form.email }}
-                        {{ form.email.errors }}
+                        {% if form.email.errors %}
+                        <p class="field-error">{{ form.email.errors.0 }}</p>
+                        {% endif %}
                     </div>
                 </div>
 
-                <!-- TELEGRAM -->
-                <div class="row g-3 mb-3">
-                    <div class="col-12 col-sm-6">
-                        {{ form.telegram_username.label_tag }}
-                        {{ form.telegram_username }}
-                    </div>
+                <div class="form-group">
+                    {{ form.telegram_username.label_tag }}
+                    {{ form.telegram_username }}
+                    {% if form.telegram_username.errors %}
+                    <p class="field-error">{{ form.telegram_username.errors.0 }}</p>
+                    {% endif %}
                 </div>
 
-                <!-- XABAR -->
-                <div class="mb-4">
+                <div class="form-group">
                     {{ form.message.label_tag }}
                     {{ form.message }}
-                    {{ form.message.errors }}
+                    {% if form.message.errors %}
+                    <p class="field-error">{{ form.message.errors.0 }}</p>
+                    {% endif %}
                 </div>
 
-                <!-- SUBMIT -->
-                <button type="submit" class="btn text-white fw-600"
-                    style="background:var(--accent); border-radius:8px; padding:11px 28px; font-size:15px">
-                    Xabar yuborish →
+                <button type="submit" class="btn btn--glow form-submit">
+                    Xabarni yuborish
                 </button>
             </form>
         </div>
-    </div>
+    </section>
 
 </div>
 

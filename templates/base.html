@@ -614,6 +614,15 @@
             navToggle.setAttribute('aria-expanded', isOpen);
         });
 
+        /* ----- Message ni 5 soniyadan keyin tozalanishi ----- */
+        const alerts = document.querySelectorAll(".alert");
+
+        alerts.forEach((alert) => {
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        });
+
         /* ---- Custom kursor ---- */
         const cursorDot = document.getElementById('cursorDot');
         const cursorRing = document.getElementById('cursorRing');
