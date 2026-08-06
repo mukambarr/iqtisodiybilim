@@ -5,9 +5,7 @@
 {% block title %}Profilni tahrirlash | iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
-
 <link rel="stylesheet" href="{% static 'css/change_profile.css' %}">
-
 {% endblock %}
 
 {% block content %}
@@ -32,7 +30,9 @@
                         alt="Avatar" id="avatarPreview">
 
                     <label class="avatar-upload-btn" for="{{ form.profile_image.id_for_label }}"
-                        title="Rasm o'zgartirish">✏️</label>
+                        title="Rasm o'zgartirish">
+                        ✏️
+                    </label>
                 </div>
 
                 <div class="avatar-section-info">
@@ -43,45 +43,52 @@
                         📷 Rasm tanlash
                     </label>
 
-                    <!-- Fayl tanlash tugmasi (Djangodan keladi) -->
                     {{ form.profile_image }}
                 </div>
             </div>
 
             <!-- FORM BODY -->
             <div class="form-body">
-                <div class="form-section-label">Shaxsiy ma'lumotlar</div>
+                <div class="form-section-label">
+                    Shaxsiy ma'lumotlar
+                </div>
 
-                <!-- ISM + FAMILIYA -->
                 <div class="field-row">
                     <div class="field-group">
-                        <label for="{{ form.first_name.id_for_label }}">Ism</label>
+                        {{ form.first_name.label_tag }}
                         {{ form.first_name }}
                     </div>
 
                     <div class="field-group">
-                        <label for="{{ form.last_name.id_for_label }}">Familiya</label>
+                        {{ form.last_name.label_tag }}
                         {{ form.last_name }}
                     </div>
                 </div>
 
-                <!-- BIO -->
                 <div class="field-group">
-                    <label for="{{ form.bio.id_for_label }}">Bio</label>
+                    {{ form.bio.label_tag }}
                     {{ form.bio }}
-                    <div class="field-hint">O'zingiz haqida qisqacha ma'lumot (maks. 300 belgi)</div>
+                    <div class="field-hint">
+                        {{ form.bio.help_text }}
+                    </div>
                 </div>
 
                 <hr class="form-divider">
 
-                <!-- ACTIONS -->
                 <div class="form-actions">
-                    <button type="submit" class="btn-save">✓ Saqlash</button>
-                    <a href="{% url 'my_profile' %}" class="btn-cancel" id="btnCancel">Bekor qilish</a>
+                    <button type="submit" class="btn-save">
+                        ✓ Saqlash
+                    </button>
+
+                    <a href="{% url 'my_profile' %}" class="btn-cancel" id="btnCancel">
+                        Bekor qilish
+                    </a>
                 </div>
             </div>
+
         </form>
     </div>
+
 </div>
 
 {% endblock %}

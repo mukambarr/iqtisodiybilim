@@ -169,11 +169,12 @@
                 <form method="POST" id="commentForm">
                     {% csrf_token %}
 
-                    <label class="cf-label">Baholash</label>
+                    {{ form.rate.label_tag(attrs={"class": "cf-label"}) }}
                     {{ form.rate }}
 
-                    <label class="cf-label">Sharh</label>
+                    {{ form.comment.label_tag(attrs={"class": "cf-label"}) }}
                     {{ form.comment }}
+                    {{ form.comment.errors }}
 
                     <button type="submit" class="cf-submit">Yuborish →</button>
                 </form>

@@ -13,7 +13,3 @@ class ContactView(FormView):
         form.save()
         messages.success(self.request, "Xabaringiz yuborildi! Rahmat")
         return super().form_valid(form)
-
-    def form_invalid(self, form):
-        messages.error(self.request, "Xatolarni tuzating va qaytadan urinib ko'ring")
-        return super().form_invalid(form)

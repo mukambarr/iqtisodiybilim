@@ -24,7 +24,3 @@ class RegisterView(FormView):
         login(self.request, user)
         messages.success(self.request, "Profilingiz muvaffaqiyatli yaratildi, xush kelibsiz!")
         return super().form_valid(form)
-
-    def form_invalid(self, form):
-        messages.error(self.request, "Xatolarni tuzating")
-        return super().form_invalid(form)

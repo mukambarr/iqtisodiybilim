@@ -30,7 +30,3 @@ class LoginView(FormView):
 
         messages.success(self.request,"Profilingizga xush kelibsiz")
         return super().form_valid(form)
-
-    def form_invalid(self, form):
-        messages.error(self.request, "Email yoki parol xato")
-        return super().form_invalid(form)

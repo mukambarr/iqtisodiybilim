@@ -6,14 +6,26 @@ class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ['rate', 'comment']
+        labels = {
+            "rate": "Baholash",
+            "comment": "Sharh",
+        }
         widgets = {
             'rate': forms.Select(attrs={
-                'class': 'cf-select',
-                'required': True,
+                'class': 'cf-select'
             }),
             'comment': forms.Textarea(attrs={
                 'class': 'cf-textarea',
-                'placeholder': "Fikringizni qoldiring...",
-                'required': True,
+                'placeholder': "Fikringizni qoldiring..."
             })
         }
+
+    def clean_comment(self):
+        comment = self.cleaned_data["comment"].strip()
+
+        if not comment:
+            raise forms.ValidationError(
+                "Izoh bo'sh bo'lishi mumkin emas"
+            )
+
+        return comment

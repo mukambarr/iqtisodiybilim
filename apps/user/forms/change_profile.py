@@ -5,12 +5,34 @@ from ..models.profile import Profile
 class ChangeProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ['first_name', 'last_name', 'bio', 'profile_image']
+        fields = ["first_name", "last_name", "bio", "profile_image"]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        labels = {
+            "first_name": "Ism",
+            "last_name": "Familiya",
+            "bio": "Bio",
+            "profile_image": ""
+        }
 
-        for field in self.fields.values():
-            field.widget.attrs.update({
+        help_texts = {
+            "bio": "O'zingiz haqida qisqacha ma'lumot (maks. 300 belgi)"
+        }
+
+        widgets = {
+            "first_name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Ismingiz"
+            }),
+            "last_name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Familiyangiz"
+            }),
+            "bio": forms.Textarea(attrs={
+                "class": "form-control",
+                "placeholder": "O'zingiz haqingizda yozing...",
+                "rows": 5
+            }),
+            "profile_image": forms.ClearableFileInput(attrs={
                 "class": "form-control"
-            })
+            }),
+        }

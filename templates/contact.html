@@ -70,27 +70,27 @@
                 <!-- ISM FAMILIYA + EMAIL -->
                 <div class="row g-3 mb-3">
                     <div class="col-12 col-sm-6">
-                        <label>Ism-familiya</label>
+                        {{ form.full_name.label_tag }}
                         {{ form.full_name }}
                     </div>
+
                     <div class="col-12 col-sm-6">
-                        <label>Email</label>
+                        {{ form.email.label_tag }}
                         {{ form.email }}
                     </div>
                 </div>
 
-                <!-- Social -->
+                <!-- TELEGRAM -->
                 <div class="row g-3 mb-3">
                     <div class="col-12 col-sm-6">
-                        <label>Telegram</label>
+                        {{ form.telegram_username.label_tag }}
                         {{ form.telegram_username }}
                     </div>
                 </div>
 
-
                 <!-- XABAR -->
                 <div class="mb-4">
-                    <label>Xabar</label>
+                    {{ form.message.label_tag }}
                     {{ form.message }}
                 </div>
 
@@ -99,7 +99,6 @@
                     style="background:var(--accent); border-radius:8px; padding:11px 28px; font-size:15px">
                     Xabar yuborish →
                 </button>
-
             </form>
         </div>
     </div>
