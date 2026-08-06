@@ -120,10 +120,10 @@
         </div>
         {% endif %}
 
-        <!-- SHARHLAR -->
+        <!-- Izohlar -->
         <div class="comments-section" id="comments">
             <h3>
-                Sharhlar
+                Izohlar
                 <span>({{ article.comment_count|default:0 }})</span>
             </h3>
 
@@ -147,7 +147,7 @@
                         style="display: inline; margin-left: auto;">
                         {% csrf_token %}
                         <button type="submit" class="btn-delete-comment"
-                            onclick="return confirm('Haqiqatan ham ushbu sharhni o\'chirmoqchimisiz?');"
+                            onclick="return confirm('Haqiqatan ham ushbu izohni o\'chirmoqchimisiz?');"
                             style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 14px;">
                             ❌ O'chirish
                         </button>
@@ -158,14 +158,14 @@
             </div>
             {% empty %}
             <p style="font-size:14px; color:#9ca3af; padding:12px 0">
-                Hozircha sharhlar yo'q. Birinchi bo'lib fikr qoldiring.
+                Hozircha izohlar yo'q. Birinchi bo'lib izoh qoldiring.
             </p>
             {% endfor %}
 
             <!-- FORM -->
             {% if user.is_authenticated %}
             <div class="comment-form-box">
-                <h4>Fikr qoldiring</h4>
+                <h4>Izoh qoldiring</h4>
                 <form method="POST" id="commentForm">
                     {% csrf_token %}
 
@@ -182,7 +182,7 @@
             </div>
             {% else %}
             <div class="login-note">
-                <p>Sharh qoldirish uchun tizimga kirish kerak.</p>
+                <p>Izoh qoldirish uchun tizimga kirish kerak.</p>
                 <a href="{% url 'login' %}">Kirish</a>
             </div>
             {% endif %}

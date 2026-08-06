@@ -23,7 +23,7 @@ class ProfileAdmin(admin.ModelAdmin):
                 obj.profile_image.url)
         return "Mavjud emas"
 
-    image_preview.short_description = "Profile Image"
+    image_preview.short_description = "Profile Rasmi"
 
     def short_bio(self, obj):
         if obj.bio:

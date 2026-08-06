@@ -36,5 +36,5 @@ class DeleteCommentView(View):
         comment = get_object_or_404(
             Comment.objects.select_related('article'), id=comment_id)
         comment.delete()
-        messages.success(request, "Fikringiz o'chirildi")
+        messages.success(request, "Izohingiz o'chirildi")
         return redirect(comment.article.get_absolute_url())

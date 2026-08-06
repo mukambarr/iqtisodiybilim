@@ -13,7 +13,7 @@ class RegisterForm(forms.ModelForm):
         },
         widget=forms.PasswordInput(attrs={
             "class": "form-control border-end-0",
-            "placeholder": "kamida 6 belgi",
+            "placeholder": "Kamida 6 belgi",
             "style": "border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px",
         }),
     )
@@ -46,7 +46,7 @@ class RegisterForm(forms.ModelForm):
 
         if User.objects.filter(email=email).exists():
             raise forms.ValidationError(
-                "Bu email allaqachon ro'yxatdan o'tgan."
+                "Bu email band"
             )
 
         return email

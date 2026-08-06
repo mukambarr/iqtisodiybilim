@@ -9,7 +9,7 @@ class CommentForm(forms.ModelForm):
 
         labels = {
             "rate": "Baholash",
-            "comment": "Sharh",
+            "comment": "Izoh",
         }
 
         error_messages = {
@@ -17,7 +17,7 @@ class CommentForm(forms.ModelForm):
                 "required": "Baholashni tanlang",
             },
             "comment": {
-                "required": "Sharhni kiriting",
+                "required": "Izoh qoldiring",
             },
         }
 
@@ -27,7 +27,7 @@ class CommentForm(forms.ModelForm):
             }),
             "comment": forms.Textarea(attrs={
                 "class": "cf-textarea",
-                "placeholder": "fikringizni qoldiring..."
+                "placeholder": "Izoh qoldiring..."
             }),
         }
 

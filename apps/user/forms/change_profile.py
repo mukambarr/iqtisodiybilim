@@ -15,21 +15,21 @@ class ChangeProfileForm(forms.ModelForm):
         }
 
         help_texts = {
-            "bio": "O'zingiz haqida qisqacha ma'lumot (maks. 300 belgi)"
+            "bio": "O'zingiz haqingizda qisqacha ma'lumot (maks. 300 belgi)"
         }
 
         widgets = {
             "first_name": forms.TextInput(attrs={
                 "class": "form-control",
-                "placeholder": "ismingiz"
+                "placeholder": "Ismingiz"
             }),
             "last_name": forms.TextInput(attrs={
                 "class": "form-control",
-                "placeholder": "familiyangiz"
+                "placeholder": "Familiyangiz"
             }),
             "bio": forms.Textarea(attrs={
                 "class": "form-control",
-                "placeholder": "o'zingiz haqingizda yozing...",
+                "placeholder": "O'zingiz haqingizda yozing...",
                 "rows": 5
             }),
             "profile_image": forms.ClearableFileInput(attrs={

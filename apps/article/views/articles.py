@@ -71,7 +71,7 @@ class ArticleDetailView(View):
     def post(self, request, article_slug):
         if not request.user.is_authenticated:
             messages.info(
-                request, "Fikr qoldirish uchun tizimga kiring")
+                request, "Izoh qoldirish uchun profilingizga kiring")
             return redirect(reverse_lazy('login'))
 
         article = self._get_article(article_slug)
@@ -84,7 +84,7 @@ class ArticleDetailView(View):
             comment.save()
 
             messages.success(
-                request, "Fikringiz uchun rahmat")
+                request, "Izohingiz uchun rahmat")
             return redirect(article.get_absolute_url())
 
         return render(

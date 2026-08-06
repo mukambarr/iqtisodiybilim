@@ -23,29 +23,29 @@ class CustomUserAdmin(UserAdmin):
             'fields': ('email', 'password',),
             'classes': ('wide',),
         }),
-        ("Permissions", {
+        ("Ruxsatlar", {
             'fields': ('is_superuser', 'is_staff', 'is_active',),
             'classes': ('wide',),
         }),
-        ("User Permissions and Groups", {
+        ("Foydalanuvchi Ruxsatlari and Guruhlari", {
             'fields': ('groups', 'user_permissions',),
             'classes': ('wide',),
         }),
     )
     add_fieldsets = (
-        ('Create Super User', {
+        ('Admin yaratish', {
             'fields': ('email',),
             'classes': ('wide',),
         }),
-        ('Passwords', {
+        ('Parollar', {
             'fields': ('password1', 'password2',),
             'classes': ('wide',),
         }),
-        ("Permissions", {
+        ("Ruxsatlar", {
             'fields': ('is_superuser', 'is_staff', 'is_active',),
             'classes': ('wide',),
         }),
-        ("User Permissions and Groups", {
+        ("Foydalanuvchi Ruxsatlari and Guruhlari", {
             'fields': ('groups', 'user_permissions',),
             'classes': ('wide',),
         }),
