@@ -6,8 +6,8 @@ class Category(models.Model):
     slug = models.SlugField(max_length=100)
 
     class Meta:
-        verbose_name = 'Category'
-        verbose_name_plural = 'Categories'
+        verbose_name = 'Kategoriya'
+        verbose_name_plural = 'Kategoriyalar'
 
     def __str__(self):
         return self.title

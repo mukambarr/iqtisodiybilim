@@ -12,5 +12,9 @@ class Event(models.Model):
     def get_absolute_url(self):
         return reverse('event_detail', kwargs={'event_slug': self.slug})
 
+    class Meta:
+        verbose_name = 'Tadbir'
+        verbose_name_plural = 'Tadbirlar'
+
     def __str__(self):
         return self.title

@@ -27,7 +27,7 @@ AUTH_USER_MODEL = 'user.CustomUser'
 
 DEFAULT_APPS = [
     'django.contrib.admin',
-    'django.contrib.auth',
+    'config.apps.CustomAuthConfig',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',

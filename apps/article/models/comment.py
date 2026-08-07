@@ -15,6 +15,10 @@ class Comment(models.Model):
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name = 'Izoh'
+        verbose_name_plural = 'Izohlar'
+
     def __str__(self):
         user_email = self.user.email if self.user else "Deleted User"
         return f"{user_email} --> {self.article.title}"

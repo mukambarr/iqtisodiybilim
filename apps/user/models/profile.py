@@ -8,6 +8,10 @@ class Profile(models.Model):
     profile_image = models.ImageField(upload_to='profile_images', null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
 
+    class Meta:
+        verbose_name = 'Foydalanuvchi profili'
+        verbose_name_plural = 'Foydalanuvchilar profili'
+
     @property
     def full_name(self):
         if self.first_name and self.last_name:

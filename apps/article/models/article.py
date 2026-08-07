@@ -14,6 +14,10 @@ class Article(models.Model):
     views = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name = 'Maqola'
+        verbose_name_plural = 'Maqolalar'
+
     def __str__(self):
         return self.title
 

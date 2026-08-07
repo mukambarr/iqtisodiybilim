@@ -8,5 +8,9 @@ class Contact(models.Model):
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name = 'Aloqa (Adminga xabar)'
+        verbose_name_plural = 'Aloqalar (Adminga xabarlar)'
+
     def __str__(self):
         return self.full_name

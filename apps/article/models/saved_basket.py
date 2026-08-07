@@ -8,8 +8,8 @@ class SavedBasket(models.Model):
         return f"{self.user.email} - Saved Basket"
 
     class Meta:
-        verbose_name = 'Saved Basket'
-        verbose_name_plural = 'Saved Baskets'
+        verbose_name = 'Saqlangan maqola qutisi'
+        verbose_name_plural = 'Saqlangan maqolalar qutisi'
 
 
 class SavedBasketItem(models.Model):
@@ -21,8 +21,8 @@ class SavedBasketItem(models.Model):
         return f"{self.saved_basket.user.email} - {self.article.title}"
 
     class Meta:
-        verbose_name = 'Saved Basket Item'
-        verbose_name_plural = 'Saved Basket Items'
+        verbose_name = 'Saqlangan maqola'
+        verbose_name_plural = 'Saqlangan maqolalar'
         constraints = [
             models.UniqueConstraint(
                 fields=['saved_basket', 'article'], name='unique_saved_basket_item')
