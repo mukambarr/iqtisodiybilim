@@ -119,7 +119,7 @@
     <h1 id="error-heading" class="error-title">Siz izlagan sahifa topilmadi</h1>
 
     <p class="error-desc">
-        Ushbu sahifa mavjud emas yoki ko'chirilgan.
+        Ushbu sahifa mavjud emas yoki ko'chirilgan
     </p>
 
     <nav class="error-actions" aria-label="Xato sahifasidan chiqish yo'llari">
@@ -130,9 +130,9 @@
     <div class="error-links">
         <p>Tez-tez qidiriladigan bo'limlar</p>
         <ul>
+            <li><a href="{% url 'about' %}" class="card card--hoverable card--glow-green">Haqimizda</a></li>
             <li><a href="{% url 'articles' %}" class="card card--hoverable card--glow-green">Maqolalar</a></li>
             <li><a href="{% url 'events' %}" class="card card--hoverable card--glow-green">Tadbirlar</a></li>
-            <li><a href="{% url 'about' %}" class="card card--hoverable card--glow-green">Haqimizda</a></li>
             <li><a href="{% url 'contact' %}" class="card card--hoverable card--glow-green">Aloqa</a></li>
         </ul>
     </div>
