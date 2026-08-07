@@ -476,16 +476,82 @@
                     <p class="card-excerpt">{{ article.description|truncatechars:110 }}</p>
                     {% endif %}
 
-                    <div class="card-meta">
-                        <span>{{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
+                    <!-- Boyitilgan meta ma'lumotlar qismi -->
+                    <div class="card-meta" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                        <span>✍️ {{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
                         <span class="dot">•</span>
+
                         <span>👁 {{ article.views|default:0 }}</span>
+                        <span class="dot">•</span>
+
+                        <!-- Reyting tizimi -->
+                        {% if article.average_rate > 0 %}
+                        <span style="color: var(--amber);">⭐ {{ article.average_rate }} ({{ article.rate_count }})</span>
+                        <span class="dot">•</span>
+                        {% endif %}
+
+                        <!-- Sharhlar soni -->
+                        <span>💬 {{ article.comment_count }}</span>
+                        <span class="dot">•</span>
+
+                        <!-- Yaratilgan sana -->
+                        <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
                     </div>
                 </div>
 
             </article>
             {% empty %}
             <p class="empty-state">Hozirda maqolalar mavjud emas</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====== SO'NGGI TADBIRLAR ========= -->
+
+<section class="section">
+    <div class="container-inner">
+
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">So'nggi tadbirlar</h2>
+            </div>
+            <a href="{% url 'events' %}" class="section-link">Barchasi</a>
+        </div>
+
+        <div class="grid grid--3">
+            {% for event in latest_events %}
+            <article class="card card--hoverable card--glow-cyan article-card">
+
+                <a href="{{ event.get_absolute_url }}">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
+                    {% else %}
+                    <div class="image-placeholder"></div>
+                    {% endif %}
+                </a>
+
+                <div class="card-body">
+
+                    <h3 class="card-title">
+                        <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
+                    </h3>
+
+                    {% if event.description %}
+                    <p class="card-excerpt">{{ event.description|truncatechars:110 }}</p>
+                    {% endif %}
+
+                    <div class="card-meta">
+                        <span>📅 {{ event.created_at|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+
+            </article>
+            {% empty %}
+            <p class="empty-state">Hozirda tadbirlar mavjud emas</p>
             {% endfor %}
         </div>
 
@@ -524,7 +590,25 @@
                     <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                 </h3>
 
-                <div class="popular-meta">👁 {{ article.views|default:0 }}</div>
+                <!-- Boyitilgan meta ma'lumotlar qismi -->
+                <div class="popular-meta" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                    <!-- Ko'rishlar soni -->
+                    <span>👁 {{ article.views|default:0 }}</span>
+                    <span class="dot" style="opacity: 0.5;">•</span>
+
+                    <!-- Reyting tizimi -->
+                    {% if article.average_rate > 0 %}
+                    <span style="color: var(--amber);">⭐ {{ article.average_rate }} ({{ article.rate_count }})</span>
+                    <span class="dot" style="opacity: 0.5;">•</span>
+                    {% endif %}
+
+                    <!-- Sharhlar soni -->
+                    <span>💬 {{ article.comment_count }}</span>
+                    <span class="dot" style="opacity: 0.5;">•</span>
+
+                    <!-- Sana -->
+                    <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
+                </div>
             </div>
 
         </article>
@@ -595,7 +679,19 @@
                         <span>{{ article.category.title }}</span>
                         <span class="dot">•</span>
                         {% endif %}
+
+                        <!-- Ko'rishlar soni -->
                         <span>👁 {{ article.views|default:0 }}</span>
+                        <span class="dot">•</span>
+
+                        <!-- Reyting (Modeldagi average_rate va rate_count orqali) -->
+                        {% if article.average_rate > 0 %}
+                        <span style="color: var(--amber);">⭐ {{ article.average_rate }} ({{ article.rate_count }})</span>
+                        <span class="dot">•</span>
+                        {% endif %}
+
+                        <!-- Yaratilgan sana -->
+                        <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
                     </div>
                 </div>
 

@@ -4,6 +4,7 @@ from django.views import View
 from django.views.generic import TemplateView
 from ..models.article import Article
 from ..models.comment import Comment
+from ..models.event import Event
 
 
 class HomeView(TemplateView):
@@ -23,6 +24,7 @@ class HomeView(TemplateView):
 
         context["latest"] = queryset.order_by("-created_at")[:3]
         context["popular"] = queryset.order_by("-views")[:3]
+        context["latest_events"] = Event.objects.order_by("-created_at")[:3]
 
         return context
 
