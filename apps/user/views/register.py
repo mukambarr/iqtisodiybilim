@@ -18,9 +18,7 @@ class RegisterView(FormView):
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
-        user = form.save(commit=False)
-        user.set_password(form.cleaned_data['password'])
-        user.save()
+        user = form.save()
         login(self.request, user)
         messages.success(self.request, "Profilingiz muvaffaqiyatli yaratildi, xush kelibsiz!")
         return super().form_valid(form)

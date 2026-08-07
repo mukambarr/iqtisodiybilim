@@ -42,11 +42,12 @@ class RegisterForm(forms.ModelForm):
         }
 
     def clean_email(self):
-        email = self.cleaned_data.get("email", "").strip().lower()
+        email = self.cleaned_data["email"].strip()
+        email = User.objects.normalize_email(email)
 
         if User.objects.filter(email=email).exists():
             raise forms.ValidationError(
-                "Bu email band"
+                "Bu email allaqachon ro'yhatdan o'tgan"
             )
 
         return email
@@ -66,3 +67,9 @@ class RegisterForm(forms.ModelForm):
             )
 
         return cleaned_data
+
+    def save(self):
+        return User.objects.create_user(
+            email=self.cleaned_data["email"],
+            password=self.cleaned_data["password"],
+        )

@@ -2,9 +2,9 @@ from django.contrib.auth.models import UserManager
 
 
 class CustomUserManager(UserManager):
-    def create_user(self, email, password=None, **extra_fields):
+    def _create_user(self, email, password, **extra_fields):
         if not email:
-            raise ValueError("Users must have an email address")
+            raise ValueError("Email kiritilishi shart")
 
         email = self.normalize_email(email)
 
@@ -14,8 +14,34 @@ class CustomUserManager(UserManager):
 
         return user
 
+    def create_user(self, email, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", False)
+        extra_fields.setdefault("is_superuser", False)
+        extra_fields.setdefault("is_active", True)
+
+        if extra_fields["is_staff"]:
+            raise ValueError("User is_staff=False bo'lishi kerak")
+        
+        if extra_fields["is_superuser"]:
+            raise ValueError("User is_superuser=False bo'lishi kerak")
+        
+        if not extra_fields["is_active"]:
+            raise ValueError("User is_active=True bo'lishi kerak")
+
+        return self._create_user(email, password, **extra_fields)
+
     def create_superuser(self, email, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
+        extra_fields.setdefault("is_active", True)
 
-        return self.create_user(email, password, **extra_fields)
+        if not extra_fields["is_staff"]:
+            raise ValueError("Superuser is_staff=True bo'lishi kerak")
+
+        if not extra_fields["is_superuser"]:
+            raise ValueError("Superuser is_superuser=True bo'lishi kerak")
+
+        if not extra_fields["is_active"]:
+            raise ValueError("Superuser is_active=True bo'lishi kerak")
+
+        return self._create_user(email, password, **extra_fields)

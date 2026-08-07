@@ -51,13 +51,3 @@ class ContactForm(forms.ModelForm):
                 'placeholder': 'Fikringiz yoki savolingizni yozing...'
             }),
         }
-
-    def clean_message(self):
-        message = self.cleaned_data["message"].strip()
-
-        if not message:
-            raise forms.ValidationError(
-                "Xabar bo'sh bo'lishi mumkin emas"
-            )
-
-        return message

@@ -11,5 +11,5 @@ class ContactView(FormView):
 
     def form_valid(self, form):
         form.save()
-        messages.success(self.request, "Xabaringiz yuborildi")
+        messages.success(self.request, "Xabaringiz yuborildi!, Tez orada ko'rib chiqamiz")
         return super().form_valid(form)
