@@ -11,32 +11,11 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 90px 16px 100px;
+        padding: 76px 16px 90px;
     }
 
-    .error-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        color: var(--magenta);
-        background: rgba(255, 46, 159, 0.08);
-        border: 1px solid rgba(255, 46, 159, 0.3);
-        border-radius: 999px;
-        padding: 7px 16px;
+    .error-section .eyebrow {
         margin-bottom: 30px;
-    }
-
-    .error-badge::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--magenta);
-        box-shadow: 0 0 8px var(--magenta);
     }
 
     .error-code {
@@ -61,7 +40,7 @@
     }
 
     .error-desc {
-        max-width: 480px;
+        max-width: 460px;
         color: var(--text-dim);
         font-size: 0.98rem;
         line-height: 1.75;
@@ -81,27 +60,14 @@
         font-size: 0.92rem;
     }
 
-    .btn--outline {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--card-border);
-    }
-
-    .btn--outline:hover {
-        border-color: rgba(0, 229, 255, 0.4);
-        color: var(--cyan);
-    }
-
     .error-links {
         width: 100%;
-        max-width: 560px;
-        border-top: 1px solid var(--card-border);
-        padding-top: 28px;
+        max-width: 640px;
     }
 
     .error-links p {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--text-dim);
@@ -121,14 +87,8 @@
         font-family: 'Inter', sans-serif;
         font-weight: 500;
         font-size: 0.86rem;
-        color: var(--text-dim);
         text-decoration: none;
-        background: var(--card);
-        backdrop-filter: blur(10px);
-        border: 1px solid var(--card-border);
-        border-radius: 999px;
-        padding: 8px 18px;
-        transition: color .2s ease, border-color .2s ease;
+        padding: 9px 18px;
     }
 
     .error-links a:hover {
@@ -137,12 +97,12 @@
     }
 
     @media (max-width: 480px) {
-        .error-actions .btn {
-            width: 100%;
-        }
-
         .error-actions {
             flex-direction: column;
+        }
+
+        .error-actions .btn {
+            width: 100%;
         }
     }
 </style>
@@ -152,13 +112,30 @@
 
 <section class="error-section" role="alert" aria-labelledby="error-heading">
 
+    <span class="eyebrow eyebrow--magenta mono">Xatolik kodi 404</span>
+
     <p class="error-code" aria-hidden="true">404</p>
 
     <h1 id="error-heading" class="error-title">Siz izlagan sahifa topilmadi</h1>
 
+    <p class="error-desc">
+        Ushbu sahifa mavjud emas yoki ko'chirilgan.
+    </p>
+
     <nav class="error-actions" aria-label="Xato sahifasidan chiqish yo'llari">
         <a href="{% url 'home' %}" class="btn btn--glow">Uyga qaytish</a>
+        <a href="{% url 'articles' %}" class="btn btn--outline">Maqolalarni ko'rish</a>
     </nav>
+
+    <div class="error-links">
+        <p>Tez-tez qidiriladigan bo'limlar</p>
+        <ul>
+            <li><a href="{% url 'articles' %}" class="card card--hoverable card--glow-green">Maqolalar</a></li>
+            <li><a href="{% url 'events' %}" class="card card--hoverable card--glow-green">Tadbirlar</a></li>
+            <li><a href="{% url 'about' %}" class="card card--hoverable card--glow-green">Haqimizda</a></li>
+            <li><a href="{% url 'contact' %}" class="card card--hoverable card--glow-green">Aloqa</a></li>
+        </ul>
+    </div>
 
 </section>
 

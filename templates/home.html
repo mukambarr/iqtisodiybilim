@@ -5,34 +5,21 @@
 {% block title %}Uy - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
-
 <style>
-    /* ========================================================
-     HERO
-     ======================================================== */
+    /* ---- HERO ---- */
     .hero {
-        padding: 90px 0 70px;
+        padding: 76px 0 64px;
         text-align: center;
     }
 
-    .hero-badge {
-        display: inline-block;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        color: var(--green);
-        background: rgba(0, 255, 163, 0.08);
-        border: 1px solid rgba(0, 255, 163, 0.3);
-        border-radius: 999px;
-        padding: 7px 16px;
+    .hero .eyebrow {
         margin-bottom: 26px;
     }
 
     .hero-title {
         font-family: 'Unbounded', sans-serif;
         font-weight: 800;
-        font-size: clamp(2rem, 5vw, 3.4rem);
+        font-size: clamp(2.1rem, 5.2vw, 3.6rem);
         line-height: 1.15;
         margin-bottom: 20px;
     }
@@ -46,11 +33,11 @@
     }
 
     .hero-subtitle {
-        max-width: 560px;
+        max-width: 600px;
         margin: 0 auto 40px;
         color: var(--text-dim);
-        font-size: 1.02rem;
-        line-height: 1.7;
+        font-size: 1.04rem;
+        line-height: 1.75;
     }
 
     .hero-stats {
@@ -58,6 +45,7 @@
         justify-content: center;
         gap: 48px;
         flex-wrap: wrap;
+        margin-bottom: 46px;
     }
 
     .hero-stats div {
@@ -66,123 +54,50 @@
         gap: 4px;
     }
 
-    .hero-stats strong {
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
-        font-size: 1.6rem;
-        background: linear-gradient(135deg, var(--magenta), var(--amber));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+    .hero-stats .stat-number {
+        font-size: 1.7rem;
     }
 
-    .hero-stats span {
+    .hero-stats span:last-child {
         font-size: 0.82rem;
         color: var(--text-dim);
     }
 
-    /* ========================================================
-     Umumiy bo'lim / grid
-     ======================================================== */
-    .section-divider {
-        border: none;
-        border-top: 1px solid var(--card-border);
-        margin: 0;
-    }
-
-    .section {
-        padding: 64px 0;
-    }
-
-    .section-header {
+    .hero-actions {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 32px;
+        justify-content: center;
+        gap: 14px;
         flex-wrap: wrap;
     }
 
-    .section-title {
-        font-family: 'Unbounded', sans-serif;
-        font-weight: 700;
-        font-size: 1.5rem;
+    .hero-actions .btn {
+        padding: 12px 26px;
+        font-size: 0.92rem;
     }
 
-    .section-title.text-center {
-        text-align: center;
-        width: 100%;
+    /* ---- Nega biz (feature strip) ---- */
+    .feature-card {
+        padding: 26px 22px;
     }
 
-    .section-link {
+    .feature-card h3 {
         font-family: 'Space Grotesk', sans-serif;
-        font-weight: 600;
+        font-weight: 700;
+        font-size: 1.02rem;
+        margin: 16px 0 8px;
+    }
+
+    .feature-card p {
         font-size: 0.9rem;
-        color: var(--cyan);
-        text-decoration: none;
-        white-space: nowrap;
+        line-height: 1.7;
+        color: var(--text-dim);
     }
 
-    .section-link:hover {
-        text-decoration: underline;
-    }
-
-    .grid {
-        display: grid;
-        gap: 22px;
-    }
-
-    .grid--3 {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .grid--2 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 960px) {
-        .grid--3 {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 640px) {
-
-        .grid--3,
-        .grid--2 {
-            grid-template-columns: 1fr;
-        }
-
-        .hero-stats {
-            gap: 30px;
-        }
-    }
-
-    /* ========================================================
-     Kartalar (glass / neon)
-     ======================================================== */
-    .article-card,
-    .popular-card,
-    .mini-card,
-    .sidebar-box {
-        background: var(--card);
-        backdrop-filter: blur(14px);
-        border: 1px solid var(--card-border);
-        border-radius: 16px;
-        transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease;
-    }
-
+    /* ---- Article kartalari ---- */
     .article-card {
         overflow: hidden;
         display: flex;
         flex-direction: column;
-    }
-
-    .article-card:hover,
-    .popular-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(0, 229, 255, 0.35);
-        box-shadow: 0 12px 32px rgba(0, 229, 255, 0.12);
     }
 
     .article-card img,
@@ -203,37 +118,30 @@
         padding: 18px 20px 20px;
     }
 
-    .category-badge {
-        display: inline-block;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: var(--amber);
-        background: rgba(255, 210, 63, 0.1);
-        border: 1px solid rgba(255, 210, 63, 0.3);
-        border-radius: 6px;
-        padding: 3px 9px;
-        margin-bottom: 10px;
-    }
-
     .card-title {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
         font-size: 1.05rem;
         line-height: 1.4;
+        margin-bottom: 10px;
     }
 
     .card-title a,
-    .mini-card a {
+    .mini-card__body a {
         text-decoration: none;
         color: var(--text);
     }
 
     .card-title a:hover,
-    .mini-card a:hover {
+    .mini-card__body a:hover {
         color: var(--cyan);
+    }
+
+    .card-excerpt {
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--text-dim);
+        margin-bottom: 12px;
     }
 
     .card-meta {
@@ -242,33 +150,14 @@
         gap: 8px;
         font-size: 0.8rem;
         color: var(--text-dim);
+        margin-bottom: 12px;
     }
 
     .card-meta .dot {
         opacity: 0.5;
     }
 
-    .tag {
-        display: inline-block;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        color: var(--cyan);
-        background: rgba(0, 229, 255, 0.08);
-        border: 1px solid rgba(0, 229, 255, 0.25);
-        border-radius: 999px;
-        padding: 3px 10px;
-        margin: 0 6px 6px 0;
-    }
-
-    .empty-state {
-        color: var(--text-dim);
-        font-size: 0.92rem;
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 24px 0;
-    }
-
-    /* ---- Ommabop maqolalar (gorizontal karta) ---- */
+    /* ---- Ommabop (gorizontal karta) ---- */
     .popular-card {
         display: flex;
         gap: 16px;
@@ -283,7 +172,7 @@
         border-radius: 10px;
     }
 
-    .popular-card h5 {
+    .popular-card h3 {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 600;
         font-size: 0.98rem;
@@ -297,19 +186,50 @@
         margin-bottom: 6px;
     }
 
-    /* ---- Tavsiya etilgan (mini-card) ---- */
+    /* ---- Kategoriyalar chizig'i ---- */
+    .category-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .category-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--text);
+        text-decoration: none;
+    }
+
+    .category-chip:hover {
+        color: var(--green);
+    }
+
+    .category-chip span {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 500;
+        font-size: 0.76rem;
+        color: var(--text-dim);
+    }
+
+    /* ---- Tavsiya etilgan + sidebar ---- */
+    .layout-split {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+        align-items: start;
+    }
+
     .mini-card {
         display: flex;
         align-items: center;
         gap: 16px;
         padding: 14px;
         margin-bottom: 14px;
-    }
-
-    .mini-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(255, 46, 159, 0.35);
-        box-shadow: 0 10px 26px rgba(255, 46, 159, 0.12);
     }
 
     .mini-card__rank {
@@ -342,10 +262,6 @@
         display: block;
     }
 
-    .mini-card__thumb.image-placeholder {
-        aspect-ratio: auto;
-    }
-
     .mini-card__body {
         min-width: 0;
         flex: 1;
@@ -360,13 +276,7 @@
         font-weight: 600;
         font-size: 0.94rem;
         line-height: 1.35;
-        text-decoration: none;
-        color: var(--text);
         margin-bottom: 6px;
-    }
-
-    .mini-card__body a:hover {
-        color: var(--cyan);
     }
 
     .mini-card__meta {
@@ -377,7 +287,6 @@
         color: var(--text-dim);
     }
 
-    /* ---- Sidebar ---- */
     .sidebar-box {
         padding: 22px;
         margin-bottom: 20px;
@@ -415,11 +324,26 @@
         opacity: 0.6;
     }
 
-    .layout-split {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 32px;
-        align-items: start;
+    /* ---- Yopilish CTA ---- */
+    .home-cta {
+        text-align: center;
+        padding: 64px 32px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(255, 46, 159, 0.1), rgba(0, 229, 255, 0.1));
+    }
+
+    .home-cta h2 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        margin-bottom: 12px;
+    }
+
+    .home-cta p {
+        color: var(--text-dim);
+        max-width: 460px;
+        margin: 0 auto 26px;
+        line-height: 1.7;
     }
 
     @media (max-width: 860px) {
@@ -427,51 +351,7 @@
             grid-template-columns: 1fr;
         }
     }
-
-    /* ========================================================
-     CTA
-     ======================================================== */
-    .cta {
-        text-align: center;
-        padding: 70px 24px;
-        margin: 20px 0 0;
-        border-radius: 24px;
-        background: linear-gradient(135deg, rgba(255, 46, 159, 0.1), rgba(0, 229, 255, 0.1));
-        border: 1px solid var(--card-border);
-    }
-
-    .cta h2 {
-        font-family: 'Unbounded', sans-serif;
-        font-weight: 800;
-        font-size: clamp(1.4rem, 3vw, 2rem);
-        margin-bottom: 12px;
-    }
-
-    .cta p {
-        color: var(--text-dim);
-        margin-bottom: 26px;
-    }
-
-    .btn-cta {
-        display: inline-block;
-        font-family: 'Inter', sans-serif;
-        font-weight: 700;
-        font-size: 0.95rem;
-        color: #05060A;
-        background: linear-gradient(135deg, var(--green), var(--cyan));
-        padding: 13px 30px;
-        border-radius: 12px;
-        text-decoration: none;
-        box-shadow: 0 0 26px rgba(0, 255, 163, 0.3);
-        transition: box-shadow .25s ease, transform .15s ease;
-    }
-
-    .btn-cta:hover {
-        box-shadow: 0 0 40px rgba(0, 229, 255, 0.5);
-        transform: translateY(-2px);
-    }
 </style>
-
 {% endblock %}
 
 {% block content %}
@@ -479,8 +359,7 @@
 <!-- ===== HERO ===== -->
 
 <section class="hero">
-
-    <span class="hero-badge">O'zbekistondagi yangi iqtisodiy platforma</span>
+    <span class="eyebrow eyebrow--green">O'zbekistondagi yangi iqtisodiy platforma</span>
 
     <h1 class="hero-title">
         Iqtisodiy bilimlar
@@ -488,22 +367,71 @@
     </h1>
 
     <p class="hero-subtitle">
-        Oson o'rganing
+        Moliya, investitsiya, biznes va iqtisodiyotni sodda til bilan o'rganing. Har hafta yangi maqola va tahlillar
     </p>
 
     <div class="hero-stats">
         <div>
-            <strong>10+</strong>
+            <strong class="stat-number">10+</strong>
             <span>Maqola</span>
         </div>
         <div>
-            <strong>1k+</strong>
+            <strong class="stat-number">1k+</strong>
             <span>O'quvchi</span>
         </div>
         <div>
-            <strong>90%</strong>
+            <strong class="stat-number">90%</strong>
             <span>Foydali</span>
         </div>
+    </div>
+
+    <div class="hero-actions">
+        <a href="{% url 'articles' %}" class="btn btn--glow">Maqolalarni o'qish</a>
+        <a href="{% url 'about' %}" class="btn btn--outline">Biz haqimizda</a>
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===== NEGA BIZ ===== -->
+
+<section class="section">
+
+    <div class="grid grid--3">
+
+        <article class="card card--hoverable card--glow-green feature-card">
+            <span class="icon-badge icon-badge--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+            </span>
+            <h3>Sodda tushuntirish</h3>
+            <p>Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz</p>
+        </article>
+
+        <article class="card card--hoverable card--glow-cyan feature-card">
+            <span class="icon-badge icon-badge--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20v-6M6 20V10M18 20V4" />
+                </svg>
+            </span>
+            <h3>Haftalik yangilanish</h3>
+            <p>Yangi maqolalar va tahlillar muntazam ravishda, dolzarb mavzular asosida chop etiladi</p>
+        </article>
+
+        <article class="card card--hoverable card--glow-magenta feature-card">
+            <span class="icon-badge icon-badge--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1" />
+                </svg>
+            </span>
+            <h3>Amaliy foyda</h3>
+            <p>Har bir maqola real hayotda qo'llash mumkin bo'lgan aniq bilim va misollarni beradi</p>
+        </article>
+
     </div>
 
 </section>
@@ -513,53 +441,55 @@
 <!-- ===== SO'NGGI MAQOLALAR ===== -->
 
 <section class="section">
+    <div class="container-inner">
 
-    <div class="section-header">
-        <h2 class="section-title">So'nggi maqolalar</h2>
-        <a href="{% url 'articles' %}" class="section-link">Barchasi →</a>
-    </div>
-
-    <div class="grid grid--3">
-        {% for article in latest %}
-        <article class="article-card">
-
-            <a href="{{ article.get_absolute_url }}">
-                {% if article.image %}
-                <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
-                {% else %}
-                <div class="image-placeholder"></div>
-                {% endif %}
-            </a>
-
-            <div class="card-body">
-                {% if article.category %}
-                <span class="category-badge">{{ article.category.title }}</span>
-                {% endif %}
-
-                <h3 class="card-title mb-2">
-                    <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
-                </h3>
-
-                {% if article.description %}
-                <p class="text-muted mb-2"
-                    style="font-size:14px; line-height:1.6; color:var(--text-dim); margin-bottom:10px;">
-                    {{ article.description|truncatechars:120 }}
-                </p>
-                {% endif %}
-
-                <div class="card-meta mb-2" style="margin-bottom:10px;">
-                    <span>{{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
-                    <span class="dot">•</span>
-                    <span>👁 {{ article.views|default:0 }}</span>
-                </div>
+        <div class="section-head">
+            <div>
+                <span class="section-kicker">Yangiliklar</span>
+                <h2 class="section-title">So'nggi maqolalar</h2>
             </div>
+            <a href="{% url 'articles' %}" class="section-link">Barchasi</a>
+        </div>
 
-        </article>
-        {% empty %}
-        <p class="empty-state">Hozircha maqolalar mavjud emas</p>
-        {% endfor %}
+        <div class="grid grid--3">
+            {% for article in latest %}
+            <article class="card card--hoverable card--glow-cyan article-card">
+
+                <a href="{{ article.get_absolute_url }}">
+                    {% if article.image %}
+                    <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+                    {% else %}
+                    <div class="image-placeholder"></div>
+                    {% endif %}
+                </a>
+
+                <div class="card-body">
+                    {% if article.category %}
+                    <span class="category-badge">{{ article.category.title }}</span>
+                    {% endif %}
+
+                    <h3 class="card-title">
+                        <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                    </h3>
+
+                    {% if article.description %}
+                    <p class="card-excerpt">{{ article.description|truncatechars:110 }}</p>
+                    {% endif %}
+
+                    <div class="card-meta">
+                        <span>{{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
+                        <span class="dot">•</span>
+                        <span>👁 {{ article.views|default:0 }}</span>
+                    </div>
+                </div>
+
+            </article>
+            {% empty %}
+            <p class="empty-state">Hozirda maqolalar mavjud emas</p>
+            {% endfor %}
+        </div>
+
     </div>
-
 </section>
 
 <hr class="section-divider">
@@ -568,11 +498,16 @@
 
 <section class="section">
 
-    <h2 class="section-title text-center mb-4" style="margin-bottom:32px;">Eng ko'p o'qilgan maqolalar</h2>
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Reyting</span>
+            <h2 class="section-title">Eng ko'p o'qilgan maqolalar</h2>
+        </div>
+    </div>
 
     <div class="grid grid--2">
         {% for article in popular %}
-        <article class="popular-card">
+        <article class="card card--hoverable card--glow-cyan popular-card">
 
             {% if article.image %}
             <a href="{{ article.get_absolute_url }}">
@@ -585,9 +520,9 @@
                 <span class="category-badge">{{ article.category.title }}</span>
                 {% endif %}
 
-                <h5>
+                <h3>
                     <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
-                </h5>
+                </h3>
 
                 <div class="popular-meta">👁 {{ article.views|default:0 }}</div>
             </div>
@@ -602,7 +537,33 @@
 
 <hr class="section-divider">
 
-<!-- ===== TAVSIYA + SIDEBAR ===== -->
+<!-- ===== KATEGORIYALAR ===== -->
+
+<section class="section">
+
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Bo'limlar</span>
+            <h2 class="section-title">Kategoriyalar bo'yicha o'qing</h2>
+        </div>
+    </div>
+
+    <div class="category-strip">
+        {% for cat in categories %}
+        <a href="{% url 'categories' cat.slug %}" class="card card--hoverable card--glow-green category-chip">
+            {{ cat.title }}
+            <span>({{ cat.article_category.count }})</span>
+        </a>
+        {% empty %}
+        <span class="empty-state">Kategoriyalar yo'q</span>
+        {% endfor %}
+    </div>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ===== TAVSIYA ETILGAN + SIDEBAR ===== -->
 
 <section class="section">
     <div class="layout-split">
@@ -610,9 +571,15 @@
         <!-- Tavsiya etilgan -->
 
         <div>
-            <h2 class="section-title" style="margin-bottom:20px;">Tavsiya etilgan maqolalar</h2>
+            <div class="section-head">
+                <div>
+                    <span class="section-kicker">Tanlov</span>
+                    <h2 class="section-title">Tavsiya etilgan maqolalar</h2>
+                </div>
+            </div>
+
             {% for article in latest|slice:":4" %}
-            <div class="mini-card">
+            <div class="card card--hoverable card--glow-magenta mini-card">
 
                 <a href="{{ article.get_absolute_url }}"
                     class="mini-card__thumb {% if not article.image %}image-placeholder{% endif %}">
@@ -642,9 +609,7 @@
 
         <aside>
 
-            <!-- Kategoriyalar -->
-
-            <div class="sidebar-box">
+            <div class="card sidebar-box">
                 <h3>Kategoriyalar</h3>
                 <ul>
                     {% for cat in categories %}
@@ -660,8 +625,29 @@
                 </ul>
             </div>
 
+            <div class="card sidebar-box">
+                <h3>Teglar</h3>
+                <div>
+                    {% for tag in tags %}
+                    <span class="tag">#{{ tag.title }}</span>
+                    {% empty %}
+                    <span style="color:var(--text-dim); font-size:0.9rem;">Teglar yo'q</span>
+                    {% endfor %}
+                </div>
+            </div>
+
         </aside>
 
+    </div>
+</section>
+
+<!-- ===== YOPILISH CTA ===== -->
+
+<section class="section" style="padding-top:0">
+    <div class="home-cta">
+        <h2>Moliyaviy savodxonlikni oshiring</h2>
+        <p>Yangi maqolalar, tahlillar va amaliy bilimlardan birinchilardan bo'lib xabardor bo'ling</p>
+        <a href="{% url 'articles' %}" class="btn btn--glow">Maqolalarni ko'rish</a>
     </div>
 </section>
 

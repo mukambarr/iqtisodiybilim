@@ -6,75 +6,6 @@
 
 {% block extra_css %}
 <style>
-    /* ========================================================
-     HERO
-     ======================================================== */
-    .about-hero {
-        text-align: center;
-        padding: 80px 0 60px;
-        border-bottom: 1px solid var(--card-border);
-        margin-bottom: 64px;
-    }
-
-    .about-hero .hero-badge {
-        display: inline-block;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: var(--green);
-        background: rgba(0, 255, 163, 0.08);
-        border: 1px solid rgba(0, 255, 163, 0.3);
-        border-radius: 999px;
-        padding: 7px 16px;
-        margin-bottom: 24px;
-    }
-
-    .about-hero h1 {
-        font-family: 'Unbounded', sans-serif;
-        font-weight: 800;
-        font-size: clamp(1.7rem, 4.5vw, 2.6rem);
-        line-height: 1.25;
-        margin-bottom: 18px;
-    }
-
-    .about-hero h1 .highlight {
-        background: linear-gradient(135deg, var(--green), var(--cyan));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    .about-hero p {
-        max-width: 540px;
-        margin: 0 auto;
-        color: var(--text-dim);
-        font-size: 1rem;
-        line-height: 1.75;
-    }
-
-    /* ========================================================
-     Umumiy bo'lim
-     ======================================================== */
-    .about-section {
-        margin-bottom: 72px;
-    }
-
-    .about-section__title {
-        font-family: 'Unbounded', sans-serif;
-        font-weight: 700;
-        font-size: 1.4rem;
-        margin-bottom: 32px;
-    }
-
-    .about-section__title.text-center {
-        text-align: center;
-    }
-
-    /* ========================================================
-     Hikoyamiz
-     ======================================================== */
     .about-story {
         display: grid;
         grid-template-columns: 1.4fr 1fr;
@@ -83,7 +14,6 @@
     }
 
     .about-story__text p {
-        font-family: 'Inter', sans-serif;
         font-size: 0.98rem;
         line-height: 1.85;
         color: var(--text-dim);
@@ -106,29 +36,12 @@
     }
 
     .stat-card {
-        background: var(--card);
-        backdrop-filter: blur(14px);
-        border: 1px solid var(--card-border);
-        border-radius: 14px;
         padding: 20px 16px;
         text-align: center;
-        transition: transform .2s ease, border-color .2s ease;
     }
 
-    .stat-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(0, 229, 255, 0.3);
-    }
-
-    .stat-card strong {
-        display: block;
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
+    .stat-card .stat-number {
         font-size: 1.6rem;
-        background: linear-gradient(135deg, var(--magenta), var(--amber));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
         margin-bottom: 6px;
     }
 
@@ -137,80 +50,15 @@
         color: var(--text-dim);
     }
 
-    @media (max-width: 860px) {
-        .about-story {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    /* ========================================================
-     Vazifamiz
-     ======================================================== */
-    .mission-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-
     .mission-card {
-        background: var(--card);
-        backdrop-filter: blur(14px);
-        border: 1px solid var(--card-border);
-        border-radius: 16px;
         padding: 26px 22px;
-        transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease;
-    }
-
-    .mission-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(0, 255, 163, 0.3);
-        box-shadow: 0 12px 28px rgba(0, 255, 163, 0.1);
-    }
-
-    .mission-card__index {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 700;
-        font-size: 0.85rem;
-        color: var(--green);
-        background: rgba(0, 255, 163, 0.1);
-        border: 1px solid rgba(0, 255, 163, 0.3);
-        border-radius: 9px;
-        margin-bottom: 16px;
-    }
-
-    .mission-card__icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        color: var(--green);
-        background: rgba(0, 255, 163, 0.1);
-        border: 1px solid rgba(0, 255, 163, 0.3);
-        border-radius: 10px;
-        margin-bottom: 16px;
-    }
-
-    .mission-card__icon svg {
-        width: 22px;
-        height: 22px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
     }
 
     .mission-card h3 {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
         font-size: 1.02rem;
-        margin-bottom: 8px;
+        margin: 16px 0 8px;
     }
 
     .mission-card p {
@@ -219,8 +67,42 @@
         color: var(--text-dim);
     }
 
+    .value-row {
+        display: flex;
+        gap: 18px;
+        padding: 20px 0;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .value-row:last-child {
+        padding-bottom: 0;
+    }
+
+    .value-row__num {
+        flex: none;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        padding-top: 3px;
+    }
+
+    .value-row h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 6px;
+    }
+
+    .value-row p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--text-dim);
+        max-width: 620px;
+    }
+
     @media (max-width: 860px) {
-        .mission-grid {
+        .about-story {
             grid-template-columns: 1fr;
         }
     }
@@ -229,25 +111,31 @@
 
 {% block content %}
 
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Haqimizda</span>
+</nav>
+
 <!-- ===== HERO ===== -->
 
-<header class="about-hero">
-    <span class="hero-badge">Biz haqimizda</span>
-
-    <h1>
-        Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz
-    </h1>
-
-    <p>
-        Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish
+<header class="page-hero">
+    <span class="eyebrow eyebrow--green">Biz haqimizda</span>
+    <h1>Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz</h1>
+    <p>Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish
     </p>
 </header>
 
 <!-- ===== HIKOYAMIZ ===== -->
 
-<section class="about-section" aria-labelledby="story-heading">
+<section class="section" style="padding-top:0" aria-labelledby="story-heading">
 
-    <h2 id="story-heading" class="about-section__title">Bizning hikoyamiz</h2>
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Biz kimmiz?</span>
+            <h2 id="story-heading" class="section-title">Bizning hikoyamiz</h2>
+        </div>
+    </div>
 
     <div class="about-story">
 
@@ -267,20 +155,20 @@
         </div>
 
         <dl class="stat-grid">
-            <div class="stat-card">
-                <dt><strong>2026</strong></dt>
+            <div class="card stat-card">
+                <dt><strong class="stat-number">2026</strong></dt>
                 <dd><span>Tashkil etilgan</span></dd>
             </div>
-            <div class="stat-card">
-                <dt><strong>10+</strong></dt>
+            <div class="card stat-card">
+                <dt><strong class="stat-number">10+</strong></dt>
                 <dd><span>Maqolalar</span></dd>
             </div>
-            <div class="stat-card">
-                <dt><strong>1K+</strong></dt>
+            <div class="card stat-card">
+                <dt><strong class="stat-number">1K+</strong></dt>
                 <dd><span>O'quvchilar</span></dd>
             </div>
-            <div class="stat-card">
-                <dt><strong>90%</strong></dt>
+            <div class="card stat-card">
+                <dt><strong class="stat-number">90%</strong></dt>
                 <dd><span>Foydali deb topilgan</span></dd>
             </div>
         </dl>
@@ -289,16 +177,20 @@
 
 </section>
 
+<hr class="section-divider">
+
 <!-- ===== VAZIFAMIZ ===== -->
 
-<section class="about-section" aria-labelledby="mission-heading">
+<section class="section" aria-labelledby="mission-heading">
 
-    <h2 id="mission-heading" class="about-section__title text-center">Bizning vazifamiz</h2>
+    <div class="section-head">
+        <h2 id="mission-heading" class="section-title text-center">Bizning vazifamiz</h2>
+    </div>
 
-    <div class="mission-grid">
+    <div class="grid grid--3">
 
-        <article class="mission-card">
-            <span class="mission-card__icon" aria-hidden="true">
+        <article class="card card--hoverable card--glow-green mission-card">
+            <span class="icon-badge icon-badge--green" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
@@ -308,8 +200,8 @@
             <p>Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz</p>
         </article>
 
-        <article class="mission-card">
-            <span class="mission-card__icon" aria-hidden="true">
+        <article class="card card--hoverable card--glow-cyan mission-card">
+            <span class="icon-badge icon-badge--cyan" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="9" />
                     <circle cx="12" cy="12" r="5" />
@@ -320,8 +212,8 @@
             <p>O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz</p>
         </article>
 
-        <article class="mission-card">
-            <span class="mission-card__icon" aria-hidden="true">
+        <article class="card card--hoverable card--glow-magenta mission-card">
+            <span class="icon-badge icon-badge--magenta" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                     <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -330,6 +222,49 @@
             <h3>Ishonch</h3>
             <p>Ochiq, to'g'ri va ishonchli kontent yaratamiz</p>
         </article>
+
+    </div>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ===== QADRIYATLARIMIZ ===== -->
+
+<section class="section" aria-labelledby="values-heading">
+
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Printsiplar</span>
+            <h2 id="values-heading" class="section-title">Ish tamoyillarimiz</h2>
+        </div>
+    </div>
+
+    <div class="card" style="padding:8px 28px;">
+
+        <div class="value-row">
+            <span class="value-row__num">01</span>
+            <div>
+                <h3>Faktlarga asoslangan kontent</h3>
+                <p>Har bir maqola tekshirilgan manba va real ma'lumotlar asosida tayyorlanadi.</p>
+            </div>
+        </div>
+
+        <div class="value-row">
+            <span class="value-row__num">02</span>
+            <div>
+                <h3>Doimiy o'sish</h3>
+                <p>Platforma va kontent sifatini o'quvchilar fikri asosida muntazam yaxshilab boramiz.</p>
+            </div>
+        </div>
+
+        <div class="value-row">
+            <span class="value-row__num">03</span>
+            <div>
+                <h3>Ochiqlik</h3>
+                <p>Har kim, har qanday darajada bilim olishi mumkin bo'lgan ochiq muhit yaratamiz.</p>
+            </div>
+        </div>
 
     </div>
 

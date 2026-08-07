@@ -11,7 +11,7 @@ prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
 SECRET_KEY = dev_env("SECRET_KEY")
 
-DEBUG = dev_env.bool("DEBUG")
+DEBUG = False
 
 ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
 
