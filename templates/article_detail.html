@@ -56,7 +56,7 @@
 
     <!-- AUTHOR -->
     <div class="author-row">
-        <img src="{% if article.author.profile.profile_image %}{{ article.author.profile.profile_image.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+        <img src="{% if article.author.profile.profile_image %}{{ article.author.profile.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
             alt="{{ article.author.profile.full_name }}">
         <div>
             <strong>{{ article.author.profile.full_name|default:"Foydalanuvchi" }}</strong>
