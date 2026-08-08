@@ -16,7 +16,7 @@ class Profile(models.Model):
     def full_name(self):
         if self.first_name and self.last_name:
             return f"{self.first_name} {self.last_name}"
-        return f"{self.user.email}"
+        return f"Foydalanuvchi"
 
     def __str__(self):
         return f"Profile of {self.user.email}"
