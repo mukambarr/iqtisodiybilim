@@ -10,8 +10,9 @@ class LoginForm(forms.Form):
             "invalid": "To'g'ri email manzilini kiriting",
         },
         widget=forms.EmailInput(attrs={
-            "class": "form-control",
+            "class": "input-field",
             "placeholder": "sizningemail@email.com",
+            "autocomplete": "email",
         }),
     )
 
@@ -21,8 +22,9 @@ class LoginForm(forms.Form):
             "required": "Parolni kiriting",
         },
         widget=forms.PasswordInput(attrs={
-            "class": "form-control",
+            "class": "input-field",
             "placeholder": "Parolingizni kiriting",
+            "autocomplete": "current-password",
         }),
     )
 

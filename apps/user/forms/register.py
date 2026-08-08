@@ -12,9 +12,9 @@ class RegisterForm(forms.ModelForm):
             "required": "Parolni kiriting",
         },
         widget=forms.PasswordInput(attrs={
-            "class": "form-control border-end-0",
+            "class": "input-field",
             "placeholder": "Kamida 6 belgi",
-            "style": "border-radius:8px 0 0 8px; padding:10px 14px; font-size:14px",
+            "autocomplete": "new-password",
         }),
     )
 
@@ -35,9 +35,9 @@ class RegisterForm(forms.ModelForm):
 
         widgets = {
             "email": forms.EmailInput(attrs={
-                "class": "form-control",
+                "class": "input-field",
                 "placeholder": "sizningemail@email.com",
-                "style": "border-radius:8px; padding:10px 14px; font-size:14px",
+                "autocomplete": "email",
             }),
         }
 

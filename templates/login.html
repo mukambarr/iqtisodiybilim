@@ -2,65 +2,245 @@
 
 {% load static %}
 
-{% block title %}Kirish | iqtisodiybilim.uz{% endblock %}
+{% block title %}Kirish - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-section {
+        display: flex;
+        justify-content: center;
+        padding: 56px 0 90px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 40px 36px;
+    }
+
+    @media (max-width: 480px) {
+        .auth-card {
+            padding: 30px 22px;
+        }
+    }
+
+    .auth-card__head {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .auth-card__head .eyebrow {
+        margin-bottom: 20px;
+    }
+
+    .auth-card__head h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 4vw, 1.7rem);
+        margin-bottom: 10px;
+    }
+
+    .auth-card__head p {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+
+    .input-field {
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-field::placeholder {
+        color: var(--text-dim);
+        opacity: 0.7;
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: rgba(0, 229, 255, 0.5);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+    }
+
+    .password-field {
+        position: relative;
+    }
+
+    .password-field .input-field {
+        padding-right: 44px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        border-radius: 8px;
+        color: var(--text-dim);
+        cursor: pointer;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .password-toggle:hover {
+        color: var(--cyan);
+        background: rgba(0, 229, 255, 0.08);
+    }
+
+    .password-toggle svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .password-toggle .icon-off {
+        display: none;
+    }
+
+    .password-toggle.is-visible .icon-on {
+        display: none;
+    }
+
+    .password-toggle.is-visible .icon-off {
+        display: block;
+    }
+
+    .field-error {
+        color: var(--magenta);
+        font-size: 0.8rem;
+        margin-top: 6px;
+    }
+
+    .auth-submit {
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .auth-card__footer {
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .auth-card__footer a {
+        color: var(--cyan);
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center py-5">
-    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
-        <div class="p-4 p-md-5 border rounded-3 shadow-sm bg-white">
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Kirish</span>
+</nav>
 
-            <!-- HEADER -->
-            <div class="text-center mb-4">
-                <h1 class="fw-bold fs-3 mb-2">Xush kelibsiz</h1>
-                <p class="text-muted" style="font-size:14px">
-                    Hisobingizga kirib, iqtisodiy bilimlarni o'rganishni davom ettiring.
-                </p>
+<section class="auth-section">
+    <div class="card auth-card">
+
+        <div class="auth-card__head">
+            <span class="eyebrow eyebrow--cyan">Hisobga kirish</span>
+            <h1>Xush kelibsiz</h1>
+            <p>Hisobingizga kirib, iqtisodiy bilimlarni o'rganishni davom ettiring</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <p class="field-error">{{ form.email.errors.0 }}</p>
+                {% endif %}
             </div>
 
-            <!-- FORM -->
-            <form method="post">
-                {% csrf_token %}
-
-                <!-- EMAIL -->
-                <div class="mb-3">
-                    <label class="form-label" for="{{ form.email.id_for_label }}">
-                        {{ form.email.label }}
-                    </label>
-                    {{ form.email }}
-                    {{ form.email.errors }}
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                <div class="password-field">
+                    {{ form.password }}
+                    <button type="button" class="password-toggle" data-target="{{ form.password.id_for_label }}"
+                        aria-label="Parolni ko'rsatish/yashirish">
+                        <svg class="icon-on" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="icon-off" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.3 21.3 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.3 21.3 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                            <path d="M1 1l22 22" />
+                        </svg>
+                    </button>
                 </div>
+                {% if form.password.errors %}
+                <p class="field-error">{{ form.password.errors.0 }}</p>
+                {% endif %}
+            </div>
 
-                <!-- PASSWORD -->
-                <div class="mb-3">
-                    <label class="form-label" for="{{ form.password.id_for_label }}">
-                        {{ form.password.label }}
-                    </label>
+            {% if form.non_field_errors %}
+            <p class="field-error">{{ form.non_field_errors.0 }}</p>
+            {% endif %}
 
-                    <div class="input-group">
-                        {{ form.password }}
-                    </div>
+            <button type="submit" class="btn btn--glow auth-submit">Kirish</button>
+        </form>
 
-                    {{ form.password.errors }}
-                </div>
+        <p class="auth-card__footer">
+            Hisobingiz yo'qmi?
+            <a href="{% url 'register' %}">Ro'yxatdan o'ting</a>
+        </p>
 
-                <!-- SUBMIT -->
-                <button type="submit" class="btn w-100 text-white fw-600"
-                    style="background:var(--accent); border-radius:8px; padding:11px; font-size:15px">
-                    Kirish
-                </button>
-            </form>
-
-            <!-- FOOTER -->
-            <p class="text-center text-muted mt-4 mb-0" style="font-size:14px">
-                Hisobingiz yo'qmi?
-                <a href="{% url 'register' %}" style="color:var(--accent); text-decoration:none; font-weight:600">
-                    Ro'yxatdan o'ting
-                </a>
-            </p>
-
-        </div>
     </div>
-</div>
+</section>
 
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.password-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.target);
+            const isVisible = input.type === 'text';
+            input.type = isVisible ? 'password' : 'text';
+            btn.classList.toggle('is-visible', !isVisible);
+        });
+    });
+</script>
 {% endblock %}
