@@ -243,10 +243,10 @@
 
 <!-- ===== HERO ===== -->
 
-<header class="page-hero" style="text-align:left; border-bottom:none; padding-bottom:0;">
+<header class="page-hero">
     <span class="eyebrow eyebrow--green">Kategoriya</span>
-    <h1 style="margin-left:0;">{{ category.title }}</h1>
-    <p style="margin-left:0;">Ushbu kategoriyadagi eng sifatli maqolalar va amaliy tahlillar</p>
+    <h1>{{ category.title }}</h1>
+    <p>Ushbu kategoriyadagi eng sifatli maqolalar va amaliy tahlillar</p>
 </header>
 
 <section class="section">
@@ -258,8 +258,7 @@
 
             <div class="section-head">
                 <h2 class="section-title">{{ category.title }} maqolalari</h2>
-                <span class="section-link" style="color:var(--text-dim); cursor:default;">{{ articles|length }} ta
-                    maqola</span>
+                <span style="color:var(--text-dim); cursor:default;">{{ articles|length }} ta maqola</span>
             </div>
 
             <div class="grid grid--2" style="margin-bottom:56px;">
