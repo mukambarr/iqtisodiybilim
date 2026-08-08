@@ -20,19 +20,20 @@ class ChangeProfileForm(forms.ModelForm):
 
         widgets = {
             "first_name": forms.TextInput(attrs={
-                "class": "form-control",
+                "class": "input-field",
                 "placeholder": "Ismingiz"
             }),
             "last_name": forms.TextInput(attrs={
-                "class": "form-control",
+                "class": "input-field",
                 "placeholder": "Familiyangiz"
             }),
             "bio": forms.Textarea(attrs={
-                "class": "form-control",
+                "class": "input-field",
                 "placeholder": "O'zingiz haqingizda yozing...",
                 "rows": 5
             }),
-            "profile_image": forms.ClearableFileInput(attrs={
-                "class": "form-control"
+            "profile_image": forms.FileInput(attrs={
+                "class": "visually-hidden",
+                "id": "id_profile_image"
             }),
         }

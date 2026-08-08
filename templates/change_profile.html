@@ -2,93 +2,323 @@
 
 {% load static %}
 
-{% block title %}Profilni tahrirlash | iqtisodiybilim.uz{% endblock %}
+{% block title %}Profilni tahrirlash - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/change_profile.css' %}">
+<style>
+    .settings-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .settings-card {
+        padding: 8px;
+    }
+
+    /* ---- Avatar bo'limi ---- */
+    .avatar-section {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 28px;
+        border-bottom: 1px solid var(--card-border);
+        flex-wrap: wrap;
+    }
+
+    .avatar-img-wrap {
+        position: relative;
+        flex: none;
+        width: 88px;
+        height: 88px;
+    }
+
+    .avatar-img-wrap img {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--card-border);
+    }
+
+    .avatar-upload-btn {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--green);
+        color: var(--bg);
+        border: 3px solid var(--bg);
+        cursor: pointer;
+        transition: transform .2s ease;
+    }
+
+    .avatar-upload-btn:hover {
+        transform: scale(1.08);
+    }
+
+    .avatar-upload-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .avatar-section-info {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .avatar-section-info h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 3px;
+    }
+
+    .avatar-section-info p {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        margin-bottom: 12px;
+    }
+
+    .avatar-file-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--cyan);
+        cursor: pointer;
+    }
+
+    .avatar-file-label svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* ---- Forma qismi ---- */
+    .form-body {
+        padding: 28px;
+    }
+
+    .form-section-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 20px;
+    }
+
+    .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+        .field-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .field-group {
+        margin-bottom: 18px;
+    }
+
+    .field-group label {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+
+    .field-hint {
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-top: 6px;
+    }
+
+    .form-divider {
+        border: none;
+        border-top: 1px solid var(--card-border);
+        margin: 6px 0 24px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 12px 14px;
+        background: rgba(5, 6, 10, 0.55);
+        color: var(--text);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        outline: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .input-field::placeholder {
+        color: var(--text-dim);
+    }
+
+    .input-field:focus {
+        border-color: rgba(0, 229, 255, 0.55);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.08);
+        background: rgba(5, 6, 10, 0.7);
+    }
+
+    textarea.input-field {
+        resize: vertical;
+        min-height: 120px;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
 
-<div class="settings-wrap">
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'my_profile' %}">Profilim</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Tahrirlash</span>
+</nav>
 
-    <!-- HEADING -->
-    <div class="settings-heading">
-        <h1>Profilni tahrirlash</h1>
-        <p>Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni to'liq qiling.</p>
-    </div>
+<header class="page-hero">
+    <span class="eyebrow eyebrow--cyan">Sozlamalar</span>
+    <h1>Profilni <span class="highlight">tahrirlash</span></h1>
+    <p>Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni to'liq qiling</p>
+</header>
 
-    <!-- CARD -->
-    <div class="settings-card">
-        <form method="post" enctype="multipart/form-data" id="profileForm">
-            {% csrf_token %}
+<section class="section" style="padding-top:0">
+    <div class="settings-wrap">
+        <div class="card settings-card">
+            <form method="post" enctype="multipart/form-data" id="profileForm">
+                {% csrf_token %}
 
-            <!-- AVATAR SECTION -->
-            <div class="avatar-section">
-                <div class="avatar-img-wrap">
-                    <img src="{% if form.instance.profile_image %}{{ form.instance.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
-                        alt="Avatar" id="avatarPreview">
+                <!-- ===== AVATAR ===== -->
 
-                    <label class="avatar-upload-btn" for="{{ form.profile_image.id_for_label }}"
-                        title="Rasm o'zgartirish">
-                        ✏️
-                    </label>
+                <div class="avatar-section">
+                    <div class="avatar-img-wrap">
+                        <img src="{% if form.instance.profile_image %}{{ form.instance.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
+                            alt="Avatar" id="avatarPreview">
+
+                        <label class="avatar-upload-btn" for="{{ form.profile_image.id_for_label }}"
+                            title="Rasm o'zgartirish">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
+                            </svg>
+                            <span class="visually-hidden">Rasmni o'zgartirish</span>
+                        </label>
+                    </div>
+
+                    <div class="avatar-section-info">
+                        <h3>{{ form.instance.get_full_name|default:"Foydalanuvchi" }}</h3>
+                        <p>{{ form.instance.email }}</p>
+
+                        <label class="avatar-file-label" for="{{ form.profile_image.id_for_label }}">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z" />
+                                <circle cx="12" cy="13" r="4" />
+                            </svg>
+                            Rasm tanlash
+                        </label>
+
+                        {{ form.profile_image }}
+                    </div>
                 </div>
 
-                <div class="avatar-section-info">
-                    <h3>{{ form.instance.get_full_name|default:"Foydalanuvchi" }}</h3>
-                    <p>{{ form.instance.email }}</p>
+                <!-- ===== FORM ===== -->
 
-                    <label class="avatar-file-label" for="{{ form.profile_image.id_for_label }}">
-                        📷 Rasm tanlash
-                    </label>
+                <div class="form-body">
+                    <div class="form-section-label">Shaxsiy ma'lumotlar</div>
 
-                    {{ form.profile_image }}
-                </div>
-            </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            {{ form.first_name.label_tag }}
+                            {{ form.first_name }}
+                        </div>
 
-            <!-- FORM BODY -->
-            <div class="form-body">
-                <div class="form-section-label">
-                    Shaxsiy ma'lumotlar
-                </div>
-
-                <div class="field-row">
-                    <div class="field-group">
-                        {{ form.first_name.label_tag }}
-                        {{ form.first_name }}
+                        <div class="field-group">
+                            {{ form.last_name.label_tag }}
+                            {{ form.last_name }}
+                        </div>
                     </div>
 
                     <div class="field-group">
-                        {{ form.last_name.label_tag }}
-                        {{ form.last_name }}
+                        {{ form.bio.label_tag }}
+                        {{ form.bio }}
+                        <div class="field-hint">{{ form.bio.help_text }}</div>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--glow btn-save">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Saqlash
+                        </button>
+
+                        <a href="{% url 'my_profile' %}" class="btn btn--outline" id="btnCancel">
+                            Bekor qilish
+                        </a>
                     </div>
                 </div>
 
-                <div class="field-group">
-                    {{ form.bio.label_tag }}
-                    {{ form.bio }}
-                    <div class="field-hint">
-                        {{ form.bio.help_text }}
-                    </div>
-                </div>
-
-                <hr class="form-divider">
-
-                <div class="form-actions">
-                    <button type="submit" class="btn-save">
-                        ✓ Saqlash
-                    </button>
-
-                    <a href="{% url 'my_profile' %}" class="btn-cancel" id="btnCancel">
-                        Bekor qilish
-                    </a>
-                </div>
-            </div>
-
-        </form>
+            </form>
+        </div>
     </div>
+</section>
 
-</div>
+{% endblock %}
 
+{% block extra_js %}
+<script>
+    /* ---- Rasm tanlaganda oldindan ko'rish ---- */
+    const profileImageInput = document.getElementById('{{ form.profile_image.id_for_label }}');
+    const avatarPreview = document.getElementById('avatarPreview');
+    if (profileImageInput) {
+        profileImageInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                avatarPreview.src = URL.createObjectURL(file);
+            }
+        });
+    }
+</script>
 {% endblock %}

@@ -2,134 +2,323 @@
 
 {% load static %}
 
-{% block title %}Barcha maqolalar | iqtisodiybilim.uz{% endblock %}
+{% block title %}Barcha maqolalar - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cat-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .cat-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ---- Maqola kartalari ---- */
+    .article-card {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .article-card img,
+    .image-placeholder {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-placeholder {
+        background: linear-gradient(135deg, rgba(0, 255, 163, 0.12), rgba(0, 229, 255, 0.12));
+    }
+
+    .article-card__category {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--green);
+        border-radius: 999px;
+        padding: 4px 11px;
+    }
+
+    .card-body {
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-bottom: 12px;
+    }
+
+    .card-meta .dot {
+        opacity: 0.5;
+    }
+
+    .card-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .card-title a {
+        text-decoration: none;
+        color: var(--text);
+    }
+
+    .card-title a:hover {
+        color: var(--cyan);
+    }
+
+    .card-excerpt {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--text-dim);
+        margin-bottom: 14px;
+        flex: 1;
+    }
+
+    .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 4px;
+        border-top: 1px solid var(--card-border);
+        font-size: 0.8rem;
+    }
+
+    .card-footer__author {
+        color: var(--text-dim);
+    }
+
+    .card-footer__read {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        color: var(--green);
+        text-decoration: none;
+    }
+
+    .card-footer__read svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform .2s ease;
+    }
+
+    .card-footer__read:hover svg {
+        transform: translateX(3px);
+    }
+
+    /* ---- Sidebar ---- */
+    .sidebar-box {
+        padding: 8px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-box h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 0.98rem;
+        padding: 16px 16px 12px;
+    }
+
+    .sidebar-box ul {
+        list-style: none;
+    }
+
+    .sidebar-box li+li {
+        border-top: 1px solid var(--card-border);
+    }
+
+    .sidebar-box a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        text-decoration: none;
+        font-size: 0.88rem;
+        color: var(--text-dim);
+        border-radius: 10px;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .sidebar-box a:hover {
+        color: var(--green);
+    }
+
+    .sidebar-box a span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--text-dim);
+        opacity: 0.7;
+    }
+
+    .sidebar-box__tags {
+        padding: 16px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Maqolalar</span>
+</nav>
+
 <!-- ===== HERO ===== -->
-<div class="py-4 border-bottom mb-4">
-    <h1 class="fw-bold mb-2" style="font-size:clamp(1.5rem,4vw,2rem)">Barcha maqolalar</h1>
-    <p class="text-muted mb-3" style="font-size:15px; max-width:520px; line-height:1.7">
-        Iqtisodiyot, moliya, investitsiya va biznes bo'yicha eng sifatli va amaliy maqolalar.
-    </p>
-</div>
 
-<!-- ===== LAYOUT ===== -->
-<div class="row g-4">
+<header class="page-hero">
+    <span class="eyebrow eyebrow--green">Kutubxona</span>
+    <h1>Barcha <span class="highlight">maqolalar</span></h1>
+    <p>Iqtisodiyot, moliya, investitsiya va biznes bo'yicha eng sifatli va amaliy maqolalar</p>
+</header>
 
-    <!-- ===== MAIN ===== -->
-    <div class="col-12 col-lg-8">
+<section class="section">
+    <div class="cat-layout">
 
-        <!-- FEED HEADER -->
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="fw-bold mb-0" style="font-size:17px">
-                So'nggi maqolalar
-            </h2>
-            <span class="text-muted" style="font-size:13px">{{ articles|length }} ta maqola</span>
-        </div>
+        <!-- ===== ASOSIY QISM ===== -->
 
-        <!-- ARTICLES GRID -->
-        <div class="row g-3">
-            {% for article in articles %}
-            <div class="col-12 col-sm-6">
-                <article class="border rounded-3 overflow-hidden bg-white shadow-sm h-100"
-                    style="transition:box-shadow 0.2s,transform 0.2s"
-                    onmouseenter="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.09)';this.style.transform='translateY(-2px)'"
-                    onmouseleave="this.style.boxShadow='';this.style.transform=''">
+        <div>
 
-                    <!-- IMAGE -->
-                    <a href="{{ article.get_absolute_url }}" class="position-relative d-block">
-                        {% if article.image %}
-                        <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy" class="w-100"
-                            style="height:170px; object-fit:cover">
-                        {% else %}
-                        <div style="height:170px; background:linear-gradient(135deg,#e6f4f3,#f0fdf4)"></div>
-                        {% endif %}
+            <div class="section-head">
+                <h2 class="section-title">So'nggi maqolalar</h2>
+                <span class="section-link" style="color:var(--text-dim); cursor:default; text-decoration:none;">{{ articles|length }} ta maqola</span>
+            </div>
 
-                        {% if article.category %}
-                        <span class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded-pill"
-                            style="background:var(--accent); color:#fff; font-size:11px; font-weight:600">
-                            {{ article.category.title }}
-                        </span>
-                        {% endif %}
+            <div class="grid grid--2">
+                {% for article in articles %}
+                <article class="card card--hoverable card--glow-cyan article-card">
+
+                    <a href="{{ article.get_absolute_url }}">
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+                        <span class="article-card__category">{{ article.category.title }}</span>
                     </a>
 
-                    <!-- BODY -->
-                    <div class="p-3">
-                        <div class="d-flex gap-3 mb-2" style="font-size:12px; color:#6b7280">
-                            <span>⏱ {{ reading_time }} daqiqa</span>
-                            <span>👁 {{ article.views|default:0 }}</span>
+                    <div class="card-body">
+
+                        <div class="card-meta">
+                            <span>👁 {{ article.views }}</span>
+                            <span class="dot">•</span>
+
+                            {% if article.average_rate > 0 %}
+                            <span style="color:var(--amber);">⭐ {{ article.average_rate }} ({{ article.rate_count }})</span>
+                            <span class="dot">•</span>
+                            {% endif %}
+
+                            <span>💬 {{ article.comment_count }}</span>
+                            <span class="dot">•</span>
+
+                            <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
                         </div>
 
-                        <h3 class="mb-2" style="font-size:15px; font-weight:600; line-height:1.4">
-                            <a href="{{ article.get_absolute_url }}" style="color:#0f172a; text-decoration:none">
-                                {{ article.title }}
-                            </a>
+                        <h3 class="card-title">
+                            <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                         </h3>
 
-                        {% if article.description %}
-                        <p class="text-muted mb-3" style="font-size:13px; line-height:1.6">
-                            {{ article.description|truncatewords:25 }}
-                        </p>
+                        <p class="card-excerpt">{{ article.description|truncatewords:25 }}</p>
+
+                        {% if article.tags.exists %}
+                        <div class="card-tags">
+                            {% for tag in article.tags.all|slice:":3" %}
+                            <span class="tag">#{{ tag.title }}</span>
+                            {% endfor %}
+                        </div>
                         {% endif %}
 
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span style="font-size:12px; color:#6b7280">
-                                ✍ {{ article.author.profile.full_name|default:"Foydalanuvchi" }}
-                            </span>
-                            <a href="{{ article.get_absolute_url }}"
-                                style="font-size:13px; color:var(--accent); text-decoration:none; font-weight:500">
-                                O'qish →
+                        <div class="card-footer">
+                            <span class="card-footer__author">✍️ {{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
+                            <a href="{{ article.get_absolute_url }}" class="card-footer__read">
+                                O'qish
                             </a>
                         </div>
                     </div>
 
                 </article>
+                {% empty %}
+                <div class="empty-state" style="grid-column:1/-1;">
+                    <p style="font-weight:600; color:var(--text); margin-bottom:6px;">Hali platformada maqolalar yo'q</p>
+                </div>
+                {% endfor %}
             </div>
 
-            {% empty %}
-            <div class="col-12 text-center py-5">
-                <p class="fw-bold mb-1" style="font-size:16px">Hech narsa topilmadi</p>
-                <p class="text-muted mb-3" style="font-size:14px">
-                    Qidiruv bo'yicha maqola mavjud emas.
-                </p>
-                <a href="{% url 'articles' %}" class="btn px-4"
-                    style="border:1px solid #e5e7eb; border-radius:8px; font-size:14px; color:#374151">
-                    Barcha maqolalar
-                </a>
-            </div>
-            {% endfor %}
         </div>
+
+        <!-- ===== SIDEBAR ===== -->
+
+        <aside>
+
+            <div class="card sidebar-box">
+                <h3>Kategoriyalar</h3>
+                <ul>
+                    {% for cat in categories %}
+                    <li>
+                        <a href="{% url 'categories' cat.slug %}">
+                            {{ cat.title }}
+                            <span>{{ cat.article_category.count }}</span>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li style="color:var(--text-dim); font-size:0.88rem; padding:12px 16px;">Kategoriyalar yo'q</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card sidebar-box">
+                <h3>Teglar</h3>
+                <div class="sidebar-box__tags">
+                    {% for tag in tags %}
+                    <span class="tag">#{{ tag.title }}</span>
+                    {% empty %}
+                    <span style="color:var(--text-dim); font-size:0.88rem;">Teglar yo'q</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </aside>
 
     </div>
-
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="col-12 col-lg-4">
-
-        <!-- KATEGORIYALAR -->
-        <div class="border rounded-3 overflow-hidden bg-white shadow-sm mb-3">
-            <div class="px-3 py-3 border-bottom">
-                <h3 class="fw-bold mb-0" style="font-size:15px">Kategoriyalar</h3>
-            </div>
-            <ul class="list-unstyled mb-0">
-                {% for cat in categories %}
-                <li class="border-bottom">
-                    <a href="{% url 'categories' cat.slug %}"
-                        class="d-flex justify-content-between align-items-center px-3 py-2 text-decoration-none"
-                        style="font-size:14px; color:#374151" onmouseenter="this.style.background='#f9fafb'"
-                        onmouseleave="this.style.background=''">
-                        {{ cat.title }}
-                        <span class="text-muted" style="font-size:12px">
-                            {{ cat.article_category.count }}
-                        </span>
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-
-    </aside>
-
-</div>
+</section>
 
 {% endblock %}
