@@ -243,7 +243,7 @@
                     </div>
 
                     <div class="avatar-section-info">
-                        <h3>{{ form.instance.get_full_name|default:"Foydalanuvchi" }}</h3>
+                        <h3>{{ form.instance.full_name }}</h3>
                         <p>{{ form.instance.email }}</p>
 
                         <label class="avatar-file-label" for="{{ form.profile_image.id_for_label }}">
