@@ -229,7 +229,7 @@
                 <img src="{% if request.user.profile.profile_image %}{{ request.user.profile.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
                     alt="Avatar" class="profile-user-card__avatar">
 
-                <h2>{{ request.user.profile.full_name|default:"Foydalanuvchi" }}</h2>
+                <h2>{{ request.user.profile.full_name }}</h2>
                 <p class="profile-user-card__email">{{ request.user.email }}</p>
 
                 {% if request.user.profile.bio %}

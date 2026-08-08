@@ -294,7 +294,7 @@
                         <p class="card-excerpt">{{ article.description|truncatewords:20 }}</p>
 
                         <div class="card-footer">
-                            <span class="card-footer__author">✍️ {{ article.author.profile.full_name|default:"Foydalanuvchi" }}</span>
+                            <span class="card-footer__author">✍️ {{ article.author.profile.full_name }}</span>
                             <a href="{{ article.get_absolute_url }}" class="card-footer__read">
                                 O'qish
                             </a>

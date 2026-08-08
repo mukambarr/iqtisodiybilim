@@ -1,11 +1,11 @@
 from django.db import models
 
 RATE_CHOICES = [
-    (5, "⭐ 5 — A'lo"),
-    (4, "⭐ 4 — Yaxshi"),
-    (3, "⭐ 3 — O'rtacha"),
-    (2, "⭐ 2 — Yomon"),
-    (1, "⭐ 1 — Juda yomon"),
+    (5, "⭐ 5 - A'lo"),
+    (4, "⭐ 4 - Yaxshi"),
+    (3, "⭐ 3 - O'rtacha"),
+    (2, "⭐ 2 - Yomon"),
+    (1, "⭐ 1 - Juda yomon"),
 ]
 
 class Comment(models.Model):

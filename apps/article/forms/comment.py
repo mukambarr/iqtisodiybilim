@@ -12,15 +12,6 @@ class CommentForm(forms.ModelForm):
             "comment": "Izoh",
         }
 
-        error_messages = {
-            "rate": {
-                "required": "Baholashni tanlang",
-            },
-            "comment": {
-                "required": "Izoh qoldiring",
-            },
-        }
-
         widgets = {
             "rate": forms.Select(attrs={
                 "class": "cf-select"
