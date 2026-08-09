@@ -3,19 +3,16 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-dev_env = environ.Env()
-dev_env.read_env(BASE_DIR / '.envs/.env.dev')
+env = environ.Env()
+env.read_env(BASE_DIR / '.env')
 
-prod_env = environ.Env()
-prod_env.read_env(BASE_DIR / '.envs/.env.prod')
+SECRET_KEY = env("SECRET_KEY")
 
-SECRET_KEY = prod_env("SECRET_KEY")
+DEBUG = env.bool("DEBUG")
 
-DEBUG = prod_env.bool("DEBUG")
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
-ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
-
-CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS")
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
@@ -83,7 +80,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {'default': prod_env.db("DATABASE_URL")}
+DATABASES = {'default': env.db("DATABASE_URL")}
 
 LANGUAGE_CODE = 'en'
 
