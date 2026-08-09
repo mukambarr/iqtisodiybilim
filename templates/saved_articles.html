@@ -1,79 +1,292 @@
 {% extends "base.html" %}
 
-{% load static %}
-
 {% block title %}Saqlangan maqolalar - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/saved_articles.css' %}">
+<style>
+    .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 30px;
+    }
+
+    .page-head h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 3.4vw, 1.8rem);
+        margin-bottom: 6px;
+    }
+
+    .page-head p {
+        color: var(--text-dim);
+        font-size: 0.92rem;
+    }
+
+    .badge-count {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--green);
+        background: rgba(0, 255, 163, 0.1);
+        border: 1px solid rgba(0, 255, 163, 0.3);
+        border-radius: 999px;
+        padding: 7px 16px;
+        white-space: nowrap;
+    }
+
+    /* ---- Saqlangan maqola kartasi ---- */
+    .saved-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .saved-card {
+        display: flex;
+        gap: 22px;
+        padding: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .saved-card {
+            flex-direction: column;
+        }
+    }
+
+    .saved-thumb {
+        width: 180px;
+        aspect-ratio: 4/3;
+        border-radius: 14px;
+        overflow: hidden;
+        flex: none;
+    }
+
+    @media (max-width: 700px) {
+        .saved-thumb {
+            width: 100%;
+            aspect-ratio: 16/9;
+        }
+    }
+
+    .saved-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .saved-thumb-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(255, 46, 159, 0.1));
+    }
+
+    .saved-body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .saved-top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin-bottom: 10px;
+    }
+
+    .saved-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+    }
+
+    .saved-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.08rem;
+        line-height: 1.4;
+        color: var(--text);
+        text-decoration: none;
+        margin-bottom: 8px;
+        transition: color .2s ease;
+    }
+
+    .saved-title:hover {
+        color: var(--cyan);
+    }
+
+    .saved-desc {
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .saved-tags {
+        margin-bottom: 12px;
+    }
+
+    .saved-footer {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .saved-date {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--text-dim);
+        margin-left: auto;
+    }
+
+    @media (max-width: 480px) {
+        .saved-date {
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+
+    .btn-unsave {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: 1px solid var(--card-border);
+        color: var(--magenta);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color .2s ease, background .2s ease;
+    }
+
+    .btn-unsave:hover {
+        border-color: rgba(255, 46, 159, 0.4);
+        background: rgba(255, 46, 159, 0.08);
+    }
+
+    /* ---- Bo'sh holat ---- */
+    .empty-block {
+        text-align: center;
+        padding: 70px 24px;
+    }
+
+    .empty-block .empty-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin: 0 auto 20px;
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.25);
+    }
+
+    .empty-block h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+    }
+
+    .empty-block p {
+        color: var(--text-dim);
+        font-size: 0.92rem;
+        margin-bottom: 24px;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
 
-<div class="page-header">
-    <div>
-        <h1>Saqlangan maqolalar</h1>
-        <p>Keyinroq o'qish uchun saqlagan maqolalaringiz</p>
-    </div>
-    <span class="badge-count">{{ items_count }} ta maqola</span>
-</div>
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Saqlangan maqolalar</span>
+</nav>
 
-{% if items %}
-{% for item in items %}
-<div class="article-card">
+<section class="section">
 
-    <!-- Thumb -->
-    <div class="article-thumb">
-        {% if item.article.image %}
-        <img src="{{ item.article.image.url }}" alt="{{ item.article.title }}">
-        {% else %}
-        <div class="article-thumb-placeholder">📄</div>
-        {% endif %}
-    </div>
-
-    <!-- Body -->
-    <div class="article-body">
-
-        <div class="article-top-meta">
-            <span class="article-cat">{{ item.article.category }}</span>
-            <span class="dot">·</span>
-            <span class="article-meta-item">⏱ {{ reading_time }} daqiqa</span>
-            <span class="dot">·</span>
-            <span class="article-meta-item">👁 {{ item.article.views }}</span>
+    <div class="page-head">
+        <div>
+            <h1>Saqlangan maqolalar</h1>
+            <p>Keyinroq o'qish uchun saqlagan maqolalaringiz</p>
         </div>
-
-        <a class="article-title" href="{{ item.article.get_absolute_url }}">
-            {{ item.article.title }}
-        </a>
-
-        {% if item.article.description %}
-        <p class="article-desc">{{ item.article.description|truncatewords:25 }}</p>
-        {% endif %}
-
-        <div class="article-footer">
-            <a class="btn-read" href="{{ item.article.get_absolute_url }}">O'qish →</a>
-            <form method="post" action="{% url 'toggle_save_article' item.article.pk %}"
-                style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn-unsave">🗑 Olib tashlash</button>
-            </form>
-            <span class="saved-date">Saqlangan: {{ item.added_at|date:"d M Y" }}</span>
-        </div>
-
+        <span class="badge-count">{{ items_count }} ta maqola</span>
     </div>
-</div>
-{% endfor %}
 
-{% else %}
-<div class="empty-state">
-    <div class="empty-icon">🔖</div>
-    <h3>Hali hech narsa saqlanmagan</h3>
-    <p>Maqolalarni o'qiyotganda saqlash tugmasini bosing</p>
-    <a href="{% url 'articles' %}" class="btn btn-sm px-4 py-2 text-white"
-        style="background: var(--accent); border-radius: 8px;">
-        Maqolalarga o'tish
-    </a>
-</div>
-{% endif %}
+    {% if items %}
+    <div class="saved-list">
+        {% for item in items %}
+        <article class="card saved-card">
+
+            <div class="saved-thumb">
+                <img src="{{ item.article.image.url }}" alt="{{ item.article.title }}" loading="lazy">
+            </div>
+
+            <div class="saved-body">
+
+                <div class="saved-top-meta">
+                    <span class="category-badge">{{ item.article.category.title }}</span>
+                    <span class="saved-meta-item">⏱ {{ item.reading_time }} daqiqa</span>
+                    <span class="saved-meta-item">👁 {{ item.article.views }}</span>
+                    <span class="saved-meta-item">💬 {{ item.article.comment_count }}</span>
+                    {% if item.article.average_rate %}
+                    <span class="saved-meta-item">⭐ {{ item.article.average_rate }}</span>
+                    {% endif %}
+                </div>
+
+                <a class="saved-title" href="{{ item.article.get_absolute_url }}">
+                    {{ item.article.title }}
+                </a>
+
+                <p class="saved-desc">{{ item.article.description|truncatewords:25 }}</p>
+
+                <div class="saved-footer">
+                    <a class="btn btn--outline" href="{{ item.article.get_absolute_url }}">O'qish</a>
+                    <form method="post" action="{% url 'toggle_save_article' item.article.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-unsave">🗑 Olib tashlash</button>
+                    </form>
+                    <span class="saved-date">Saqlangan: {{ item.created_at|date:"d M Y" }}</span>
+                </div>
+
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="card empty-block">
+        <div class="empty-icon" aria-hidden="true">🔖</div>
+        <h3>Hali hech qanday maqola saqlanmagan</h3>
+        <p>Maqolalarni o'qiyotganda saqlash tugmasini bosing - ular shu yerda to'planadi</p>
+        <a href="{% url 'articles' %}" class="btn btn--glow">Maqolalarga o'tish</a>
+    </div>
+    {% endif %}
+
+</section>
 
 {% endblock %}

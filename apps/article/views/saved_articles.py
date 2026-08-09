@@ -29,12 +29,19 @@ class ToggleSaveArticleView(View):
 
 
 class SavedArticlesView(View):
+    def _get_reading_time_by_description_len(self, article):
+        words = len(article.description.split()) if article.description else 0
+        return max(1, round(words / 200))
+
     def get(self, request):
         items = list(
             SavedBasketItem.objects.filter(saved_basket__user=request.user)
             .select_related('article', 'article__author', 'article__category')
             .order_by('-created_at')
         )
+
+        for item in items:
+            item.reading_time = self._get_reading_time_by_description_len(item.article)
 
         items_count = len(items)
 
