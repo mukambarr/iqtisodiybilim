@@ -5,7 +5,7 @@ from ..views.categories import CategoryView
 
 urlpatterns = [
     path(
-        'categories/<slug:category_slug>/',
+        'articles/categories/<slug:category_slug>/',
         CategoryView.as_view(),
         name='categories'),
 ]

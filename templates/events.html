@@ -134,11 +134,7 @@
         <article class="card card--hoverable card--glow-cyan event-card">
 
             <a href="{{ event.get_absolute_url }}">
-                {% if event.image %}
                 <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
-                {% else %}
-                <div class="image-placeholder">Rasm mavjud emas</div>
-                {% endif %}
             </a>
 
             <div class="event-card__body">
@@ -155,9 +151,7 @@
                     <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
                 </h2>
 
-                {% if event.description %}
                 <p class="event-card__excerpt">{{ event.description|truncatewords:20 }}</p>
-                {% endif %}
 
                 <a href="{{ event.get_absolute_url }}" class="event-card__link">
                     Batafsil

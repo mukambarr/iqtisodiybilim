@@ -458,32 +458,24 @@
             <article class="card card--hoverable card--glow-cyan article-card">
 
                 <a href="{{ article.get_absolute_url }}">
-                    {% if article.image %}
                     <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
-                    {% else %}
-                    <div class="image-placeholder"></div>
-                    {% endif %}
                 </a>
 
                 <div class="card-body">
-                    {% if article.category %}
                     <span class="category-badge">{{ article.category.title }}</span>
-                    {% endif %}
 
                     <h3 class="card-title">
                         <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                     </h3>
 
-                    {% if article.description %}
                     <p class="card-excerpt">{{ article.description|truncatechars:110 }}</p>
-                    {% endif %}
 
                     <!-- Boyitilgan meta ma'lumotlar qismi -->
                     <div class="card-meta" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                         <span>✍️ {{ article.author.profile.full_name }}</span>
                         <span class="dot">•</span>
 
-                        <span>👁 {{ article.views|default:0 }}</span>
+                        <span>👁 {{ article.views }}</span>
                         <span class="dot">•</span>
 
                         <!-- Reyting tizimi -->
@@ -529,11 +521,7 @@
             <article class="card card--hoverable card--glow-cyan article-card">
 
                 <a href="{{ event.get_absolute_url }}">
-                    {% if event.image %}
                     <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
-                    {% else %}
-                    <div class="image-placeholder"></div>
-                    {% endif %}
                 </a>
 
                 <div class="card-body">
@@ -542,9 +530,7 @@
                         <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
                     </h3>
 
-                    {% if event.description %}
                     <p class="card-excerpt">{{ event.description|truncatechars:110 }}</p>
-                    {% endif %}
 
                     <div class="card-meta">
                         <span>📅 {{ event.created_at|date:"d.m.Y" }}</span>
@@ -577,16 +563,12 @@
         {% for article in popular %}
         <article class="card card--hoverable card--glow-cyan popular-card">
 
-            {% if article.image %}
             <a href="{{ article.get_absolute_url }}">
                 <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
             </a>
-            {% endif %}
 
             <div>
-                {% if article.category %}
                 <span class="category-badge">{{ article.category.title }}</span>
-                {% endif %}
 
                 <h3>
                     <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
@@ -595,7 +577,7 @@
                 <!-- Boyitilgan meta ma'lumotlar qismi -->
                 <div class="popular-meta" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                     <!-- Ko'rishlar soni -->
-                    <span>👁 {{ article.views|default:0 }}</span>
+                    <span>👁 {{ article.views }}</span>
                     <span class="dot" style="opacity: 0.5;">•</span>
 
                     <!-- Reyting tizimi -->
@@ -669,21 +651,17 @@
 
                 <a href="{{ article.get_absolute_url }}"
                     class="mini-card__thumb {% if not article.image %}image-placeholder{% endif %}">
-                    {% if article.image %}
                     <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
-                    {% endif %}
                 </a>
 
                 <div class="mini-card__body">
                     <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                     <div class="mini-card__meta">
-                        {% if article.category %}
                         <span>{{ article.category.title }}</span>
                         <span class="dot">•</span>
-                        {% endif %}
 
                         <!-- Ko'rishlar soni -->
-                        <span>👁 {{ article.views|default:0 }}</span>
+                        <span>👁 {{ article.views }}</span>
                         <span class="dot">•</span>
 
                         <!-- Reyting (Modeldagi average_rate va rate_count orqali) -->

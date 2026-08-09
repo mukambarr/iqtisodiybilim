@@ -264,17 +264,13 @@
                 <article class="card card--hoverable card--glow-cyan article-card">
 
                     <a href="{{ article.get_absolute_url }}">
-                        {% if article.image %}
                         <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
-                        {% else %}
-                        <div class="image-placeholder"></div>
-                        {% endif %}
                     </a>
 
                     <div class="card-body">
 
                         <div class="card-meta">
-                            <span>👁 {{ article.views|default:0 }}</span>
+                            <span>👁 {{ article.views }}</span>
                             <span class="dot">•</span>
                             <span>💬 {{ article.comment_count }}</span>
                             {% if article.average_rate > 0 %}
@@ -318,15 +314,13 @@
                 {% for article in popular_articles %}
                 <div class="card card--hoverable card--glow-magenta mini-card">
                     <a href="{{ article.get_absolute_url }}"
-                        class="mini-card__thumb {% if not article.image %}image-placeholder{% endif %}">
-                        {% if article.image %}
+                        class="mini-card__thumb">
                         <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
-                        {% endif %}
                     </a>
                     <div class="mini-card__body">
                         <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
                         <div class="mini-card__meta">
-                            <span>👁 {{ article.views|default:0 }}</span>
+                            <span>👁 {{ article.views }}</span>
                             <span class="dot">•</span>
 
                             {% if article.average_rate > 0 %}

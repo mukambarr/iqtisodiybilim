@@ -133,11 +133,7 @@
     <article class="event-detail">
 
         <figure class="event-detail__figure">
-            {% if event.image %}
             <img src="{{ event.image.url }}" alt="{{ event.title }}">
-            {% else %}
-            <div class="event-detail__placeholder">Rasm mavjud emas</div>
-            {% endif %}
         </figure>
 
         <span class="event-detail__date">
@@ -151,11 +147,7 @@
         <h1>{{ event.title }}</h1>
 
         <div class="event-detail__body">
-            {% if event.description %}
             {{ event.description|linebreaks }}
-            {% else %}
-            <p class="event-detail__empty">Tavsif mavjud emas</p>
-            {% endif %}
         </div>
 
         <footer class="event-detail__footer">

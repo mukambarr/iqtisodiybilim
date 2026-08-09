@@ -10,6 +10,6 @@ from ..views.others import (
 urlpatterns = [
     path('about/', AboutView.as_view(), name='about'),
     path('', HomeView.as_view(), name='home'),
-    path('delete-comment/<int:comment_id>/',
+    path('articles/comments/delete-comment/<int:comment_id>/',
          DeleteCommentView.as_view(), name='delete_comment'),
 ]
