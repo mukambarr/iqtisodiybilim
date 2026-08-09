@@ -16,5 +16,5 @@ from ..views.logout import (
 urlpatterns = [
     path('accounts/register/', RegisterView.as_view(), name='register'),
     path('accounts/login/', LoginView.as_view(), name='login'),
-    path('my-account/settings/logout/', CustomLogoutView.as_view(), name='logout'),
+    path('my-profile/settings/logout/', CustomLogoutView.as_view(), name='logout'),
 ]
