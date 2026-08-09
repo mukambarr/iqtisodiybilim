@@ -8,8 +8,7 @@ from ..views.others import (
 
 
 urlpatterns = [
-    path('about/', AboutView.as_view(), name='about'),
     path('', HomeView.as_view(), name='home'),
-    path('articles/comments/delete-comment/<int:comment_id>/',
-         DeleteCommentView.as_view(), name='delete_comment'),
+    path('about/', AboutView.as_view(), name='about'),
+    path('articles/comments/delete-comment/<int:comment_id>/', DeleteCommentView.as_view(), name='delete_comment'),
 ]
