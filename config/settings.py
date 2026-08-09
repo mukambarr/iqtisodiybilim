@@ -9,19 +9,19 @@ dev_env.read_env(BASE_DIR / '.envs/.env.dev')
 prod_env = environ.Env()
 prod_env.read_env(BASE_DIR / '.envs/.env.prod')
 
-SECRET_KEY = dev_env("SECRET_KEY")
+SECRET_KEY = prod_env("SECRET_KEY")
 
-DEBUG = dev_env.bool("DEBUG")
+DEBUG = prod_env.bool("DEBUG")
 
-ALLOWED_HOSTS = dev_env.list("ALLOWED_HOSTS")
+ALLOWED_HOSTS = prod_env.list("ALLOWED_HOSTS")
 
-CSRF_TRUSTED_ORIGINS = dev_env.list("CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = prod_env.list("CSRF_TRUSTED_ORIGINS")
 
-# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# SECURE_SSL_REDIRECT = not DEBUG
-# SESSION_COOKIE_SECURE = not DEBUG
-# CSRF_COOKIE_SECURE = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
@@ -58,7 +58,7 @@ DEFAULT_MIDDLEWARES = [
 ]
 
 CUSTOM_MIDDLEWARES = [
-    # 'config.custom_middlewares.HostBasedRoutingMiddleware',
+    'config.custom_middlewares.HostBasedRoutingMiddleware',
 ]
 
 MIDDLEWARE = DEFAULT_MIDDLEWARES + CUSTOM_MIDDLEWARES
@@ -83,7 +83,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {'default': dev_env.db("DATABASE_URL")}
+DATABASES = {'default': prod_env.db("DATABASE_URL")}
 
 LANGUAGE_CODE = 'en'
 
@@ -93,16 +93,12 @@ USE_I18N = True
 
 USE_TZ = True
 
-# STATIC_URL = "https://static.iqtisodiybilim.uz/"
-
-STATIC_URL = "/static/"
+STATIC_URL = "https://static.iqtisodiybilim.uz/"
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-# MEDIA_URL = "https://media.iqtisodiybilim.uz/"
-
-MEDIA_URL = "/media/"
+MEDIA_URL = "https://media.iqtisodiybilim.uz/"
 
 MEDIA_ROOT = BASE_DIR / 'media'

@@ -1,5 +1,4 @@
 from django.contrib.auth.apps import AuthConfig
 
-
 class CustomAuthConfig(AuthConfig):
     verbose_name = "Autentifikatsiya va avtorizatsiya"
