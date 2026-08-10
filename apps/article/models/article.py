@@ -4,14 +4,14 @@ from django.urls import reverse
 
 
 class Article(models.Model):
-    title = models.CharField(max_length=200, unique=True)
-    slug = models.SlugField(max_length=200)
+    title = models.CharField(max_length=200, unique=True, db_index=True)
+    slug = models.SlugField(max_length=200, db_index=True)
     image = models.ImageField(upload_to='articles/')
     description = models.TextField()
-    author = models.ForeignKey('user.CustomUser', on_delete=models.CASCADE, related_name='article_author')
-    category = models.ForeignKey('category.Category', on_delete=models.CASCADE, related_name='article_category')
-    tags = models.ManyToManyField('category.Tag', blank=True, related_name='article_tags')
-    views = models.PositiveIntegerField(default=0)
+    author = models.ForeignKey('user.CustomUser', on_delete=models.CASCADE, related_name='article_author', db_index=True)
+    category = models.ForeignKey('category.Category', on_delete=models.CASCADE, related_name='article_category', db_index=True)
+    tags = models.ManyToManyField('category.Tag', blank=True, related_name='article_tags', db_index=True)
+    views = models.PositiveIntegerField(default=0, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

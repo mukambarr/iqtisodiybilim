@@ -3,8 +3,8 @@ from django.urls import reverse
 
 
 class Event(models.Model):
-    title = models.CharField(max_length=200, unique=True)
-    slug = models.SlugField(max_length=200)
+    title = models.CharField(max_length=200, unique=True, db_index=True)
+    slug = models.SlugField(max_length=200, db_index=True)
     description = models.TextField()
     image = models.ImageField(upload_to='events/')
     created_at = models.DateTimeField(auto_now_add=True)

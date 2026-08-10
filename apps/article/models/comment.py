@@ -9,9 +9,9 @@ RATE_CHOICES = [
 ]
 
 class Comment(models.Model):
-    article = models.ForeignKey("article.Article", on_delete=models.CASCADE, related_name='comment_article')
-    user = models.ForeignKey('user.CustomUser', on_delete=models.SET_NULL, null=True, related_name='comment_user')
-    rate = models.IntegerField(choices=RATE_CHOICES)
+    article = models.ForeignKey("article.Article", on_delete=models.CASCADE, related_name='comment_article', db_index=True)
+    user = models.ForeignKey('user.CustomUser', on_delete=models.SET_NULL, null=True, related_name='comment_user', db_index=True)
+    rate = models.IntegerField(choices=RATE_CHOICES, db_index=True)
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 

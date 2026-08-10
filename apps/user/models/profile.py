@@ -2,9 +2,9 @@ from django.db import models
 
 
 class Profile(models.Model):
-    user = models.OneToOneField("user.CustomUser", on_delete=models.CASCADE, related_name='profile')
-    first_name = models.CharField(max_length=100, null=True, blank=True)
-    last_name = models.CharField(max_length=100, null=True, blank=True)
+    user = models.OneToOneField("user.CustomUser", on_delete=models.CASCADE, related_name='profile', db_index=True)
+    first_name = models.CharField(max_length=100, null=True, blank=True, db_index=True)
+    last_name = models.CharField(max_length=100, null=True, blank=True, db_index=True)
     profile_image = models.ImageField(upload_to='profile_images', null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
 

@@ -37,6 +37,7 @@ class SavedArticlesView(View):
         items = list(
             SavedBasketItem.objects.filter(saved_basket__user=request.user)
             .select_related('article', 'article__author', 'article__category')
+            .prefetch_related('article__tags')
             .order_by('-created_at')
         )
 

@@ -24,7 +24,7 @@ class ArticleDetailView(View):
     def _get_related_articles(self, article):
         return Article.objects.filter(
             category=article.category,
-        ).exclude(id=article.id).select_related('author', "author__profile")[:5]
+        ).exclude(id=article.id).prefetch_related('tags').select_related('author', "author__profile")[:5]
 
     def _get_reading_time_by_description_len(self, article):
         words = len(article.description.split())

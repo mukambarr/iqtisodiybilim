@@ -9,7 +9,7 @@ class CustomUser(AbstractUser):
     first_name = None
     last_name = None
 
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, db_index=True)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -20,8 +20,8 @@ class CustomUser(AbstractUser):
 
     password = models.CharField(max_length=128)
 
-    groups = models.ManyToManyField("user.CustomGroup", blank=True, related_name="user_set", related_query_name="user")
-    user_permissions = models.ManyToManyField(Permission, blank=True, related_name="user_set", related_query_name="user")
+    groups = models.ManyToManyField("user.CustomGroup", blank=True, related_name="user_set", related_query_name="user", db_index=True)
+    user_permissions = models.ManyToManyField(Permission, blank=True, related_name="user_set", related_query_name="user", db_index=True)
 
     objects = CustomUserManager()
 
