@@ -12,19 +12,19 @@ DEBUG = env.bool("DEBUG")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
-CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS")
+# CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS")
 
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-SECURE_SSL_REDIRECT = not DEBUG
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+# SECURE_SSL_REDIRECT = not DEBUG
+# SESSION_COOKIE_SECURE = not DEBUG
+# CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
 DEFAULT_APPS = [
     'django.contrib.admin',
-    'config.apps.CustomAuthConfig',
+    'config.apps.CustomAuthConfig', # custom auth config
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
@@ -55,24 +55,27 @@ DEFAULT_MIDDLEWARES = [
 ]
 
 CUSTOM_MIDDLEWARES = [
-    'config.custom_middlewares.HostBasedRoutingMiddleware',
+    # 'config.custom_middlewares.HostBasedRoutingMiddleware',
 ]
 
 MIDDLEWARE = DEFAULT_MIDDLEWARES + CUSTOM_MIDDLEWARES
 
 ROOT_URLCONF = 'config.urls'
 
+TEMPLATES_DIR = BASE_DIR / "templates"
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / "templates"],
+        'DIRS': [TEMPLATES_DIR],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'config.global_context.custom_global_context',
+
+                'config.global_context.custom_global_context', # custom
             ],
         },
     },
@@ -90,12 +93,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = "https://static.iqtisodiybilim.uz/"
+# STATIC_URL = "https://static.iqtisodiybilim.uz/"
+
+STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-MEDIA_URL = "https://media.iqtisodiybilim.uz/"
+# MEDIA_URL = "https://media.iqtisodiybilim.uz/"
+
+MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / 'media'
