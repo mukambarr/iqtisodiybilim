@@ -8,9 +8,7 @@ env.read_env(BASE_DIR / '.env')
 
 SECRET_KEY = env("SECRET_KEY")
 
-# DEBUG = env.bool("DEBUG")
-
-DEBUG = False
+DEBUG = env.bool("DEBUG")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 

@@ -224,4 +224,10 @@ media/
 .envs/
 .venv/
 
+#### dev
+
 .prod
+assets
+nginx
+service
+socket
