@@ -9,8 +9,8 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 30px;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-lg);
     }
 
     .page-head h1 {
@@ -43,16 +43,16 @@
     .saved-list {
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: var(--space-sm);
     }
 
     .saved-card {
         display: flex;
-        gap: 22px;
-        padding: 20px;
+        gap: var(--space-lg);
+        padding: var(--space-md);
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
         .saved-card {
             flex-direction: column;
         }
@@ -66,7 +66,7 @@
         flex: none;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
         .saved-thumb {
             width: 100%;
             aspect-ratio: 16/9;
@@ -80,16 +80,6 @@
         display: block;
     }
 
-    .saved-thumb-placeholder {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(255, 46, 159, 0.1));
-    }
-
     .saved-body {
         flex: 1;
         min-width: 0;
@@ -101,7 +91,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px 12px;
+        gap: 8px var(--space-xs);
         margin-bottom: 10px;
     }
 
@@ -112,6 +102,10 @@
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.78rem;
         color: var(--text-dim);
+    }
+
+    .saved-meta-item.rate {
+        color: var(--amber);
     }
 
     .saved-title {
@@ -133,11 +127,7 @@
         color: var(--text-dim);
         font-size: 0.88rem;
         line-height: 1.6;
-        margin-bottom: 12px;
-    }
-
-    .saved-tags {
-        margin-bottom: 12px;
+        margin-bottom: var(--space-sm);
     }
 
     .saved-footer {
@@ -145,8 +135,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 14px;
-        padding-top: 14px;
+        gap: var(--space-sm);
+        padding-top: var(--space-xs);
         border-top: 1px solid var(--card-border);
     }
 
@@ -188,7 +178,7 @@
     /* ---- Bo'sh holat ---- */
     .empty-block {
         text-align: center;
-        padding: 70px 24px;
+        padding: var(--space-2xl) var(--space-md);
     }
 
     .empty-block .empty-icon {
@@ -199,7 +189,7 @@
         align-items: center;
         justify-content: center;
         font-size: 1.6rem;
-        margin: 0 auto 20px;
+        margin: 0 auto var(--space-sm);
         background: rgba(0, 229, 255, 0.1);
         border: 1px solid rgba(0, 229, 255, 0.25);
     }
@@ -214,7 +204,7 @@
     .empty-block p {
         color: var(--text-dim);
         font-size: 0.92rem;
-        margin-bottom: 24px;
+        margin-bottom: var(--space-md);
     }
 </style>
 {% endblock %}
@@ -229,18 +219,19 @@
 
 <section class="section">
 
-    <div class="page-head">
+    <div class="page-head fade-up" style="animation-delay:.05s">
         <div>
             <h1>Saqlangan maqolalar</h1>
             <p>Keyinroq o'qish uchun saqlagan maqolalaringiz</p>
         </div>
-        <span class="badge-count">{{ items_count }} ta maqola</span>
+        <span class="badge-count mono"><span class="counter" data-target="{{ items_count }}">0</span> ta
+            maqola</span>
     </div>
 
     {% if items %}
     <div class="saved-list">
         {% for item in items %}
-        <article class="card saved-card">
+        <article class="card saved-card reveal">
 
             <div class="saved-thumb">
                 <img src="{{ item.article.image.url }}" alt="{{ item.article.title }}" loading="lazy">
@@ -254,7 +245,7 @@
                     <span class="saved-meta-item">👁 {{ item.article.views }}</span>
                     <span class="saved-meta-item">💬 {{ item.article.comment_count }}</span>
                     {% if item.article.average_rate %}
-                    <span class="saved-meta-item">⭐ {{ item.article.average_rate }}</span>
+                    <span class="saved-meta-item rate">⭐ {{ item.article.average_rate }}</span>
                     {% endif %}
                 </div>
 
@@ -279,7 +270,7 @@
     </div>
 
     {% else %}
-    <div class="card empty-block">
+    <div class="card empty-block fade-up" style="animation-delay:.1s">
         <div class="empty-icon" aria-hidden="true">🔖</div>
         <h3>Hali hech qanday maqola saqlanmagan</h3>
         <p>Maqolalarni o'qiyotganda saqlash tugmasini bosing - ular shu yerda to'planadi</p>

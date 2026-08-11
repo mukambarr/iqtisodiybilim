@@ -28,7 +28,7 @@ AUTH_USER_MODEL = 'user.CustomUser'
 
 LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = 'home'
-LOGIN_REDIRECT_URL = 'my-profile'
+LOGIN_REDIRECT_URL = 'my_profile'
 
 DEFAULT_APPS = [
     'django.contrib.admin',
