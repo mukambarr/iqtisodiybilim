@@ -9,11 +9,15 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 76px 16px 90px;
+        padding: var(--hero-py) var(--space-sm) var(--space-2xl);
+    }
+
+    .error-icon {
+        margin-bottom: var(--space-md);
     }
 
     .error-section .eyebrow {
-        margin-bottom: 30px;
+        margin-bottom: var(--space-lg);
     }
 
     .error-code {
@@ -23,18 +27,45 @@
         line-height: 1;
         letter-spacing: -0.02em;
         background: linear-gradient(135deg, var(--magenta), var(--cyan));
+        background-size: 200% auto;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         margin-bottom: 8px;
         user-select: none;
+        filter: drop-shadow(0 0 26px rgba(255, 46, 159, 0.25));
+        animation: codeFloat 5s ease-in-out infinite, codeShine 6s linear infinite;
+    }
+
+    @keyframes codeFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes codeShine {
+        to {
+            background-position: 200% center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .error-code {
+            animation: none;
+        }
     }
 
     .error-title {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
         font-size: clamp(1.3rem, 3.6vw, 1.9rem);
-        margin-bottom: 16px;
+        margin-bottom: var(--space-sm);
     }
 
     .error-desc {
@@ -42,15 +73,15 @@
         color: var(--text-dim);
         font-size: 0.98rem;
         line-height: 1.75;
-        margin-bottom: 40px;
+        margin-bottom: var(--space-xl);
     }
 
     .error-actions {
         display: flex;
         justify-content: center;
-        gap: 14px;
+        gap: var(--space-sm);
         flex-wrap: wrap;
-        margin-bottom: 56px;
+        margin-bottom: var(--space-2xl);
     }
 
     .error-actions .btn {
@@ -69,14 +100,14 @@
         letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--text-dim);
-        margin-bottom: 16px;
+        margin-bottom: var(--space-sm);
     }
 
     .error-links ul {
         list-style: none;
         display: flex;
         justify-content: center;
-        gap: 10px;
+        gap: var(--space-xs);
         flex-wrap: wrap;
     }
 
@@ -110,22 +141,30 @@
 
 <section class="error-section" role="alert" aria-labelledby="error-heading">
 
-    <span class="eyebrow eyebrow--magenta mono">Xatolik kodi 404</span>
+    <span class="icon-badge icon-badge--magenta error-icon fade-up" style="animation-delay:.05s" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M9 9l4 4M13 9l-4 4" />
+        </svg>
+    </span>
 
-    <p class="error-code" aria-hidden="true">404</p>
+    <span class="eyebrow eyebrow--magenta mono fade-up" style="animation-delay:.12s">Xatolik kodi 404</span>
 
-    <h1 id="error-heading" class="error-title">Siz izlagan sahifa topilmadi</h1>
+    <p class="error-code fade-up" style="animation-delay:.2s" aria-hidden="true">404</p>
 
-    <p class="error-desc">
+    <h1 id="error-heading" class="error-title fade-up" style="animation-delay:.3s">Siz izlagan sahifa topilmadi</h1>
+
+    <p class="error-desc fade-up" style="animation-delay:.38s">
         Ushbu sahifa mavjud emas yoki ko'chirilgan
     </p>
 
-    <nav class="error-actions" aria-label="Xato sahifasidan chiqish yo'llari">
+    <nav class="error-actions fade-up" style="animation-delay:.46s" aria-label="Xato sahifasidan chiqish yo'llari">
         <a href="{% url 'home' %}" class="btn btn--glow">Uyga qaytish</a>
         <a href="{% url 'articles' %}" class="btn btn--outline">Maqolalarni ko'rish</a>
     </nav>
 
-    <div class="error-links">
+    <div class="error-links fade-up" style="animation-delay:.54s">
         <p>Tez-tez qidiriladigan bo'limlar</p>
         <ul>
             <li><a href="{% url 'about' %}" class="card card--hoverable card--glow-green">Haqimizda</a></li>

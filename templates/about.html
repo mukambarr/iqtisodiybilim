@@ -7,15 +7,21 @@
     .about-story {
         display: grid;
         grid-template-columns: 1.4fr 1fr;
-        gap: 40px;
+        gap: var(--space-xl);
         align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .about-story {
+            grid-template-columns: 1fr;
+        }
     }
 
     .about-story__text p {
         font-size: 0.98rem;
         line-height: 1.85;
         color: var(--text-dim);
-        margin-bottom: 18px;
+        margin-bottom: var(--space-sm);
     }
 
     .about-story__text strong {
@@ -30,11 +36,11 @@
     .stat-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        gap: var(--space-xs);
     }
 
     .stat-card {
-        padding: 20px 16px;
+        padding: var(--space-md) var(--space-sm);
         text-align: center;
     }
 
@@ -49,14 +55,14 @@
     }
 
     .mission-card {
-        padding: 26px 22px;
+        padding: var(--space-lg) var(--space-md);
     }
 
     .mission-card h3 {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
         font-size: 1.02rem;
-        margin: 16px 0 8px;
+        margin: var(--space-sm) 0 8px;
     }
 
     .mission-card p {
@@ -67,9 +73,13 @@
 
     .value-row {
         display: flex;
-        gap: 18px;
-        padding: 20px 0;
+        gap: var(--space-sm);
+        padding: var(--space-md) 0;
         border-top: 1px solid var(--card-border);
+    }
+
+    .value-row:first-of-type {
+        border-top: none;
     }
 
     .value-row:last-child {
@@ -81,7 +91,7 @@
         font-family: 'JetBrains Mono', monospace;
         font-weight: 700;
         font-size: 0.85rem;
-        color: var(--text-dim);
+        color: var(--cyan);
         padding-top: 3px;
     }
 
@@ -98,12 +108,6 @@
         color: var(--text-dim);
         max-width: 620px;
     }
-
-    @media (max-width: 860px) {
-        .about-story {
-            grid-template-columns: 1fr;
-        }
-    }
 </style>
 {% endblock %}
 
@@ -118,9 +122,12 @@
 <!-- ===== HERO ===== -->
 
 <header class="page-hero">
-    <span class="eyebrow eyebrow--green">Biz haqimizda</span>
-    <h1>Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz</h1>
-    <p>Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish
+    <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Biz haqimizda</span>
+    <h1 class="fade-up" style="animation-delay:.15s">Iqtisodiy bilimlarni <span class="highlight">har kim
+            uchun</span> sodda qilib yetkazamiz</h1>
+    <p class="fade-up" style="animation-delay:.25s">
+        Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib
+        yetkazish
     </p>
 </header>
 
@@ -153,20 +160,21 @@
         </div>
 
         <dl class="stat-grid">
-            <div class="card stat-card">
-                <dt><strong class="stat-number">2026</strong></dt>
+            <div class="card stat-card reveal">
+                <dt><strong class="stat-number counter" data-target="2026">0</strong></dt>
                 <dd><span>Tashkil etilgan</span></dd>
             </div>
-            <div class="card stat-card">
-                <dt><strong class="stat-number">10+</strong></dt>
+            <div class="card stat-card reveal">
+                <dt><strong class="stat-number counter" data-target="10" data-suffix="+">0</strong></dt>
                 <dd><span>Maqolalar</span></dd>
             </div>
-            <div class="card stat-card">
-                <dt><strong class="stat-number">1K+</strong></dt>
+            <div class="card stat-card reveal">
+                <dt><strong class="stat-number counter" data-target="1000" data-suffix="+" data-compact="true">0
+                    </strong></dt>
                 <dd><span>O'quvchilar</span></dd>
             </div>
-            <div class="card stat-card">
-                <dt><strong class="stat-number">90%</strong></dt>
+            <div class="card stat-card reveal">
+                <dt><strong class="stat-number counter" data-target="90" data-suffix="%">0</strong></dt>
                 <dd><span>Foydali deb topilgan</span></dd>
             </div>
         </dl>
@@ -187,7 +195,7 @@
 
     <div class="grid grid--3">
 
-        <article class="card card--hoverable card--glow-green mission-card">
+        <article class="card card--hoverable card--glow-green mission-card reveal">
             <span class="icon-badge icon-badge--green" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -198,7 +206,7 @@
             <p>Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz</p>
         </article>
 
-        <article class="card card--hoverable card--glow-cyan mission-card">
+        <article class="card card--hoverable card--glow-cyan mission-card reveal">
             <span class="icon-badge icon-badge--cyan" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="9" />
@@ -210,7 +218,7 @@
             <p>O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz</p>
         </article>
 
-        <article class="card card--hoverable card--glow-magenta mission-card">
+        <article class="card card--hoverable card--glow-magenta mission-card reveal">
             <span class="icon-badge icon-badge--magenta" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -238,9 +246,10 @@
         </div>
     </div>
 
-    <div class="card" style="padding:8px 28px;">
+    <div class="card reveal" style="padding:8px var(--space-lg);">
 
         <div class="value-row">
+            <span class="value-row__num">01</span>
             <div>
                 <h3>Faktlarga asoslangan kontent</h3>
                 <p>Har bir maqola tekshirilgan manba va real ma'lumotlar asosida tayyorlanadi</p>
@@ -248,6 +257,7 @@
         </div>
 
         <div class="value-row">
+            <span class="value-row__num">02</span>
             <div>
                 <h3>Doimiy o'sish</h3>
                 <p>Platforma va kontent sifatini o'quvchilar fikri asosida muntazam yaxshilab boramiz</p>
@@ -255,6 +265,7 @@
         </div>
 
         <div class="value-row">
+            <span class="value-row__num">03</span>
             <div>
                 <h3>Ochiqlik</h3>
                 <p>Har kim, har qanday darajada bilim olishi mumkin bo'lgan ochiq muhit yaratamiz</p>
