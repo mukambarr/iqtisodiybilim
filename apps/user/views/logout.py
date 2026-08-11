@@ -1,11 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth.views import LogoutView
-from django.urls import reverse_lazy
 
 
 class CustomLogoutView(LogoutView):
-    next_page = reverse_lazy("home")
-
     def dispatch(self, request, *args, **kwargs):
         messages.success(request, "Profilingizdan chiqdingiz")
         return super().dispatch(request, *args, **kwargs)

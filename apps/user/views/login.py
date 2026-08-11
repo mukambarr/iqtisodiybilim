@@ -2,6 +2,8 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
+from django.conf import settings
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic.edit import FormView
 from ..forms.login import LoginForm
 
@@ -9,12 +11,25 @@ from ..forms.login import LoginForm
 class LoginView(FormView):
     template_name = "login.html"
     form_class = LoginForm
-    success_url = reverse_lazy("my_profile")
+
+    def get_success_url(self):
+        next_url = self.request.GET.get('next')
+        
+        if next_url:
+            is_safe = url_has_allowed_host_and_scheme(
+                url=next_url,
+                allowed_hosts={self.request.get_host()},
+                require_https=self.request.is_secure(),
+            )
+            if is_safe:
+                return next_url
+        
+        return reverse_lazy(settings.LOGIN_REDIRECT_URL)
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             messages.info(request, "Profilingizga xush kelibsiz")
-            return redirect(self.success_url)
+            return redirect(self.get_success_url())
 
         return super().dispatch(request, *args, **kwargs)
 

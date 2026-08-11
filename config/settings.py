@@ -16,11 +16,19 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
 # SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
+# SESSION_COOKIE_AGE = 604800
+
 # SECURE_SSL_REDIRECT = not DEBUG
 # SESSION_COOKIE_SECURE = not DEBUG
 # CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
+
+# Auth urls
+
+LOGIN_URL = 'login'
+LOGOUT_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = 'my-profile'
 
 DEFAULT_APPS = [
     'django.contrib.admin',
