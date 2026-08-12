@@ -996,7 +996,7 @@
                 {% if user.is_authenticated %}
                 <div class="card comment-form-box">
                     <h4>Izoh qoldiring</h4>
-                    <form method="POST">
+                    <form method="POST" action="{% url 'comment_create' article_slug=article.slug %}">
                         {% csrf_token %}
 
                         <label class="cf-label" for="{{ form.rate.id_for_label }}">
