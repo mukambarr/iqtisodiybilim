@@ -9,11 +9,11 @@
     .profile-layout {
         display: grid;
         grid-template-columns: 280px 1fr;
-        gap: 28px;
+        gap: var(--space-lg);
         align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
         .profile-layout {
             grid-template-columns: 1fr;
         }
@@ -21,9 +21,9 @@
 
     /* ---- Foydalanuvchi kartasi ---- */
     .profile-user-card {
-        padding: 30px 24px;
+        padding: var(--space-lg) var(--space-md);
         text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: var(--space-sm);
     }
 
     .profile-user-card__avatar {
@@ -33,7 +33,7 @@
         object-fit: cover;
         border: 2px solid rgba(0, 229, 255, 0.4);
         box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
-        margin: 0 auto 16px;
+        margin: 0 auto var(--space-sm);
         display: block;
     }
 
@@ -53,8 +53,8 @@
         color: var(--text-dim);
         font-size: 0.85rem;
         line-height: 1.6;
-        margin-top: 14px;
-        padding-top: 14px;
+        margin-top: var(--space-xs);
+        padding-top: var(--space-xs);
         border-top: 1px solid var(--card-border);
     }
 
@@ -114,7 +114,7 @@
 
     /* ---- Asosiy qism ---- */
     .profile-head {
-        margin-bottom: 28px;
+        margin-bottom: var(--space-lg);
     }
 
     .profile-head h1 {
@@ -133,12 +133,12 @@
     .info-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin-bottom: 28px;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-lg);
     }
 
     .info-card {
-        padding: 16px 18px;
+        padding: var(--space-sm) var(--space-md);
     }
 
     .info-card--wide {
@@ -172,7 +172,7 @@
         line-height: 1.6;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
         .info-grid {
             grid-template-columns: repeat(2, 1fr);
         }
@@ -186,17 +186,17 @@
     .profile-stats {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        gap: var(--space-xs);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
         .profile-stats {
             grid-template-columns: 1fr;
         }
     }
 
     .profile-stat-card {
-        padding: 24px 18px;
+        padding: var(--space-md) var(--space-sm);
         text-align: center;
     }
 
@@ -225,7 +225,7 @@
 
         <!-- ===== SIDEBAR ===== -->
         <aside>
-            <div class="card profile-user-card">
+            <div class="card profile-user-card reveal">
                 <img src="{% if request.user.profile.profile_image %}{{ request.user.profile.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
                     alt="Avatar" class="profile-user-card__avatar">
 
@@ -237,7 +237,7 @@
                 {% endif %}
             </div>
 
-            <nav class="card profile-nav" aria-label="Kabinet menyusi">
+            <nav class="card profile-nav reveal" aria-label="Kabinet menyusi">
                 <a href="{% url 'saved_articles' %}"
                     class="{% if request.resolver_match.url_name == 'saved_articles' %}is-active{% endif %}">
                     <span class="icon" aria-hidden="true">🔖</span>
@@ -268,26 +268,26 @@
         <!-- ===== ASOSIY QISM ===== -->
         <div>
 
-            <div class="profile-head">
+            <div class="profile-head fade-up">
                 <h1>Mening profilim</h1>
                 <p>Hisobingiz va faolligingiz haqida ma'lumot</p>
             </div>
 
             <!-- INFO GRID -->
             <div class="info-grid">
-                <div class="card info-card">
+                <div class="card info-card reveal">
                     <span class="info-card__label">Ism</span>
                     <strong class="info-card__value">{{ request.user.profile.first_name|default:"-" }}</strong>
                 </div>
-                <div class="card info-card">
+                <div class="card info-card reveal">
                     <span class="info-card__label">Familiya</span>
                     <strong class="info-card__value">{{ request.user.profile.last_name|default:"-" }}</strong>
                 </div>
-                <div class="card info-card info-card--wide">
+                <div class="card info-card info-card--wide reveal">
                     <span class="info-card__label">Email</span>
                     <strong class="info-card__value">{{ request.user.email }}</strong>
                 </div>
-                <div class="card info-card info-card--full">
+                <div class="card info-card info-card--full reveal">
                     <span class="info-card__label">Bio</span>
                     <p class="info-card__value info-card__value--muted">
                         {{ request.user.profile.bio|default:"-" }}
@@ -297,11 +297,11 @@
 
             <!-- STATS -->
             <div class="profile-stats">
-                <div class="card profile-stat-card">
-                    <strong class="stat-number stat-number--cyan">{{ saved_count }}</strong>
+                <div class="card profile-stat-card reveal">
+                    <strong class="stat-number stat-number--cyan counter" data-target="{{ saved_count }}">0</strong>
                     <span>Saqlangan maqolalar</span>
                 </div>
-                <div class="card profile-stat-card">
+                <div class="card profile-stat-card reveal">
                     <strong class="stat-number stat-number--cyan">{{ request.user.date_joined|date:"d.m.Y" }}</strong>
                     <span>A'zo bo'lgan sana</span>
                 </div>

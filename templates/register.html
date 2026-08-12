@@ -7,28 +7,28 @@
     .auth-section {
         display: flex;
         justify-content: center;
-        padding: 56px 0 90px;
+        padding: var(--space-2xl) 0 var(--space-3xl);
     }
 
     .auth-card {
         width: 100%;
         max-width: 440px;
-        padding: 40px 36px;
+        padding: var(--space-xl) var(--space-lg);
     }
 
     @media (max-width: 480px) {
         .auth-card {
-            padding: 30px 22px;
+            padding: var(--space-lg) var(--space-md);
         }
     }
 
     .auth-card__head {
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: var(--space-lg);
     }
 
     .auth-card__head .eyebrow {
-        margin-bottom: 20px;
+        margin-bottom: var(--space-md);
     }
 
     .auth-card__head h1 {
@@ -49,7 +49,7 @@
     }
 
     .form-group {
-        margin-bottom: 18px;
+        margin-bottom: var(--space-sm);
     }
 
     .form-group label {
@@ -160,8 +160,8 @@
         text-align: center;
         color: var(--text-dim);
         font-size: 0.88rem;
-        margin-top: 26px;
-        padding-top: 22px;
+        margin-top: var(--space-lg);
+        padding-top: var(--space-md);
         border-top: 1px solid var(--card-border);
     }
 
@@ -182,7 +182,7 @@
 </nav>
 
 <section class="auth-section">
-    <div class="card auth-card">
+    <div class="card auth-card reveal">
 
         <div class="auth-card__head">
             <span class="eyebrow eyebrow--green">Yangi hisob</span>

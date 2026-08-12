@@ -19,8 +19,8 @@
     .avatar-section {
         display: flex;
         align-items: center;
-        gap: 22px;
-        padding: 28px;
+        gap: var(--space-md);
+        padding: var(--space-lg);
         border-bottom: 1px solid var(--card-border);
         flex-wrap: wrap;
     }
@@ -86,7 +86,7 @@
     .avatar-section-info p {
         font-size: 0.85rem;
         color: var(--text-dim);
-        margin-bottom: 12px;
+        margin-bottom: var(--space-xs);
     }
 
     .avatar-file-label {
@@ -112,7 +112,7 @@
 
     /* ---- Forma qismi ---- */
     .form-body {
-        padding: 28px;
+        padding: var(--space-lg);
     }
 
     .form-section-label {
@@ -122,24 +122,24 @@
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: var(--cyan);
-        margin-bottom: 20px;
+        margin-bottom: var(--space-md);
     }
 
     .field-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        margin-bottom: 18px;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
         .field-row {
             grid-template-columns: 1fr;
         }
     }
 
     .field-group {
-        margin-bottom: 18px;
+        margin-bottom: var(--space-sm);
     }
 
     .field-group label {
@@ -159,12 +159,12 @@
     .form-divider {
         border: none;
         border-top: 1px solid var(--card-border);
-        margin: 6px 0 24px;
+        margin: 6px 0 var(--space-md);
     }
 
     .form-actions {
         display: flex;
-        gap: 14px;
+        gap: var(--space-sm);
         flex-wrap: wrap;
     }
 
@@ -215,14 +215,15 @@
 </nav>
 
 <header class="page-hero">
-    <span class="eyebrow eyebrow--cyan">Sozlamalar</span>
-    <h1>Profilni <span class="highlight">tahrirlash</span></h1>
-    <p>Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni to'liq qiling</p>
+    <span class="eyebrow eyebrow--cyan fade-up" style="animation-delay:.05s">Sozlamalar</span>
+    <h1 class="fade-up" style="animation-delay:.15s">Profilni <span class="highlight">tahrirlash</span></h1>
+    <p class="fade-up" style="animation-delay:.25s">Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni
+        to'liq qiling</p>
 </header>
 
 <section class="section" style="padding-top:0">
     <div class="settings-wrap">
-        <div class="card settings-card">
+        <div class="card settings-card reveal">
             <form method="post" enctype="multipart/form-data" id="profileForm">
                 {% csrf_token %}
 

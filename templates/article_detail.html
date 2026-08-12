@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block title %}{{ article.title }} - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
@@ -763,7 +765,7 @@
             {{ article.category.title }}
         </a>
         <span class="article-category-note">
-            Ushbu kategoriyada {{ article.category.article_category.count }} ta maqola mavjud
+            Ushbu kategoriyada {{ article.category.article_category.count }} ta maqola
         </span>
 
         <h1 class="article-main-title">{{ article.title }}</h1>
@@ -822,7 +824,7 @@
                 </button>
             </form>
             {% else %}
-            <a href="{% url 'login' %}" class="save-login-hint">
+            <a href="{% url 'login' %}?next={{ request.path }}" class="save-login-hint">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                 </svg>
@@ -854,8 +856,17 @@
     </header>
 
     <!-- ===== HERO IMAGE ===== -->
-    <div class="article-hero-img">
+    <div class="article-hero-img{% if not article.image %} article-hero-img--empty{% endif %}">
+        {% if article.image %}
         <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+        {% else %}
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>Ushbu maqola uchun rasm yuklanmagan</span>
+        {% endif %}
     </div>
 
     <!-- ===== LAYOUT ===== -->
@@ -865,14 +876,35 @@
         <main>
 
             <!-- PROSE -->
+            {% if article.description %}
             <div class="prose">{{ article.description|linebreaks }}</div>
+            {% else %}
+            <div class="empty-note">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                </svg>
+                Ushbu maqola uchun matn hali qo'shilmagan
+            </div>
+            {% endif %}
 
             <!-- TEGLAR -->
             <div class="article-tags">
                 <h4>Teglar</h4>
+                {% if article.tags.all %}
                 {% for tag in article.tags.all %}
                 <span class="tag-pill">#{{ tag.title }}</span>
                 {% endfor %}
+                {% else %}
+                <div class="empty-note">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
+                        <circle cx="7.5" cy="7.5" r="1.5" />
+                    </svg>
+                    Ushbu maqolaga teglar biriktirilmagan
+                </div>
+                {% endif %}
             </div>
 
             <!-- RELATED -->
@@ -882,9 +914,15 @@
                 <div class="related-grid">
                     {% for ra in related_articles %}
                     <a href="{{ ra.get_absolute_url }}" class="card card--hoverable card--glow-cyan related-card">
+                        {% if ra.image %}
                         <img src="{{ ra.image.url }}" alt="{{ ra.title }}" loading="lazy">
+                        {% else %}
+                        <div class="related-img-placeholder"></div>
+                        {% endif %}
                         <div class="related-card-body">
+                            {% if ra.category %}
                             <span class="category-badge">{{ ra.category.title }}</span>
+                            {% endif %}
                             <h4>{{ ra.title }}</h4>
                             <div class="related-meta">
                                 <span>👁 {{ ra.views }}</span>
@@ -929,7 +967,9 @@
                             <strong>{{ comment.user.profile.full_name }}</strong>
                             <time>{{ comment.created_at|date:"d.m.Y H:i" }}</time>
                         </div>
+                        {% if comment.rate %}
                         <span class="comment-rating">⭐ {{ comment.rate }}</span>
+                        {% endif %}
                         {% if comment.user == request.user %}
                         <form action="{% url 'delete_comment' comment.id %}" method="post" style="display:inline;">
                             {% csrf_token %}
@@ -948,7 +988,7 @@
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                         <circle cx="12" cy="7" r="4" />
                     </svg>
-                    Hozircha izohlar yo'q - birinchi bo'lib fikringizni bildiring
+                    Hozircha izohlar yo'q — birinchi bo'lib fikringizni bildiring
                 </div>
                 {% endfor %}
 
@@ -975,7 +1015,7 @@
                 {% else %}
                 <div class="card login-note">
                     <p>Izoh qoldirish uchun tizimga kirish kerak</p>
-                    <a href="{% url 'login' %}" class="btn btn--outline">Kirish</a>
+                    <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn--outline">Kirish</a>
                 </div>
                 {% endif %}
 
@@ -1001,7 +1041,7 @@
                         {% if article.average_rate %}
                         <strong class="stat-number">{{ article.average_rate }}</strong>
                         {% else %}
-                        <strong class="stat-number" style="color:var(--text-dim);">-</strong>
+                        <strong class="stat-number" style="color:var(--text-dim);">—</strong>
                         {% endif %}
                         <span>O'rtacha baho</span>
                     </div>
@@ -1014,11 +1054,22 @@
 
             <div class="card sidebar-tags">
                 <h3>Teglar</h3>
+                {% if tags %}
                 <div>
                     {% for tag in tags %}
                     <span class="tag-pill">#{{ tag.title }}</span>
                     {% endfor %}
                 </div>
+                {% else %}
+                <div class="sidebar-tags-empty">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
+                        <circle cx="7.5" cy="7.5" r="1.5" />
+                    </svg>
+                    <span>Hozircha platformada teglar mavjud emas</span>
+                </div>
+                {% endif %}
             </div>
 
             <br>
@@ -1032,6 +1083,8 @@
                     {{ cat.title }}
                     <span>{{ cat.article_category.count }}</span>
                 </a>
+                {% empty %}
+                <span class="widget-empty">Kategoriyalar mavjud emas</span>
                 {% endfor %}
             </div>
 
