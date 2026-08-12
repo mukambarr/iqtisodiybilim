@@ -1,10 +1,6 @@
-from django.contrib import messages
-from django.shortcuts import get_object_or_404, redirect
-from django.views import View
 from django.views.generic import TemplateView
 from ..models.article import Article
-from ..models.comment import Comment
-from ..models.event import Event
+from ..utils.latest_events import get_latest_events
 
 
 class HomeView(TemplateView):
@@ -24,19 +20,10 @@ class HomeView(TemplateView):
 
         context["latest"] = queryset.order_by("-created_at")[:3]
         context["popular"] = queryset.order_by("-views")[:3]
-        context["latest_events"] = Event.objects.order_by("-created_at")[:3]
+        context["latest_events"] = get_latest_events()
 
         return context
 
 
 class AboutView(TemplateView):
     template_name = "about.html"
-
-
-class DeleteCommentView(View):
-    def post(self, request, comment_id):
-        comment = get_object_or_404(
-            Comment.objects.select_related('article'), id=comment_id)
-        comment.delete()
-        messages.success(request, "Izohingiz o'chirildi")
-        return redirect(comment.article.get_absolute_url())

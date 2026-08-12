@@ -29,7 +29,7 @@ def get_related_articles(article):
 
 
 def get_reading_time(article):
-    words = len(article.description.split())
+    words = len(article.description.split()) if article.description else 0
     return max(1, round(words / 200))
 
 

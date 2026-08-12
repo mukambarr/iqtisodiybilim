@@ -1,9 +1,7 @@
 from django.urls import path
 
-from ..views.saved_articles import (
-    ToggleSaveArticleView,
-    SavedArticlesView,
-)
+from ..views.saved_articles_list import SavedArticlesView
+from ..views.toggle_save_article import ToggleSaveArticleView
 
 
 urlpatterns = [

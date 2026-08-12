@@ -1,14 +1,12 @@
 from django.urls import path
 
-from ..views.others import (
+from ..views.template_views import (
     HomeView,
     AboutView,
-    DeleteCommentView,
 )
 
 
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
     path('about/', AboutView.as_view(), name='about'),
-    path('articles/comments/delete-comment/<int:comment_id>/', DeleteCommentView.as_view(), name='delete_comment'),
 ]
