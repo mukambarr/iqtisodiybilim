@@ -132,11 +132,15 @@
 <section class="section">
     <article class="event-detail">
 
-        <figure class="event-detail__figure">
+        <figure class="event-detail__figure fade-up" style="animation-delay:.05s">
+            {% if event.image %}
             <img src="{{ event.image.url }}" alt="{{ event.title }}">
+            {% else %}
+            <div class="event-detail__placeholder">Rasm yo'q</div>
+            {% endif %}
         </figure>
 
-        <span class="event-detail__date">
+        <span class="event-detail__date fade-up" style="animation-delay:.15s">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="5" width="18" height="16" rx="2" />
                 <path d="M8 3v4M16 3v4M3 10h18" />
@@ -144,14 +148,21 @@
             <time datetime="{{ event.created_at|date:'Y-m-d' }}">{{ event.created_at|date:"d.m.Y" }}</time>
         </span>
 
-        <h1>{{ event.title }}</h1>
+        <h1 class="fade-up" style="animation-delay:.22s">{{ event.title }}</h1>
 
-        <div class="event-detail__body">
+        <div class="event-detail__body fade-up" style="animation-delay:.3s">
+            {% if event.description %}
             {{ event.description|linebreaks }}
+            {% else %}
+            <p class="event-detail__empty">Tavsif kiritilmagan</p>
+            {% endif %}
         </div>
 
-        <footer class="event-detail__footer">
+        <footer class="event-detail__footer fade-up" style="animation-delay:.38s">
             <a href="{% url 'events' %}" class="back-link">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
                 Orqaga qaytish
             </a>
         </footer>

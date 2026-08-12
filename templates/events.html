@@ -120,9 +120,11 @@
 <!-- ===== HERO ===== -->
 
 <header class="page-hero">
-    <span class="eyebrow eyebrow--cyan">Tadbirlar</span>
-    <h1>Bizning <span class="highlight">so'nggi tadbirlar</span> bilan tanishing</h1>
-    <p>O'quv seminarlar, uchrashuvlar va iqtisodiy tadbirlar haqida so'nggi ma'lumotlar</p>
+    <span class="eyebrow eyebrow--cyan fade-up" style="animation-delay:.05s">Tadbirlar</span>
+    <h1 class="fade-up" style="animation-delay:.15s">Bizning <span class="highlight">so'nggi tadbirlar</span> bilan
+        tanishing</h1>
+    <p class="fade-up" style="animation-delay:.25s">O'quv seminarlar, uchrashuvlar va iqtisodiy tadbirlar haqida
+        so'nggi ma'lumotlar</p>
 </header>
 
 <!-- ===== TADBIRLAR RO'YXATI ===== -->
@@ -131,10 +133,14 @@
 
     <div class="grid grid--3">
         {% for event in events %}
-        <article class="card card--hoverable card--glow-cyan event-card">
+        <article class="card card--hoverable card--glow-cyan event-card reveal">
 
             <a href="{{ event.get_absolute_url }}">
+                {% if event.image %}
                 <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
+                {% else %}
+                <div class="image-placeholder">Rasm yo'q</div>
+                {% endif %}
             </a>
 
             <div class="event-card__body">
@@ -155,6 +161,9 @@
 
                 <a href="{{ event.get_absolute_url }}" class="event-card__link">
                     Batafsil
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
                 </a>
 
             </div>
