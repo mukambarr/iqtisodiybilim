@@ -334,10 +334,7 @@
                         <div class="card-footer">
                             <span class="card-footer__author">✍️ {{ article.author.profile.full_name }}</span>
                             <a href="{{ article.get_absolute_url }}" class="card-footer__read">
-                                O'qish
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
+                                Batafsil
                             </a>
                         </div>
                     </div>
@@ -347,8 +344,7 @@
                 <div class="empty-state">
                     <div class="empty-icon" aria-hidden="true">📄</div>
                     <p>Hech qanday maqola topilmadi</p>
-                    <p style="color:var(--text-dim); font-size:0.9rem;">Bu kategoriya bo'yicha hali maqola mavjud
-                        emas</p>
+                    <p style="color:var(--text-dim); font-size:0.9rem;">Bu kategoriya bo'yicha hali maqola mavjud emas</p>
                     <a href="{% url 'articles' %}" class="btn btn--outline">Barcha maqolalar</a>
                 </div>
                 {% endfor %}

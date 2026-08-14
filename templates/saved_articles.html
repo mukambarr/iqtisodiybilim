@@ -224,8 +224,7 @@
             <h1>Saqlangan maqolalar</h1>
             <p>Keyinroq o'qish uchun saqlagan maqolalaringiz</p>
         </div>
-        <span class="badge-count mono"><span class="counter" data-target="{{ items_count }}">0</span> ta
-            maqola</span>
+        <span class="badge-count mono"><span class="counter" data-target="{{ items_count }}">0</span> ta maqola</span>
     </div>
 
     {% if items %}
@@ -256,7 +255,7 @@
                 <p class="saved-desc">{{ item.article.description|truncatewords:25 }}</p>
 
                 <div class="saved-footer">
-                    <a class="btn btn--outline" href="{{ item.article.get_absolute_url }}">O'qish</a>
+                    <a class="btn btn--outline" href="{{ item.article.get_absolute_url }}">Batafsil</a>
                     <form method="post" action="{% url 'toggle_save_article' item.article.pk %}">
                         {% csrf_token %}
                         <button type="submit" class="btn-unsave">🗑 Olib tashlash</button>

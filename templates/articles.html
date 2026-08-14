@@ -298,7 +298,7 @@
                         {% if article.tags.exists %}
                         <div class="card-tags">
                             {% for tag in article.tags.all|slice:":3" %}
-                            <span class="tag">#{{ tag.title }}</span>
+                            <span class="tag">{{ tag.title }}</span>
                             {% endfor %}
                         </div>
                         {% endif %}
@@ -306,10 +306,7 @@
                         <div class="card-footer">
                             <span class="card-footer__author">✍️ {{ article.author.profile.full_name }}</span>
                             <a href="{{ article.get_absolute_url }}" class="card-footer__read">
-                                O'qish
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
+                                Batafsil
                             </a>
                         </div>
                     </div>
@@ -318,7 +315,7 @@
                 {% empty %}
                 <div class="empty-state">
                     <div class="empty-icon" aria-hidden="true">📄</div>
-                    <p>Hali platformada maqolalar yo'q</p>
+                    <p>Hozirda platformada maqolalar yo'q</p>
                 </div>
                 {% endfor %}
             </div>
@@ -340,7 +337,7 @@
                         </a>
                     </li>
                     {% empty %}
-                    <li class="sidebar-box__empty">Kategoriyalar yo'q</li>
+                    <li class="sidebar-box__empty">Hozirda kategoriyalar yo'q</li>
                     {% endfor %}
                 </ul>
             </div>
@@ -349,9 +346,9 @@
                 <h3>Teglar</h3>
                 <div class="sidebar-box__tags">
                     {% for tag in tags %}
-                    <span class="tag">#{{ tag.title }}</span>
+                    <span class="tag">{{ tag.title }}</span>
                     {% empty %}
-                    <span class="sidebar-box__empty" style="padding:0;">Teglar yo'q</span>
+                    <span class="sidebar-box__empty" style="padding:0;">Hozirda teglar yo'q</span>
                     {% endfor %}
                 </div>
             </div>
