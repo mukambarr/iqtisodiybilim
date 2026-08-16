@@ -5,11 +5,7 @@ from django.urls import path
 
 class AdminLogoutView(LogoutView):
 
-  def get_redirect_url(self):
-    return '/'
-
-  def get_success_url(self):
-    return '/'
+  next_page = '/'
 
 
 urlpatterns = [
