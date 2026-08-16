@@ -1,0 +1,1421 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- maximum-scale=1.0, user-scalable=no: pinch-zoom fixed elementlar (aurora/particle-canvas/cursor)
+         ustida dizaynni cho'zib/siljitib yubormasligi uchun. Tugmalar, tap, scroll — bularga ta'sir qilmaydi. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>{% block title %}Uy - iqtisodiybilim.uz{% endblock %}</title>
+
+    <link rel="canonical" href="https://iqtisodiybilim.uz">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#05060A">
+
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+
+    <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+
+    <meta name="author" content="IqtisodiyBilim Team">
+
+    <meta name="description"
+        content="iqtisodiybilim.uz - moliya, investitsiya, biznes va iqtisodiyot bo'yicha sodda tilda maqolalar va tahlillar. O'zbekistondagi iqtisodiy savodxonlikni oshirish platformasi">
+
+    <meta name="keywords"
+        content="iqtisodiybilim.uz, iqtisodiyot, moliya, investitsiya, biznes, iqtisodiy savodxonlik, O'zbekiston iqtisodiyoti, moliyaviy bilim">
+
+    <meta property="og:title" content="iqtisodiybilim.uz - Iqtisodiy bilimlar oddiy va tushunarli tilda">
+    <meta property="og:description"
+        content="Moliya, investitsiya va biznes bo'yicha sodda tilda maqolalar va tahlillar">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="iqtisodiybilim.uz">
+    <meta property="og:url" content="https://iqtisodiybilim.uz">
+    <meta property="og:image" content="https://static.iqtisodiybilim.uz/preview.png">
+    <meta property="og:locale" content="uz_UZ">
+
+    <link rel="alternate" hreflang="uz" href="https://iqtisodiybilim.uz">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="iqtisodiybilim.uz">
+    <meta name="twitter:title" content="iqtisodiybilim.uz - Iqtisodiy bilimlar oddiy va tushunarli tilda">
+    <meta name="twitter:description"
+        content="Moliya, investitsiya va biznes bo'yicha sodda tilda maqolalar va tahlillar">
+    <meta name="twitter:image" content="https://static.iqtisodiybilim.uz/preview.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DIZAYN TOKENLARI — butun loyiha shu yerdan boshlanadi.
+           Rang/shrift/masofa/breakpoint — barcha sahifalar shu
+           qiymatlarga tayanadi, hech qayerda "sirtqi" raqam yozilmaydi.
+           ============================================================ */
+        :root {
+            /* Ranglar */
+            --bg: #05060A;
+            --card: rgba(20, 22, 32, 0.55);
+            --card-hover: rgba(24, 26, 38, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --green: #00FFA3;
+            --magenta: #FF2E9F;
+            --cyan: #00E5FF;
+            --amber: #FFD23F;
+            --text: #F7F8FC;
+            --text-dim: #9498A8;
+            --container: 1180px;
+
+            /* Masofa shkalasi — bitta izchil tizim, barcha sahifalarda shundan foydalaniladi */
+            --space-3xs: 4px;
+            --space-2xs: 8px;
+            --space-xs: 12px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+            --space-3xl: 96px;
+
+            /* Bo'lim (section) vertikal bo'shlig'i — breakpoint'larda pasayadi */
+            --section-py: var(--space-3xl);
+            --hero-py: var(--space-2xl);
+        }
+
+        /* ============================================================
+           RESPONSIVE BREAKPOINT TIZIMI — loyihaning yagona standarti.
+           Barcha sahifalar aynan shu 4 ta nuqtadan foydalanadi:
+
+           ≤1024px (lg) — navbar mobil rejimga o'tadi;
+                           2-ustunli split-layoutlar (masalan
+                           cat-layout, contact-layout, profile-layout,
+                           article-layout) 1 ustunga tushadi;
+                           grid--3 / grid--4 → 2 ustun
+           ≤768px  (md) — grid--2 → 1 ustun; footer 3 ustun → 2 ustun;
+                           section/page-hero bo'shlig'i qisqaradi
+           ≤640px  (sm) — qator holidagi elementlar (hero-stats,
+                           badge qatorlari va h.k.) vertikal stackga
+                           tushadi
+           ≤480px  (xs) — footer 2 ustun → 1 ustun; eng kichik
+                           siqilish darajasi
+
+           Yangi sahifa qo'shilganda ham FAQAT shu 4 ta qiymatdan
+           (1024 / 768 / 640 / 480) foydalanish kerak — boshqa
+           oraliq raqam (860, 900, 780 kabi) qo'shilmaydi.
+           ============================================================ */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            cursor: none;
+        }
+
+        @media (pointer: coarse) {
+            body {
+                cursor: auto;
+            }
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip-link — klaviatura/skrin-rider foydalanuvchilari uchun */
+        .skip-link {
+            position: fixed;
+            top: -60px;
+            left: 16px;
+            z-index: 100;
+            background: var(--green);
+            color: var(--bg);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: top .2s ease;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* ========================================================
+           Fon effektlari (aurora, noise, particle tarmoq, kursor)
+           ======================================================== */
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            animation: float 16s ease-in-out infinite;
+        }
+
+        .blob--1 {
+            width: 520px;
+            height: 520px;
+            background: var(--green);
+            top: -10%;
+            left: -8%;
+            animation-duration: 18s;
+        }
+
+        .blob--2 {
+            width: 480px;
+            height: 480px;
+            background: var(--magenta);
+            top: 20%;
+            right: -10%;
+            animation-duration: 22s;
+            animation-delay: -4s;
+        }
+
+        .blob--3 {
+            width: 440px;
+            height: 440px;
+            background: var(--cyan);
+            bottom: -15%;
+            left: 20%;
+            animation-duration: 20s;
+            animation-delay: -8s;
+        }
+
+        .blob--4 {
+            width: 360px;
+            height: 360px;
+            background: var(--amber);
+            bottom: 5%;
+            right: 15%;
+            animation-duration: 24s;
+            animation-delay: -12s;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(40px, -50px) scale(1.15);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--amber);
+            box-shadow: 0 0 12px var(--amber);
+        }
+
+        .cursor-ring {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 255, 163, 0.55);
+            transition: width .2s, height .2s, border-color .2s;
+        }
+
+        @media (pointer: coarse) {
+
+            .cursor-dot,
+            .cursor-ring {
+                display: none;
+            }
+        }
+
+        /* ========================================================
+           Header / Navigatsiya
+           ======================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(5, 6, 10, 0.7);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--card-border);
+            transition: box-shadow .3s ease, border-color .3s ease;
+        }
+
+        .site-header.is-scrolled {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Scroll-progress — sahifa qanchalik o'qilganini ko'rsatuvchi ingichka chiziq */
+        .scroll-progress {
+            height: 2px;
+            background: linear-gradient(90deg, var(--green), var(--cyan), var(--magenta));
+            width: 0%;
+            transition: width .1s linear;
+        }
+
+        .nav-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) var(--space-md);
+            gap: var(--space-sm);
+        }
+
+        .brand {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand .brand-dot {
+            color: var(--green);
+            text-shadow: 0 0 10px var(--green);
+            animation: blink 1.8s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.25;
+            }
+        }
+
+        .primary-nav ul {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .primary-nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            font-weight: 500;
+            position: relative;
+            transition: color .2s ease;
+        }
+
+        .primary-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            box-shadow: 0 0 8px var(--green);
+            transition: width .25s ease;
+        }
+
+        .primary-nav a:hover {
+            color: var(--text);
+        }
+
+        .primary-nav a:hover::after,
+        .primary-nav a.is-active::after {
+            width: 100%;
+        }
+
+        .primary-nav a.is-active {
+            color: var(--text);
+        }
+
+        .account-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            content: '';
+            position: absolute;
+            left: 10px;
+            width: 20px;
+            height: 2px;
+            background: var(--text);
+            transition: transform .2s ease, opacity .2s ease;
+        }
+
+        .nav-toggle span {
+            top: 19px;
+        }
+
+        .nav-toggle span::before {
+            top: -6px;
+        }
+
+        .nav-toggle span::after {
+            top: 6px;
+        }
+
+        .nav-toggle.is-open span {
+            background: transparent;
+        }
+
+        .nav-toggle.is-open span::before {
+            top: 0;
+            transform: rotate(45deg);
+            background: var(--text);
+        }
+
+        .nav-toggle.is-open span::after {
+            top: 0;
+            transform: rotate(-45deg);
+            background: var(--text);
+        }
+
+        /* ========================================================
+           Tugmalar
+           ======================================================== */
+        .btn {
+            display: inline-block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 9px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: transform .15s ease, box-shadow .25s ease, border-color .2s ease, color .2s ease;
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--text-dim);
+            padding: 9px 4px;
+        }
+
+        .btn--ghost:hover {
+            color: var(--text);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--card-border);
+            padding: 9px 19px;
+        }
+
+        .btn--outline:hover {
+            border-color: rgba(0, 229, 255, 0.4);
+            color: var(--cyan);
+        }
+
+        .btn--glow {
+            background: linear-gradient(135deg, var(--magenta), var(--cyan));
+            background-size: 200% 200%;
+            animation: gradShift 4s ease infinite;
+            color: #05060A;
+            box-shadow: 0 0 24px rgba(255, 46, 159, 0.4);
+        }
+
+        .btn--glow:hover {
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        @keyframes gradShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* ========================================================
+           Umumiy dizayn tizimi: container / section / grid / card
+           ======================================================== */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .section {
+            padding: var(--section-py) 0;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--card-border);
+            margin: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.35rem, 3vw, 1.65rem);
+        }
+
+        .section-title.text-center {
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-kicker {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: var(--space-xs);
+        }
+
+        .section-link {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Pill badge (hero / eyebrow) — rang modifikatorlari bilan */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 7px 16px;
+            border: 1px solid;
+        }
+
+        .eyebrow--green {
+            color: var(--green);
+            background: rgba(0, 255, 163, 0.08);
+            border-color: rgba(0, 255, 163, 0.3);
+        }
+
+        .eyebrow--magenta {
+            color: var(--magenta);
+            background: rgba(255, 46, 159, 0.08);
+            border-color: rgba(255, 46, 159, 0.3);
+        }
+
+        .eyebrow--cyan {
+            color: var(--cyan);
+            background: rgba(0, 229, 255, 0.08);
+            border-color: rgba(0, 229, 255, 0.3);
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        /* Grid tizimi */
+        .grid {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        .grid--2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid--3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid--4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid--3,
+            .grid--4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .grid--2,
+            .grid--3,
+            .grid--4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass karta — barcha sahifalar shu asosdan foydalanadi */
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease, background .2s ease;
+        }
+
+        .card--hoverable:hover {
+            transform: translateY(-4px);
+            background: var(--card-hover);
+        }
+
+        .card--glow-cyan:hover {
+            border-color: rgba(0, 229, 255, 0.35);
+            box-shadow: 0 14px 32px rgba(0, 229, 255, 0.12);
+        }
+
+        .card--glow-magenta:hover {
+            border-color: rgba(255, 46, 159, 0.35);
+            box-shadow: 0 14px 32px rgba(255, 46, 159, 0.12);
+        }
+
+        .card--glow-green:hover {
+            border-color: rgba(0, 255, 163, 0.3);
+            box-shadow: 0 14px 32px rgba(0, 255, 163, 0.1);
+        }
+
+        /* Ikonka konteyner (inline SVG uchun) — rang modifikatorlari bilan */
+        .icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            border: 1px solid;
+            flex: none;
+        }
+
+        .icon-badge svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-badge--green {
+            color: var(--green);
+            background: rgba(0, 255, 163, 0.1);
+            border-color: rgba(0, 255, 163, 0.3);
+        }
+
+        .icon-badge--cyan {
+            color: var(--cyan);
+            background: rgba(0, 229, 255, 0.1);
+            border-color: rgba(0, 229, 255, 0.3);
+        }
+
+        .icon-badge--magenta {
+            color: var(--magenta);
+            background: rgba(255, 46, 159, 0.1);
+            border-color: rgba(255, 46, 159, 0.3);
+        }
+
+        .icon-badge--amber {
+            color: var(--amber);
+            background: rgba(255, 210, 63, 0.1);
+            border-color: rgba(255, 210, 63, 0.3);
+        }
+
+        /* Gradient statistik raqam (hero-stats, about statistikasi va h.k.) */
+        .stat-number {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--magenta), var(--amber));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-number--cyan {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* Kategoriya badge / teg (article-card, popular-card va h.k. uchun umumiy) */
+        .category-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--amber);
+            background: rgba(255, 210, 63, 0.1);
+            border: 1px solid rgba(255, 210, 63, 0.3);
+            border-radius: 6px;
+            padding: 3px 9px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--cyan);
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin: 0 6px 6px 0;
+        }
+
+        .empty-state {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: var(--space-lg) 0;
+        }
+
+        /* Scroll-reveal — har qanday sahifada .reveal klassi qo'shilgan
+           elementga qo'llaniladi, JS avtomatik kuzatadi (pastda) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Kirish animatsiyasi (hero kabi "birinchi ko'rinish" bloklari uchun) */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fadeUp .7s cubic-bezier(.2, .8, .2, 1) forwards;
+        }
+
+        /* Breadcrumb — ichki sahifalar uchun umumiy */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            padding-top: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--cyan);
+        }
+
+        .breadcrumb span[aria-current] {
+            color: var(--text);
+        }
+
+        /* Sahifa hero (about/contact/404 kabi ichki sahifalar uchun umumiy) */
+        .page-hero {
+            text-align: center;
+            padding: var(--hero-py) 0 var(--space-2xl);
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .page-hero h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+            line-height: 1.25;
+            margin: var(--space-lg) 0 var(--space-sm);
+        }
+
+        .page-hero h1 .highlight {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-hero p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        /* ========================================================
+           Main / Alert xabarlar
+           ======================================================== */
+        .site-main {
+            position: relative;
+            z-index: 2;
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .alerts {
+            padding-top: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .alert {
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-left: 3px solid var(--cyan);
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.9rem;
+            transition: opacity .4s ease, transform .4s ease;
+        }
+
+        .alert.is-fading {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .alert[data-tag="success"] {
+            border-left-color: var(--green);
+        }
+
+        .alert[data-tag="error"],
+        .alert[data-tag="danger"] {
+            border-left-color: var(--magenta);
+        }
+
+        .alert[data-tag="warning"] {
+            border-left-color: var(--amber);
+        }
+
+        .alert__close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0 4px;
+        }
+
+        .alert__close:hover {
+            color: var(--text);
+        }
+
+        /* ========================================================
+           Footer — boyitilgan, ko'p ustunli
+           ======================================================== */
+        .site-footer {
+            position: relative;
+            z-index: 2;
+            margin-top: var(--space-3xl);
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md) var(--space-lg);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        .footer-brand .brand {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-brand p {
+            color: var(--text-dim);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+
+        .footer-col h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .footer-col a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.86rem;
+            transition: color .2s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--card-border);
+            padding: var(--space-lg) var(--space-md);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========================================================
+           RESPONSIVE — yagona tizim (1024 / 768 / 640 / 480)
+           ======================================================== */
+        @media (max-width: 1024px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .primary-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: min(78vw, 320px);
+                background: rgba(5, 6, 10, 0.97);
+                backdrop-filter: blur(20px);
+                border-left: 1px solid var(--card-border);
+                padding: 90px var(--space-lg) var(--space-lg);
+                transition: right .3s ease;
+                z-index: 40;
+            }
+
+            .primary-nav.is-open {
+                right: 0;
+            }
+
+            .primary-nav ul {
+                flex-direction: column;
+                gap: var(--space-lg);
+            }
+
+            .account-actions {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: -100%;
+                background: rgba(5, 6, 10, 0.97);
+                backdrop-filter: blur(20px);
+                border-top: 1px solid var(--card-border);
+                padding: var(--space-md);
+                justify-content: center;
+                transition: bottom .3s ease;
+                z-index: 39;
+            }
+
+            .account-actions.is-open {
+                bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-py: var(--space-2xl);
+                --hero-py: var(--space-xl);
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --section-py: var(--space-xl);
+                --hero-py: var(--space-lg);
+            }
+        }
+    </style>
+
+    {% block extra_css %}
+
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Uy</a>
+
+    <div class="aurora" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="blob blob--3"></div>
+        <div class="blob blob--4"></div>
+    </div>
+
+    <div class="noise" aria-hidden="true"></div>
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="nav-inner">
+
+            <a class="brand" href="#">
+                <span class="brand-dot" aria-hidden="true">●</span>
+                <span>iqtisodiybilim.uz</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav">
+                <span></span>
+                <span class="visually-hidden">Menyu</span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Asosiy navigatsiya">
+                <ul>
+                    <li><a href="#"
+                            class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Uy</a></li>
+                    <li><a href="#"
+                            class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">Haqimizda</a>
+                    </li>
+                    <li><a href="#"
+                            class="{% if request.resolver_match.url_name == 'articles' %}is-active{% endif %}">Maqolalar</a>
+                    </li>
+                    <li><a href="#"
+                            class="{% if request.resolver_match.url_name == 'events' %}is-active{% endif %}">Tadbirlar</a>
+                    </li>
+                    <li><a href="#"
+                            class="{% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">Aloqa</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="account-actions" id="accountActions">
+                {% if user.is_authenticated %}
+                <a href="#" class="btn btn--glow">Profilim</a>
+                <form method="post" action="#">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--ghost">Chiqish</button>
+                </form>
+                {% else %}
+                <a href="#" class="btn btn--ghost">Kirish</a>
+                <a href="#" class="btn btn--glow">Boshlash</a>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <main class="site-main" id="main">
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert" data-tag="{{ message.tags }}" role="alert">
+                <span>{{ message }}</span>
+                <button type="button" class="alert__close" aria-label="Yopish"
+                    onclick="this.closest('.alert').remove()">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+                <a class="brand" href="#">
+                    <span class="brand-dot" aria-hidden="true">●</span>
+                    <span>iqtisodiybilim.uz</span>
+                </a>
+                <p>Moliya, investitsiya, biznes va iqtisodiyotni sodda til bilan tushuntiruvchi O'zbekiston platformasi
+                </p>
+            </div>
+
+            <nav class="footer-col" aria-label="Sahifalar">
+                <h3>Sahifalar</h3>
+                <ul>
+                    <li><a href="#">Uy</a></li>
+                    <li><a href="#">Haqimizda</a></li>
+                    <li><a href="#">Maqolalar</a></li>
+                    <li><a href="#">Tadbirlar</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col">
+                <h3>Aloqa</h3>
+                <ul>
+                    <li><a href="#">Aloqa formasi</a></li>
+                    <li><a href="mailto:iqtisodiybilim.uz@gmail.com">iqtisodiybilim.uz@gmail.com</a></li>
+                    <li><a href="https://t.me/iqtisodiybilimcommunity" target="_blank" rel="noopener">Telegram</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {% now 'Y' %} iqtisodiybilim.uz - Barcha huquqlar himoyalangan</p>
+        </div>
+
+    </footer>
+
+    <script>
+
+        /* ---- Mobil menyu toggle ---- */
+        const navToggle = document.getElementById('navToggle');
+        const primaryNav = document.getElementById('primaryNav');
+        const accountActions = document.getElementById('accountActions');
+        navToggle.addEventListener('click', () => {
+            const isOpen = primaryNav.classList.toggle('is-open');
+            accountActions.classList.toggle('is-open');
+            navToggle.classList.toggle('is-open', isOpen);
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        /* ---- Xabarlarni 5 soniyadan keyin avtomatik yopish ---- */
+        document.querySelectorAll('.alert').forEach((alert) => {
+            setTimeout(() => {
+                alert.classList.add('is-fading');
+                setTimeout(() => alert.remove(), 400);
+            }, 5000);
+        });
+
+        /* ---- Header: scroll chuqurligi + progress chizig'i ---- */
+        const siteHeader = document.getElementById('siteHeader');
+        const scrollProgress = document.getElementById('scrollProgress');
+        function updateScrollState() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            siteHeader.classList.toggle('is-scrolled', scrollTop > 4);
+
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+        }
+        document.addEventListener('scroll', updateScrollState, { passive: true });
+        updateScrollState();
+
+        /* ---- Custom kursor ---- */
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorRing = document.getElementById('cursorRing');
+        let ringX = 0, ringY = 0, mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            mouseX = e.clientX; mouseY = e.clientY;
+        });
+        (function animateRing() {
+            ringX += (mouseX - ringX) * 0.18;
+            ringY += (mouseY - ringY) * 0.18;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        })();
+        document.querySelectorAll('a, button, .btn').forEach((el) => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.width = '58px';
+                cursorRing.style.height = '58px';
+                cursorRing.style.borderColor = 'rgba(0,229,255,0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.width = '38px';
+                cursorRing.style.height = '38px';
+                cursorRing.style.borderColor = 'rgba(0,255,163,0.55)';
+            });
+        });
+
+        /* ---- Particle tarmoq foni ---- */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+        resizeCanvas();
+
+        /* Faqat haqiqiy eni o'zgarganda qayta o'lchash — pinch-zoom paytida
+           ba'zi mobil brauzerlar keraksiz resize hodisasini chiqarib yuboradi */
+        let lastWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            if (window.innerWidth !== lastWidth) {
+                lastWidth = window.innerWidth;
+                resizeCanvas();
+            }
+        });
+
+        const particleColors = ['0,255,163', '0,229,255', '255,46,159', '255,210,63'];
+        const PARTICLE_COUNT = Math.min(90, Math.floor(window.innerWidth / 16));
+        const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.8 + 0.9,
+            c: particleColors[Math.floor(Math.random() * particleColors.length)]
+        }));
+
+        let pMouseX = -9999, pMouseY = -9999;
+        document.addEventListener('mousemove', (e) => { pMouseX = e.clientX; pMouseY = e.clientY; });
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, W, H);
+            for (const p of particles) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > W) p.vx *= -1;
+                if (p.y < 0 || p.y > H) p.vy *= -1;
+                const dx = pMouseX - p.x, dy = pMouseY - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 130) { p.x -= dx * 0.004; p.y -= dy * 0.004; }
+            }
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const a = particles[i], b = particles[j];
+                    const dx = a.x - b.x, dy = a.y - b.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 140) {
+                        ctx.strokeStyle = `rgba(${a.c},${(1 - dist / 140) * 0.2})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                    }
+                }
+            }
+            for (const p of particles) {
+                ctx.shadowBlur = 8; ctx.shadowColor = `rgba(${p.c},0.9)`;
+                ctx.fillStyle = `rgba(${p.c},0.95)`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* ---- Scroll-reveal (barcha sahifalarda .reveal klassi uchun umumiy) ---- */
+        const revealEls = document.querySelectorAll('.reveal');
+        if (revealEls.length) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => entry.target.classList.add('is-visible'), (i % 6) * 60);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach((el) => revealObserver.observe(el));
+        }
+
+        /* ---- Kinetik counter (barcha sahifalarda .counter klassi uchun umumiy) ----
+           data-target: yakuniy raqam, data-decimals: kasr xonalar, data-suffix: oxiridagi belgi (%, + va h.k.),
+           data-compact: "true" bo'lsa 1000 -> "1K", 1500 -> "1.5K" ko'rinishida qisqartiradi */
+        function formatCompactNumber(value) {
+            if (value >= 1000) {
+                const k = value / 1000;
+                return (k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)) + 'K';
+            }
+            return Math.round(value).toLocaleString('en-US');
+        }
+
+        const counterEls = document.querySelectorAll('.counter');
+        counterEls.forEach((el) => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0');
+            const suffix = el.dataset.suffix || '';
+            const compact = el.dataset.compact === 'true';
+            const duration = 1400;
+            const start = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = target * eased;
+                let display;
+                if (decimals) {
+                    display = value.toFixed(decimals);
+                } else if (compact) {
+                    display = formatCompactNumber(value);
+                } else {
+                    display = Math.round(value).toLocaleString('en-US');
+                }
+                el.textContent = display + suffix;
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        });
+
+    </script>
+
+    {% block extra_js %}
+
+    {% endblock %}
+
+</body>
+
+</html>
