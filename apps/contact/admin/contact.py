@@ -16,3 +16,11 @@ class ContactAdmin(admin.ModelAdmin):
         'email',
         'telegram_username',
     )
+    readonly_fields = (
+        "id",
+        "full_name",
+        "email",
+        "telegram_username",
+        "message",
+        "created_at",
+    )
