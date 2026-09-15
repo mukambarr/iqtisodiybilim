@@ -14,7 +14,7 @@ from ..views.edit_profile import (
 
 
 urlpatterns = [
-    path('accounts/my-profile/', ProfileView.as_view(), name='my_profile'),
-    path('my-profile/settings/delete-account/', DeleteAccountView.as_view(), name='delete_account'),
-    path('my-profile/settings/edit-profile/', EditProfileView.as_view(), name='edit_profile'),
+    path('profile/', ProfileView.as_view(), name='my_profile'),
+    path('profile/settings/delete/', DeleteAccountView.as_view(), name='delete_account'),
+    path('profile/edit/', EditProfileView.as_view(), name='edit_profile'),
 ]

@@ -6,5 +6,5 @@ from ..views.event_detail import EventDetailView
 
 urlpatterns = [
     path('events/', EventListView.as_view(), name='events'),
-    path('events/event-detail/<slug:event_slug>/', EventDetailView.as_view(), name='event_detail'),
+    path('events/<slug:event_slug>/', EventDetailView.as_view(), name='event_detail'),
 ]
