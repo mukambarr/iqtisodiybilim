@@ -1,4 +1,4 @@
-from .change_profile import ChangeProfileView  # noqa: F401
+from .edit_profile import EditProfileView  # noqa: F401
 from .delete_account import DeleteAccountView  # noqa: F401
 from .login import LoginView  # noqa: F401
 from .logout import CustomLogoutView  # noqa: F401

@@ -1,12 +1,12 @@
 from django.contrib import messages
 from django.urls import reverse_lazy
 from django.views.generic.edit import UpdateView
-from ..forms.change_profile import ChangeProfileForm
+from ..forms.edit_profile import EditProfileForm
 
 
-class ChangeProfileView(UpdateView):
-    template_name = "change_profile.html"
-    form_class = ChangeProfileForm
+class EditProfileView(UpdateView):
+    template_name = "edit_profile.html"
+    form_class = EditProfileForm
     success_url = reverse_lazy("my_profile")
 
     def get_object(self):
