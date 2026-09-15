@@ -12,15 +12,15 @@ DEBUG = env.bool("DEBUG")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
-# CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS")
 
-# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# SESSION_COOKIE_AGE = 604800
+SESSION_COOKIE_AGE = 604800
 
-# SECURE_SSL_REDIRECT = not DEBUG
-# SESSION_COOKIE_SECURE = not DEBUG
-# CSRF_COOKIE_SECURE = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
@@ -63,19 +63,19 @@ DEFAULT_MIDDLEWARES = [
 ]
 
 CUSTOM_MIDDLEWARES = [
-    # 'config.custom_middlewares.HostBasedRoutingMiddleware',
+    'config.custom_middlewares.HostBasedRoutingMiddleware',
 ]
 
 MIDDLEWARE = DEFAULT_MIDDLEWARES + CUSTOM_MIDDLEWARES
 
 ROOT_URLCONF = 'config.urls'
 
-TEMPLATES_DIR = BASE_DIR / "templates"
+TEMPLATES_DIR = [BASE_DIR / "templates"]
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [TEMPLATES_DIR],
+        'DIRS': TEMPLATES_DIR,
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -101,16 +101,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-# STATIC_URL = "https://static.iqtisodiybilim.uz/"
+STATIC_URL = "https://static.iqtisodiybilim.uz/"
 
-STATIC_URL = '/static/'
+# STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-# MEDIA_URL = "https://media.iqtisodiybilim.uz/"
+MEDIA_URL = "https://media.iqtisodiybilim.uz/"
 
-MEDIA_URL = "/media/"
+# MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / 'media'

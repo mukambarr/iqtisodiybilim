@@ -8,6 +8,7 @@ class ArticleListView(ListView):
     template_name = "articles.html"
     context_object_name = "articles"
     ordering = ["-created_at"]
+    paginate_by = 3
 
     def get_queryset(self):
         return (
