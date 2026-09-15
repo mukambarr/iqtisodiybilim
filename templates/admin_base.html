@@ -1047,12 +1047,29 @@
            ======================================================== */
         @media (max-width: 1024px) {
             .nav-toggle {
-                display: block;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 z-index: 60;
                 border-color: rgba(0, 229, 255, 0.25);
                 background: rgba(20, 22, 32, 0.55);
                 backdrop-filter: blur(12px);
                 transition: border-color .2s ease, background .2s ease, transform .2s ease;
+            }
+
+            /* 3 chiziq / X tugma markazda turadi */
+            .nav-toggle > span:first-child {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: 20px;
+                height: 2px;
+                flex: 0 0 20px;
+            }
+
+            .nav-toggle > span:first-child::before,
+            .nav-toggle > span:first-child::after {
+                left: 0;
             }
 
             .nav-toggle:hover {
@@ -1070,6 +1087,9 @@
              */
             .primary-nav {
                 position: fixed;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
                 top: calc(100% + 10px);
                 left: 50%;
                 right: auto;
@@ -1278,7 +1298,7 @@
     <header class="site-header" id="siteHeader">
         <div class="nav-inner">
 
-            <a class="brand" href="#">
+            <a class="brand" href="{% url 'home' %}">
                 <span class="brand-dot" aria-hidden="true">●</span>
                 <span>iqtisodiybilim.uz</span>
             </a>
@@ -1290,7 +1310,7 @@
 
             <nav class="primary-nav" id="primaryNav" aria-label="Asosiy navigatsiya">
                 <ul>
-                    <li><a href="#"
+                    <li><a href="{% url 'home' %}"
                             class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Uy</a></li>
                     <li><a href="#"
                             class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">Haqimizda</a>
@@ -1349,7 +1369,7 @@
         <div class="footer-inner">
 
             <div class="footer-brand">
-                <a class="brand" href="#">
+                <a class="brand" href="{% url 'home' %}">
                     <span class="brand-dot" aria-hidden="true">●</span>
                     <span>iqtisodiybilim.uz</span>
                 </a>
@@ -1360,7 +1380,7 @@
             <nav class="footer-col" aria-label="Sahifalar">
                 <h3>Sahifalar</h3>
                 <ul>
-                    <li><a href="#">Uy</a></li>
+                    <li><a href="{% url 'home' %}">Uy</a></li>
                     <li><a href="#">Haqimizda</a></li>
                     <li><a href="#">Maqolalar</a></li>
                     <li><a href="#">Tadbirlar</a></li>
