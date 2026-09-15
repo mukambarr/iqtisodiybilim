@@ -221,5 +221,3 @@ __marimo__/
 
 staticfiles/
 media/
-.envs/
-.venv/
