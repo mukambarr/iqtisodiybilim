@@ -20,45 +20,18 @@
         margin-bottom: var(--space-lg);
     }
 
+    /* 404 raqami aniq ko'rinishi uchun soddalashtirildi */
     .error-code {
         font-family: 'Unbounded', sans-serif;
         font-weight: 900;
         font-size: clamp(5rem, 18vw, 9.5rem);
         line-height: 1;
         letter-spacing: -0.02em;
-        background: linear-gradient(135deg, var(--magenta), var(--cyan));
-        background-size: 200% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: var(--magenta);
+        /* Gradient o'rniga aniq rang */
         margin-bottom: 8px;
         user-select: none;
-        filter: drop-shadow(0 0 26px rgba(255, 46, 159, 0.25));
-        animation: codeFloat 5s ease-in-out infinite, codeShine 6s linear infinite;
-    }
-
-    @keyframes codeFloat {
-
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-
-        50% {
-            transform: translateY(-10px);
-        }
-    }
-
-    @keyframes codeShine {
-        to {
-            background-position: 200% center;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .error-code {
-            animation: none;
-        }
+        text-shadow: 0 0 30px rgba(255, 46, 159, 0.4);
     }
 
     .error-title {
@@ -109,6 +82,7 @@
         justify-content: center;
         gap: var(--space-xs);
         flex-wrap: wrap;
+        padding: 0;
     }
 
     .error-links a {
@@ -138,7 +112,6 @@
 {% endblock %}
 
 {% block content %}
-
 <section class="error-section" role="alert" aria-labelledby="error-heading">
 
     <span class="icon-badge icon-badge--magenta error-icon fade-up" style="animation-delay:.05s" aria-hidden="true">
@@ -151,7 +124,8 @@
 
     <span class="eyebrow eyebrow--magenta mono fade-up" style="animation-delay:.12s">Xatolik kodi 404</span>
 
-    <p class="error-code fade-up" style="animation-delay:.2s" aria-hidden="true">404</p>
+    <!-- fade-up va aria-hidden olib tashlandi, rang berildi -->
+    <p class="error-code">404</p>
 
     <h1 id="error-heading" class="error-title fade-up" style="animation-delay:.3s">Siz izlagan sahifa topilmadi</h1>
 
@@ -175,5 +149,4 @@
     </div>
 
 </section>
-
 {% endblock %}

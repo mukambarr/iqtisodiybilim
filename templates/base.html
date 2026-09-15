@@ -1038,47 +1038,197 @@
         @media (max-width: 1024px) {
             .nav-toggle {
                 display: block;
+                z-index: 60;
+                border-color: rgba(0, 229, 255, 0.25);
+                background: rgba(20, 22, 32, 0.55);
+                backdrop-filter: blur(12px);
+                transition: border-color .2s ease, background .2s ease, transform .2s ease;
             }
 
+            .nav-toggle:hover {
+                border-color: rgba(0, 229, 255, 0.55);
+            }
+
+            .nav-toggle.is-open {
+                background: rgba(255, 46, 159, 0.08);
+                border-color: rgba(255, 46, 159, 0.4);
+            }
+
+            /*
+             * Mobil menyu — oldingi o'ngdan kirib keladigan panel o'rniga
+             * header ostida paydo bo'ladigan glass / floating menu.
+             */
             .primary-nav {
                 position: fixed;
-                top: 0;
-                right: -100%;
-                height: 100vh;
-                width: min(78vw, 320px);
-                background: rgba(5, 6, 10, 0.97);
-                backdrop-filter: blur(20px);
-                border-left: 1px solid var(--card-border);
-                padding: 90px var(--space-lg) var(--space-lg);
-                transition: right .3s ease;
-                z-index: 40;
+                top: calc(100% + 10px);
+                left: 50%;
+                right: auto;
+                width: min(calc(100vw - 32px), 560px);
+                height: auto;
+                max-height: calc(100vh - 92px);
+                overflow-y: auto;
+                padding: var(--space-sm);
+                background: rgba(8, 10, 16, 0.94);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.10);
+                border-radius: 20px;
+                box-shadow:
+                    0 24px 70px rgba(0, 0, 0, 0.55),
+                    0 0 40px rgba(0, 229, 255, 0.06);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translate(-50%, -10px) scale(.97);
+                transform-origin: top center;
+                transition:
+                    opacity .22s ease,
+                    visibility .22s ease,
+                    transform .25s cubic-bezier(.2, .8, .2, 1);
+                z-index: 50;
+            }
+
+            .primary-nav::before {
+                content: 'MENU';
+                display: block;
+                padding: 8px 10px 10px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: .68rem;
+                font-weight: 700;
+                letter-spacing: .12em;
+                color: var(--text-dim);
             }
 
             .primary-nav.is-open {
-                right: 0;
+                top: calc(100% + 10px);
+                right: auto;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translate(-50%, 0) scale(1);
             }
 
             .primary-nav ul {
+                display: flex;
                 flex-direction: column;
-                gap: var(--space-lg);
+                gap: 7px;
+                list-style: none;
+            }
+
+            .primary-nav li {
+                width: 100%;
+            }
+
+            .primary-nav a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 52px;
+                padding: 0 16px;
+                border: 1px solid transparent;
+                border-radius: 13px;
+                color: var(--text-dim);
+                background: rgba(255, 255, 255, 0.025);
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: .98rem;
+                font-weight: 600;
+                transition:
+                    color .2s ease,
+                    background .2s ease,
+                    border-color .2s ease,
+                    transform .2s ease;
+            }
+
+            .primary-nav a::after {
+                content: '→';
+                position: static;
+                width: auto !important;
+                height: auto;
+                margin-left: auto;
+                background: none;
+                box-shadow: none;
+                opacity: .35;
+                font-family: 'Inter', sans-serif;
+                font-size: 1rem;
+                transition: transform .2s ease, opacity .2s ease;
+            }
+
+            .primary-nav a:hover,
+            .primary-nav a.is-active {
+                color: var(--text);
+                background: rgba(0, 229, 255, 0.07);
+                border-color: rgba(0, 229, 255, 0.18);
+                transform: translateX(2px);
+            }
+
+            .primary-nav a:hover::after,
+            .primary-nav a.is-active::after {
+                opacity: 1;
+                transform: translateX(3px);
+            }
+
+            /*
+             * Menyu ochilganda fon biroz qorayadi.
+             * Bu boshqa sahifa elementlarini bosishdan ham saqlaydi.
+             */
+            .site-header:has(.primary-nav.is-open)::after {
+                content: '';
+                position: fixed;
+                inset: 0;
+                top: 100%;
+                background: rgba(0, 0, 0, 0.38);
+                backdrop-filter: blur(2px);
+                pointer-events: auto;
+                z-index: -1;
             }
 
             .account-actions {
                 position: fixed;
-                left: 0;
-                right: 0;
-                bottom: -100%;
-                background: rgba(5, 6, 10, 0.97);
-                backdrop-filter: blur(20px);
-                border-top: 1px solid var(--card-border);
-                padding: var(--space-md);
-                justify-content: center;
-                transition: bottom .3s ease;
-                z-index: 39;
+                top: calc(100% + 10px);
+                left: 50%;
+                right: auto;
+                bottom: auto;
+                width: min(calc(100vw - 32px), 560px);
+                padding: 12px;
+                justify-content: stretch;
+                gap: 8px;
+                background: rgba(8, 10, 16, 0.94);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.10);
+                border-radius: 16px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translate(-50%, 245px);
+                transition:
+                    opacity .22s ease,
+                    visibility .22s ease,
+                    transform .25s cubic-bezier(.2, .8, .2, 1);
+                z-index: 49;
             }
 
             .account-actions.is-open {
-                bottom: 0;
+                top: calc(100% + 10px);
+                bottom: auto;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translate(-50%, 245px);
+            }
+
+            .account-actions .btn {
+                flex: 1;
+                min-height: 44px;
+                text-align: center;
+            }
+
+            .account-actions form {
+                flex: 1;
+            }
+
+            .account-actions form .btn {
+                width: 100%;
             }
         }
 
@@ -1086,6 +1236,15 @@
             :root {
                 --section-py: var(--space-2xl);
                 --hero-py: var(--space-xl);
+            }
+
+            .primary-nav {
+                width: min(calc(100vw - 24px), 560px);
+            }
+
+            .account-actions,
+            .account-actions.is-open {
+                width: min(calc(100vw - 24px), 560px);
             }
         }
 
@@ -1237,11 +1396,33 @@
         const navToggle = document.getElementById('navToggle');
         const primaryNav = document.getElementById('primaryNav');
         const accountActions = document.getElementById('accountActions');
+        function closeMobileMenu() {
+            primaryNav.classList.remove('is-open');
+            accountActions.classList.remove('is-open');
+            navToggle.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
         navToggle.addEventListener('click', () => {
             const isOpen = primaryNav.classList.toggle('is-open');
-            accountActions.classList.toggle('is-open');
+            accountActions.classList.toggle('is-open', isOpen);
             navToggle.classList.toggle('is-open', isOpen);
             navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        /* Mobil menyuda link tanlanganda panel yopiladi */
+        primaryNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        /* ESC bilan mobil menyuni yopish */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        /* Desktopga qaytganda mobil menyu holatini tozalash */
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) closeMobileMenu();
         });
 
         /* ---- Xabarlarni 5 soniyadan keyin avtomatik yopish ---- */
