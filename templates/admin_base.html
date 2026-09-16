@@ -399,7 +399,7 @@
             transition: color .2s ease;
         }
 
-        .primary-nav a::after {
+        .primary-nav a:not(.btn)::after {
             content: '';
             position: absolute;
             left: 0;
@@ -415,8 +415,8 @@
             color: var(--text);
         }
 
-        .primary-nav a:hover::after,
-        .primary-nav a.is-active::after {
+        .primary-nav a:not(.btn):hover::after,
+        .primary-nav a:not(.btn).is-active::after {
             width: 100%;
         }
 
