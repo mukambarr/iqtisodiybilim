@@ -8,7 +8,16 @@ class Article(models.Model):
     slug = models.SlugField(max_length=200, db_index=True)
     image = models.ImageField(upload_to='articles/')
     description = models.TextField()
-    author = models.ForeignKey('user.CustomUser', on_delete=models.CASCADE, related_name='article_author', db_index=True)
+    author = models.ForeignKey(
+        to='user.CustomUser',
+        on_delete=models.CASCADE,
+        related_name='article_author',
+        db_index=True,
+        limit_choices_to={
+            'is_staff': True,
+            'is_superuser': True,
+        },
+    )
     category = models.ForeignKey('category.Category', on_delete=models.CASCADE, related_name='article_category', db_index=True)
     tags = models.ManyToManyField('category.Tag', blank=True, related_name='article_tags', db_index=True)
     views = models.PositiveIntegerField(default=0, db_index=True)
