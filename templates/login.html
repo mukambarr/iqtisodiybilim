@@ -3,6 +3,7 @@
 {% block title %}Kirish - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
+
 <style>
     .auth-section {
         display: flex;
@@ -42,6 +43,7 @@
         color: var(--text-dim);
         font-size: 0.9rem;
         line-height: 1.6;
+        margin: 0;
     }
 
     .form-group {
@@ -110,6 +112,11 @@
         background: rgba(0, 229, 255, 0.08);
     }
 
+    .password-toggle:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+    }
+
     .password-toggle svg {
         width: 18px;
         height: 18px;
@@ -135,7 +142,7 @@
     .field-error {
         color: var(--magenta);
         font-size: 0.8rem;
-        margin-top: 6px;
+        margin: 6px 0 0;
     }
 
     .auth-submit {
@@ -150,7 +157,7 @@
         text-align: center;
         color: var(--text-dim);
         font-size: 0.88rem;
-        margin-top: var(--space-lg);
+        margin: var(--space-lg) 0 0;
         padding-top: var(--space-md);
         border-top: 1px solid var(--card-border);
     }
@@ -160,12 +167,18 @@
         text-decoration: none;
         font-weight: 600;
     }
+
+    .auth-card__footer a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
 </style>
+
 {% endblock %}
 
 {% block content %}
 
-<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
     <a href="{% url 'home' %}">Uy</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">Kirish</span>
@@ -176,44 +189,76 @@
 
         <div class="auth-card__head">
             <span class="eyebrow eyebrow--cyan">Hisobga kirish</span>
+
             <h1>Xush kelibsiz</h1>
-            <p>Hisobingizga kirib, iqtisodiy bilimlarni o'rganishni davom ettiring</p>
+
+            <p>
+                Hisobingizga kirib, iqtisodiy bilimlarni o'rganishni davom ettiring
+            </p>
         </div>
 
         <form method="post" novalidate>
             {% csrf_token %}
 
             <div class="form-group">
-                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                <label for="{{ form.email.id_for_label }}">
+                    {{ form.email.label }}
+                </label>
+
                 {{ form.email }}
+
                 {% if form.email.errors %}
                 <p class="field-error">{{ form.email.errors.0 }}</p>
                 {% endif %}
             </div>
 
             <div class="form-group">
-                <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                <label for="{{ form.password.id_for_label }}">
+                    {{ form.password.label }}
+                </label>
+
                 <div class="password-field">
                     {{ form.password }}
-                    <button type="button" class="password-toggle" data-target="{{ form.password.id_for_label }}"
-                        aria-label="Parolni ko'rsatish/yashirish">
-                        <svg class="icon-on" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="{{ form.password.id_for_label }}"
+                        aria-label="Parolni ko'rsatish/yashirish"
+                        aria-pressed="false"
+                    >
+                        <svg
+                            class="icon-on"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
                             <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
                             <circle cx="12" cy="12" r="3" />
                         </svg>
-                        <svg class="icon-off" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                        <svg
+                            class="icon-off"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
                             <path
-                                d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.3 21.3 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.3 21.3 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                                d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.3 21.3 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.3 21.3 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"
+                            />
                             <path d="M1 1l22 22" />
                         </svg>
                     </button>
                 </div>
+
                 {% if form.password.errors %}
                 <p class="field-error">{{ form.password.errors.0 }}</p>
                 {% endif %}
             </div>
 
-            <button type="submit" class="btn btn--glow auth-submit">Kirish</button>
+            <button type="submit" class="btn btn--glow auth-submit">
+                Kirish
+            </button>
         </form>
 
         <p class="auth-card__footer">
@@ -227,14 +272,25 @@
 {% endblock %}
 
 {% block extra_js %}
+
 <script>
     document.querySelectorAll('.password-toggle').forEach((btn) => {
         btn.addEventListener('click', () => {
             const input = document.getElementById(btn.dataset.target);
             const isVisible = input.type === 'text';
+
             input.type = isVisible ? 'password' : 'text';
+
             btn.classList.toggle('is-visible', !isVisible);
+            btn.setAttribute('aria-pressed', String(!isVisible));
+            btn.setAttribute(
+                'aria-label',
+                isVisible
+                    ? "Parolni ko'rsatish"
+                    : "Parolni yashirish"
+            );
         });
     });
 </script>
+
 {% endblock %}

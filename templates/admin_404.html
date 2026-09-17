@@ -1,6 +1,6 @@
-{% extends "admin_base.html" %}
+{% extends "base.html" %}
 
-{% block title %}404 - iqtisodiybilim.uz{% endblock %}
+{% block title %}404 - Sahifa topilmadi | iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -20,7 +20,6 @@
         margin-bottom: var(--space-lg);
     }
 
-    /* 404 raqami aniq ko'rinishi uchun soddalashtirildi */
     .error-code {
         font-family: 'Unbounded', sans-serif;
         font-weight: 900;
@@ -28,7 +27,6 @@
         line-height: 1;
         letter-spacing: -0.02em;
         color: var(--magenta);
-        /* Gradient o'rniga aniq rang */
         margin-bottom: 8px;
         user-select: none;
         text-shadow: 0 0 30px rgba(255, 46, 159, 0.4);
@@ -124,22 +122,21 @@
 
     <span class="eyebrow eyebrow--magenta mono fade-up" style="animation-delay:.12s">Xatolik kodi 404</span>
 
-    <!-- fade-up va aria-hidden olib tashlandi, rang berildi -->
-    <p class="error-code">404</p>
+    <p class="error-code" aria-hidden="true">404</p>
 
     <h1 id="error-heading" class="error-title fade-up" style="animation-delay:.3s">Siz izlagan sahifa topilmadi</h1>
 
     <p class="error-desc fade-up" style="animation-delay:.38s">
-        Ushbu sahifa mavjud emas yoki ko'chirilgan
+        Ushbu sahifa mavjud emas yoki ko'chirilgan.
     </p>
 
-    <nav class="error-actions fade-up" style="animation-delay:.46s" aria-label="Xato sahifasidan chiqish yo'llari">
+    <nav class="error-actions fade-up" style="animation-delay:.46s" aria-label="Sahifa navigatsiyasi">
         <a href="{% url 'home' %}" class="btn btn--glow">Uyga qaytish</a>
         <a href="#" class="btn btn--outline">Maqolalarni ko'rish</a>
     </nav>
 
     <div class="error-links fade-up" style="animation-delay:.54s">
-        <p>Tez-tez qidiriladigan bo'limlar</p>
+        <p>Foydali bo'limlar</p>
         <ul>
             <li><a href="#" class="card card--hoverable card--glow-green">Haqimizda</a></li>
             <li><a href="#" class="card card--hoverable card--glow-green">Maqolalar</a></li>

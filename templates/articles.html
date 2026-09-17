@@ -72,10 +72,30 @@
 
     .card-meta .rate {
         color: var(--amber);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
 
     .card-meta .dot {
         opacity: 0.5;
+    }
+
+    .card-meta svg,
+    .card-footer__author svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+    }
+
+    .card-meta .rate svg {
+        fill: currentColor;
+        stroke-width: 1.5;
     }
 
     .card-title {
@@ -120,6 +140,9 @@
     }
 
     .card-footer__author {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         color: var(--text-dim);
     }
 
@@ -165,7 +188,7 @@
         list-style: none;
     }
 
-    .sidebar-box li+li {
+    .sidebar-box li + li {
         border-top: 1px solid var(--card-border);
     }
 
@@ -184,6 +207,7 @@
 
     .sidebar-box a:hover {
         color: var(--green);
+        background: rgba(0, 255, 163, 0.05);
     }
 
     .sidebar-box a span {
@@ -194,6 +218,7 @@
     }
 
     .sidebar-box__empty {
+        display: block;
         color: var(--text-dim);
         font-size: 0.88rem;
         padding: 12px var(--space-sm);
@@ -219,10 +244,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.4rem;
         margin: 0 auto var(--space-sm);
         background: rgba(0, 255, 163, 0.1);
         border: 1px solid rgba(0, 255, 163, 0.25);
+    }
+
+    .empty-state .empty-icon svg {
+        width: 25px;
+        height: 25px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        color: var(--green);
     }
 
     .empty-state p {
@@ -323,28 +358,25 @@
 
 {% block content %}
 
-<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
     <a href="{% url 'home' %}">Uy</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">Maqolalar</span>
 </nav>
 
-<!-- ===== HERO ===== -->
-
 <header class="page-hero">
     <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Kutubxona</span>
     <h1 class="fade-up" style="animation-delay:.15s">Barcha <span class="highlight">maqolalar</span></h1>
-    <p class="fade-up" style="animation-delay:.25s">Iqtisodiyot, moliya, investitsiya va biznes bo'yicha eng sifatli
-        va amaliy maqolalar</p>
+    <p class="fade-up" style="animation-delay:.25s">
+        Iqtisodiyot, moliya, investitsiya va biznes bo'yicha sifatli va amaliy maqolalar
+    </p>
 </header>
 
 <section class="section">
     <div class="cat-layout">
 
         <!-- ===== ASOSIY QISM ===== -->
-
         <div>
-
             <div class="section-head">
                 <h2 class="section-title">So'nggi maqolalar</h2>
                 <span class="section-link mono" style="color:var(--text-dim); cursor:default; text-decoration:none;">
@@ -356,26 +388,51 @@
                 {% for article in articles %}
                 <article class="card card--hoverable card--glow-cyan article-card reveal">
 
-                    <a href="{{ article.get_absolute_url }}">
+                    <a href="{{ article.get_absolute_url }}" aria-label="{{ article.title }}">
+                        {% if article.image %}
                         <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+                        {% else %}
+                        <div class="image-placeholder" aria-hidden="true"></div>
+                        {% endif %}
                         <span class="article-card__category">{{ article.category.title }}</span>
                     </a>
 
                     <div class="card-body">
-
                         <div class="card-meta">
-                            <span>👁 {{ article.views }}</span>
-                            <span class="dot">•</span>
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                {{ article.views }}
+                            </span>
 
                             {% if article.average_rate > 0 %}
-                            <span class="rate">⭐ {{ article.average_rate }} ({{ article.rate_count }})</span>
-                            <span class="dot">•</span>
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span class="rate">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L12 3Z" />
+                                </svg>
+                                {{ article.average_rate }} ({{ article.rate_count }})
+                            </span>
                             {% endif %}
 
-                            <span>💬 {{ article.comment_count }}</span>
-                            <span class="dot">•</span>
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 8.5 8.5 0 0 1-6.5-3L3 18l1.2-3A8.5 8.5 0 1 1 21 11.5Z" />
+                                </svg>
+                                {{ article.comment_count }}
+                            </span>
 
-                            <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M8 3v4M16 3v4M3 10h18" />
+                                </svg>
+                                {{ article.created_at|date:"d.m.Y" }}
+                            </span>
                         </div>
 
                         <h3 class="card-title">
@@ -387,24 +444,39 @@
                         {% if article.tags.exists %}
                         <div class="card-tags">
                             {% for tag in article.tags.all|slice:":3" %}
-                            <span class="tag">{{ tag.title }}</span>
+                            <span class="tag">#{{ tag.title }}</span>
                             {% endfor %}
                         </div>
                         {% endif %}
 
                         <div class="card-footer">
-                            <span class="card-footer__author">✍️ {{ article.author.profile.full_name }}</span>
+                            <span class="card-footer__author">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                {{ article.author.profile.full_name }}
+                            </span>
+
                             <a href="{{ article.get_absolute_url }}" class="card-footer__read">
                                 Batafsil
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
                             </a>
                         </div>
                     </div>
-
                 </article>
+
                 {% empty %}
                 <div class="empty-state">
-                    <div class="empty-icon" aria-hidden="true">📄</div>
-                    <p>Hozirda platformada maqolalar yo'q</p>
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 3h9l3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                            <path d="M14 3v4h4M8 12h8M8 16h6" />
+                        </svg>
+                    </div>
+                    <p>Hozirda maqolalar mavjud emas</p>
                 </div>
                 {% endfor %}
             </div>
@@ -413,58 +485,77 @@
             <nav class="pagination reveal" aria-label="Sahifalash">
 
                 {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}" class="pagination__btn pagination__btn--prev">
-                    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                <a href="?page={{ page_obj.previous_page_number }}"
+                    class="pagination__btn pagination__btn--prev"
+                    aria-label="Oldingi sahifa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
                     <span>Oldingi</span>
                 </a>
                 {% else %}
-                <span class="pagination__btn pagination__btn--disabled">
-                    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                <span class="pagination__btn pagination__btn--disabled" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
                     <span>Oldingi</span>
                 </span>
                 {% endif %}
 
                 <div class="pagination__pages">
                     {% if page_obj.number > 3 %}
-                    <a href="?page=1" class="pagination__page">1</a>
-                    {% if page_obj.number > 4 %}<span class="pagination__gap">…</span>{% endif %}
+                    <a href="?page=1" class="pagination__page" aria-label="1-sahifa">1</a>
+                    {% if page_obj.number > 4 %}
+                    <span class="pagination__gap" aria-hidden="true">…</span>
+                    {% endif %}
                     {% endif %}
 
                     {% for num in page_obj.paginator.page_range %}
                         {% if num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
                             {% if num == page_obj.number %}
-                            <span class="pagination__page pagination__page--active">{{ num }}</span>
+                            <span class="pagination__page pagination__page--active"
+                                aria-current="page">{{ num }}</span>
                             {% else %}
-                            <a href="?page={{ num }}" class="pagination__page">{{ num }}</a>
+                            <a href="?page={{ num }}" class="pagination__page"
+                                aria-label="{{ num }}-sahifa">{{ num }}</a>
                             {% endif %}
                         {% endif %}
                     {% endfor %}
 
                     {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
-                    {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}<span class="pagination__gap">…</span>{% endif %}
-                    <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination__page">{{ page_obj.paginator.num_pages }}</a>
+                    {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
+                    <span class="pagination__gap" aria-hidden="true">…</span>
+                    {% endif %}
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination__page"
+                        aria-label="{{ page_obj.paginator.num_pages }}-sahifa">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
                     {% endif %}
                 </div>
 
                 {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}" class="pagination__btn pagination__btn--next">
+                <a href="?page={{ page_obj.next_page_number }}"
+                    class="pagination__btn pagination__btn--next"
+                    aria-label="Keyingi sahifa">
                     <span>Keyingi</span>
-                    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
                 </a>
                 {% else %}
-                <span class="pagination__btn pagination__btn--disabled">
+                <span class="pagination__btn pagination__btn--disabled" aria-hidden="true">
                     <span>Keyingi</span>
-                    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
                 </span>
                 {% endif %}
 
             </nav>
             {% endif %}
-
         </div>
 
         <!-- ===== SIDEBAR ===== -->
-
         <aside>
 
             <div class="card sidebar-box reveal">
@@ -478,7 +569,7 @@
                         </a>
                     </li>
                     {% empty %}
-                    <li class="sidebar-box__empty">Hozirda kategoriyalar yo'q</li>
+                    <li class="sidebar-box__empty">Hozirda kategoriyalar mavjud emas</li>
                     {% endfor %}
                 </ul>
             </div>
@@ -487,15 +578,14 @@
                 <h3>Teglar</h3>
                 <div class="sidebar-box__tags">
                     {% for tag in tags %}
-                    <span class="tag">{{ tag.title }}</span>
+                    <span class="tag">#{{ tag.title }}</span>
                     {% empty %}
-                    <span class="sidebar-box__empty" style="padding:0;">Hozirda teglar yo'q</span>
+                    <span class="sidebar-box__empty" style="padding:0;">Hozirda teglar mavjud emas</span>
                     {% endfor %}
                 </div>
             </div>
 
         </aside>
-
     </div>
 </section>
 

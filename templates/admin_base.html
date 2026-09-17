@@ -1119,7 +1119,7 @@
             }
 
             .primary-nav::before {
-                content: 'MENU';
+                content: 'MENYU';
                 display: block;
                 padding: 8px 10px 10px;
                 font-family: 'JetBrains Mono', monospace;
@@ -1278,7 +1278,7 @@
 
 <body>
 
-    <a class="skip-link" href="#main">Uy</a>
+    <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
 
     <div class="aurora" aria-hidden="true">
         <div class="blob blob--1"></div>
@@ -1303,7 +1303,7 @@
                 <span>iqtisodiybilim.uz</span>
             </a>
 
-            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav">
+            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menyuni ochish">
                 <span></span>
                 <span class="visually-hidden">Menyu</span>
             </button>
@@ -1414,12 +1414,14 @@
             primaryNav.classList.remove('is-open');
             navToggle.classList.remove('is-open');
             navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.setAttribute('aria-label', 'Menyuni ochish');
         }
 
         navToggle.addEventListener('click', () => {
             const isOpen = primaryNav.classList.toggle('is-open');
             navToggle.classList.toggle('is-open', isOpen);
             navToggle.setAttribute('aria-expanded', isOpen);
+            navToggle.setAttribute('aria-label', isOpen ? 'Menyuni yopish' : 'Menyuni ochish');
         });
 
         /* Mobil menyuda link tanlanganda panel yopiladi */

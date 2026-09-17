@@ -5,6 +5,7 @@
 {% block title %}Profilni tahrirlash - iqtisodiybilim.uz{% endblock %}
 
 {% block extra_css %}
+
 <style>
     .settings-wrap {
         max-width: 720px;
@@ -15,7 +16,8 @@
         padding: 8px;
     }
 
-    /* ---- Avatar bo'limi ---- */
+    /* ---- Profil rasmi ---- */
+
     .avatar-section {
         display: flex;
         align-items: center;
@@ -111,6 +113,7 @@
     }
 
     /* ---- Forma qismi ---- */
+
     .form-body {
         padding: var(--space-lg);
     }
@@ -202,11 +205,12 @@
         min-height: 120px;
     }
 </style>
+
 {% endblock %}
 
 {% block content %}
 
-<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
     <a href="{% url 'home' %}">Uy</a>
     <span aria-hidden="true">/</span>
     <a href="{% url 'my_profile' %}">Profilim</a>
@@ -216,56 +220,95 @@
 
 <header class="page-hero">
     <span class="eyebrow eyebrow--cyan fade-up" style="animation-delay:.05s">Sozlamalar</span>
-    <h1 class="fade-up" style="animation-delay:.15s">Profilni <span class="highlight">tahrirlash</span></h1>
-    <p class="fade-up" style="animation-delay:.25s">Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni
-        to'liq qiling</p>
+
+    <h1 class="fade-up" style="animation-delay:.15s">
+        Profilni <span class="highlight">tahrirlash</span>
+    </h1>
+
+    <p class="fade-up" style="animation-delay:.25s">
+        Shaxsiy ma'lumotlaringizni yangilab boring va profilingizni to'liq qiling
+    </p>
 </header>
 
 <section class="section" style="padding-top:0">
     <div class="settings-wrap">
+
         <div class="card settings-card reveal">
+
             <form method="post" enctype="multipart/form-data" id="profileForm">
+
                 {% csrf_token %}
 
-                <!-- ===== AVATAR ===== -->
+                <!-- ===== PROFIL RASMI ===== -->
 
                 <div class="avatar-section">
-                    <div class="avatar-img-wrap">
-                        <img src="{% if form.instance.profile_image %}{{ form.instance.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
-                            alt="Avatar" id="avatarPreview">
 
-                        <label class="avatar-upload-btn" for="{{ form.profile_image.id_for_label }}"
-                            title="Rasm o'zgartirish">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <div class="avatar-img-wrap">
+
+                        <img
+                            src="{% if form.instance.profile_image %}{{ form.instance.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
+                            alt="Profil rasmi"
+                            id="avatarPreview"
+                        >
+
+                        <label
+                            class="avatar-upload-btn"
+                            for="{{ form.profile_image.id_for_label }}"
+                            title="Profil rasmini o'zgartirish"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                            >
                                 <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
                             </svg>
-                            <span class="visually-hidden">Rasmni o'zgartirish</span>
+
+                            <span class="visually-hidden">
+                                Profil rasmini o'zgartirish
+                            </span>
                         </label>
+
                     </div>
 
                     <div class="avatar-section-info">
+
                         <h3>{{ form.instance.full_name }}</h3>
+
                         <p>{{ form.instance.email }}</p>
 
-                        <label class="avatar-file-label" for="{{ form.profile_image.id_for_label }}">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z" />
+                        <label
+                            class="avatar-file-label"
+                            for="{{ form.profile_image.id_for_label }}"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                            >
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z" />
                                 <circle cx="12" cy="13" r="4" />
                             </svg>
+
                             Rasm tanlash
                         </label>
 
                         {{ form.profile_image }}
+
                     </div>
+
                 </div>
 
-                <!-- ===== FORM ===== -->
+                <!-- ===== SHAXSIY MA'LUMOTLAR ===== -->
 
                 <div class="form-body">
-                    <div class="form-section-label">Shaxsiy ma'lumotlar</div>
+
+                    <div class="form-section-label">
+                        Shaxsiy ma'lumotlar
+                    </div>
 
                     <div class="field-row">
+
                         <div class="field-group">
                             {{ form.first_name.label_tag }}
                             {{ form.first_name }}
@@ -275,51 +318,88 @@
                             {{ form.last_name.label_tag }}
                             {{ form.last_name }}
                         </div>
+
                     </div>
 
                     <div class="field-group">
+
                         {{ form.bio.label_tag }}
+
                         {{ form.bio }}
-                        <div class="field-hint">{{ form.bio.help_text }}</div>
+
+                        <div class="field-hint">
+                            {{ form.bio.help_text }}
+                        </div>
+
                     </div>
 
                     <hr class="form-divider">
 
                     <div class="form-actions">
-                        <button type="submit" class="btn btn--glow btn-save">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round"
-                                stroke-linejoin="round">
+
+                        <button
+                            type="submit"
+                            class="btn btn--glow btn-save"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                stroke="currentColor"
+                                fill="none"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
                                 <path d="M20 6 9 17l-5-5" />
                             </svg>
+
                             Saqlash
                         </button>
 
-                        <a href="{% url 'my_profile' %}" class="btn btn--outline" id="btnCancel">
+                        <a
+                            href="{% url 'my_profile' %}"
+                            class="btn btn--outline"
+                            id="btnCancel"
+                        >
                             Bekor qilish
                         </a>
+
                     </div>
+
                 </div>
 
             </form>
+
         </div>
+
     </div>
 </section>
 
 {% endblock %}
 
 {% block extra_js %}
+
 <script>
     /* ---- Rasm tanlaganda oldindan ko'rish ---- */
-    const profileImageInput = document.getElementById('{{ form.profile_image.id_for_label }}');
+
+    const profileImageInput = document.getElementById(
+        '{{ form.profile_image.id_for_label }}'
+    );
+
     const avatarPreview = document.getElementById('avatarPreview');
+
     if (profileImageInput) {
         profileImageInput.addEventListener('change', function (e) {
             const file = e.target.files[0];
+
             if (file) {
                 avatarPreview.src = URL.createObjectURL(file);
             }
         });
     }
 </script>
+
 {% endblock %}

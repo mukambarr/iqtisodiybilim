@@ -113,7 +113,7 @@
 
 {% block content %}
 
-<nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkichi">
     <a href="{% url 'home' %}">Uy</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">Haqimizda</span>
@@ -122,8 +122,12 @@
 <!-- ===== HERO ===== -->
 
 <header class="page-hero">
-    <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Biz haqimizda</span>
-    <h1 class="fade-up" style="animation-delay:.15s">Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz</h1>
+    <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Haqimizda</span>
+
+    <h1 class="fade-up" style="animation-delay:.15s">
+        Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz
+    </h1>
+
     <p class="fade-up" style="animation-delay:.25s">
         Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish
     </p>
@@ -147,10 +151,12 @@
                 <strong>iqtisodiybilim.uz</strong> 2026-yilda tashkil etilgan bo'lib, O'zbekistonda iqtisodiy
                 savodxonlikni oshirishga qaratilgan mustaqil platformadir
             </p>
+
             <p>
                 Biz murakkab iqtisodiy tushunchalarni sodda misollar va real hayotiy vaziyatlar orqali
                 tushuntiramiz. Maqsad - bilimni faqat o'qish emas, balki amalda qo'llash
             </p>
+
             <p>
                 Platformamiz doimiy ravishda yangilanib boradi va foydalanuvchilarga eng so'nggi iqtisodiy
                 tahlillar hamda amaliy bilimlarni yetkazishga intiladi
@@ -158,23 +164,52 @@
         </div>
 
         <dl class="stat-grid">
+
             <div class="card stat-card reveal">
-                <dt><strong class="stat-number counter" data-target="2026">0</strong></dt>
-                <dd><span>Tashkil etilgan</span></dd>
+                <dt>
+                    <strong class="stat-number counter" data-target="2026">0</strong>
+                </dt>
+                <dd>
+                    <span>Tashkil etilgan</span>
+                </dd>
             </div>
+
             <div class="card stat-card reveal">
-                <dt><strong class="stat-number counter" data-target="10" data-suffix="+">0</strong></dt>
-                <dd><span>Maqolalar</span></dd>
+                <dt>
+                    <strong class="stat-number counter" data-target="10" data-suffix="+">0</strong>
+                </dt>
+                <dd>
+                    <span>Maqolalar</span>
+                </dd>
             </div>
+
             <div class="card stat-card reveal">
-                <dt><strong class="stat-number counter" data-target="1000" data-suffix="+" data-compact="true">0
-                    </strong></dt>
-                <dd><span>O'quvchilar</span></dd>
+                <dt>
+                    <strong
+                        class="stat-number counter"
+                        data-target="1000"
+                        data-suffix="+"
+                        data-compact="true"
+                    >0</strong>
+                </dt>
+                <dd>
+                    <span>O'quvchilar</span>
+                </dd>
             </div>
+
             <div class="card stat-card reveal">
-                <dt><strong class="stat-number counter" data-target="90" data-suffix="%">0</strong></dt>
-                <dd><span>Foydali deb topilgan</span></dd>
+                <dt>
+                    <strong
+                        class="stat-number counter"
+                        data-target="90"
+                        data-suffix="%"
+                    >0</strong>
+                </dt>
+                <dd>
+                    <span>Foydali deb topilgan</span>
+                </dd>
             </div>
+
         </dl>
 
     </div>
@@ -200,8 +235,11 @@
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
             </span>
+
             <h3>Sodda tushuntirish</h3>
-            <p>Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz</p>
+            <p>
+                Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz
+            </p>
         </article>
 
         <article class="card card--hoverable card--glow-cyan mission-card reveal">
@@ -212,8 +250,11 @@
                     <circle cx="12" cy="12" r="1" />
                 </svg>
             </span>
+
             <h3>Amaliy foyda</h3>
-            <p>O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz</p>
+            <p>
+                O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz
+            </p>
         </article>
 
         <article class="card card--hoverable card--glow-magenta mission-card reveal">
@@ -223,8 +264,11 @@
                     <rect x="5" y="11" width="14" height="10" rx="2" />
                 </svg>
             </span>
+
             <h3>Ishonch</h3>
-            <p>Ochiq, to'g'ri va ishonchli kontent yaratamiz</p>
+            <p>
+                Ochiq, to'g'ri va ishonchli kontent yaratamiz
+            </p>
         </article>
 
     </div>
@@ -233,13 +277,13 @@
 
 <hr class="section-divider">
 
-<!-- ===== QADRIYATLARIMIZ ===== -->
+<!-- ===== TAMOYILLARIMIZ ===== -->
 
 <section class="section" aria-labelledby="values-heading">
 
     <div class="section-head">
         <div>
-            <span class="section-kicker">Printsiplar</span>
+            <span class="section-kicker">Tamoyillar</span>
             <h2 id="values-heading" class="section-title">Ish tamoyillarimiz</h2>
         </div>
     </div>
@@ -249,21 +293,27 @@
         <div class="value-row">
             <div>
                 <h3>Faktlarga asoslangan kontent</h3>
-                <p>Har bir maqola tekshirilgan manba va real ma'lumotlar asosida tayyorlanadi</p>
+                <p>
+                    Har bir maqola tekshirilgan manba va real ma'lumotlar asosida tayyorlanadi
+                </p>
             </div>
         </div>
 
         <div class="value-row">
             <div>
                 <h3>Doimiy o'sish</h3>
-                <p>Platforma va kontent sifatini o'quvchilar fikri asosida muntazam yaxshilab boramiz</p>
+                <p>
+                    Platforma va kontent sifatini o'quvchilar fikri asosida muntazam yaxshilab boramiz
+                </p>
             </div>
         </div>
 
         <div class="value-row">
             <div>
                 <h3>Ochiqlik</h3>
-                <p>Har kim, har qanday darajada bilim olishi mumkin bo'lgan ochiq muhit yaratamiz</p>
+                <p>
+                    Har kim, har qanday darajada bilim olishi mumkin bo'lgan ochiq muhit yaratamiz
+                </p>
             </div>
         </div>
 

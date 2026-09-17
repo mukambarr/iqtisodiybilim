@@ -353,7 +353,7 @@
         border-color: rgba(0, 255, 163, 0.35);
     }
 
-    /* ---- Tavsiya etilgan maqolalar ---- */
+    /* ---- Tavsiya etiladi ---- */
     .related-section {
         max-width: 900px;
         margin-top: 56px;
@@ -748,7 +748,7 @@
 
 <div class="article-detail-wrap">
 
-    <nav class="breadcrumb" aria-label="Yo'l ko'rsatkich">
+    <nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
         <a href="{% url 'home' %}">Uy</a>
         <span aria-hidden="true">/</span>
         <a href="{% url 'articles' %}">Maqolalar</a>
@@ -765,7 +765,7 @@
             {{ article.category.title }}
         </a>
         <span class="article-category-note">
-            Ushbu kategoriyada {{ article.category.article_category.count }} ta maqola
+            {{ article.category.article_category.count }} ta maqola shu kategoriyada
         </span>
 
         <h1 class="article-main-title">{{ article.title }}</h1>
@@ -773,28 +773,28 @@
         <!-- META -->
         <div class="article-meta-row">
             <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="16" rx="2" />
                     <path d="M8 3v4M16 3v4M3 10h18" />
                 </svg>
                 <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:"d F Y" }}</time>
             </span>
             <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 7v5l3 3" />
                 </svg>
                 {{ reading_time }} daqiqa o'qish
             </span>
             <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
                     <circle cx="12" cy="12" r="3" />
                 </svg>
                 {{ article.views }} ko'rishlar
             </span>
             <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
                 </svg>
@@ -803,11 +803,16 @@
 
             {% if article.average_rate %}
             <span class="rating-badge">
-                ⭐ {{ article.average_rate }}
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    style="width:14px;height:14px;stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;">
+                    <path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3Z" />
+                </svg>
+                {{ article.average_rate }}
                 <small>({{ article.rate_count }})</small>
             </span>
             {% else %}
-            <span class="rating-badge rating-badge--empty">Hali baholanmagan</span>
+            <span class="rating-badge rating-badge--empty">Hali baho berilmagan</span>
             {% endif %}
         </div>
 
@@ -817,15 +822,15 @@
             <form action="{% url 'toggle_save_article' article.id %}" method="post" style="display:inline-block;">
                 {% csrf_token %}
                 <button type="submit" class="btn {% if is_saved %}btn--glow{% else %}btn--outline{% endif %} btn-save">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                     </svg>
-                    {% if is_saved %}Saqlanganlardan olib tashlash{% else %}Saqlab qo'yish{% endif %}
+                    {% if is_saved %}Saqlanganlardan olib tashlash{% else %}Saqlash{% endif %}
                 </button>
             </form>
             {% else %}
             <a href="{% url 'login' %}?next={{ request.path }}" class="save-login-hint">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                 </svg>
                 Maqolani saqlash uchun tizimga kiring
@@ -860,12 +865,12 @@
         {% if article.image %}
         <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
         {% else %}
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <circle cx="8.5" cy="8.5" r="1.5" />
             <path d="M21 15l-5-5L5 21" />
         </svg>
-        <span>Ushbu maqola uchun rasm yuklanmagan</span>
+        <span>Ushbu maqola uchun rasm mavjud emas</span>
         {% endif %}
     </div>
 
@@ -880,11 +885,11 @@
             <div class="prose">{{ article.description|linebreaks }}</div>
             {% else %}
             <div class="empty-note">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <path d="M14 2v6h6" />
                 </svg>
-                Ushbu maqola uchun matn hali qo'shilmagan
+                Ushbu maqola uchun matn mavjud emas
             </div>
             {% endif %}
 
@@ -893,11 +898,11 @@
                 <h4>Teglar</h4>
                 {% if article.tags.all %}
                 {% for tag in article.tags.all %}
-                <span class="tag-pill">{{ tag.title }}</span>
+                <span class="tag-pill">#{{ tag.title }}</span>
                 {% endfor %}
                 {% else %}
                 <div class="empty-note">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path
                             d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
                         <circle cx="7.5" cy="7.5" r="1.5" />
@@ -909,7 +914,7 @@
 
             <!-- RELATED -->
             <div class="related-section">
-                <h3>Tavsiya etilgan maqolalar</h3>
+                <h3>Tavsiya etiladi</h3>
                 {% if related_articles %}
                 <div class="related-grid">
                     {% for ra in related_articles %}
@@ -925,7 +930,15 @@
                             {% endif %}
                             <h4>{{ ra.title }}</h4>
                             <div class="related-meta">
-                                <span>👁 {{ ra.views }}</span>
+                                <span style="display:inline-flex;align-items:center;gap:5px;">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true"
+                                        style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">
+                                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    {{ ra.views }}
+                                </span>
                                 <span>•</span>
                                 <span>{{ ra.created_at|date:"d.m.Y" }}</span>
                             </div>
@@ -935,11 +948,11 @@
                 </div>
                 {% else %}
                 <div class="empty-note">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.3-4.3" />
                     </svg>
-                    Hozircha shu mavzuda tavsiya etiladigan boshqa maqola yo'q
+                    Hozircha tavsiya etiladigan boshqa maqolalar mavjud emas
                 </div>
                 {% endif %}
             </div>
@@ -974,8 +987,16 @@
                         <form action="{% url 'delete_comment' comment.id %}" method="post" style="display:inline;">
                             {% csrf_token %}
                             <button type="submit" class="btn-delete-comment"
-                                onclick="return confirm('Haqiqatan ham ushbu izohni o\'chirmoqchimisiz?');">
-                                ❌ O'chirish
+                                onclick="return confirm('Haqiqatan ham ushbu izohni o\'chirmoqchimisiz?');"
+                                aria-label="Izohni o'chirish">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
+                                    style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2M19 6l-1 15H6L5 6" />
+                                    <path d="M10 11v6M14 11v6" />
+                                </svg>
+                                O'chirish
                             </button>
                         </form>
                         {% endif %}
@@ -984,11 +1005,11 @@
                 </div>
                 {% empty %}
                 <div class="empty-note">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                         <circle cx="12" cy="7" r="4" />
                     </svg>
-                    Hozircha izohlar yo'q - birinchi bo'lib fikringizni bildiring
+                    Hozircha izohlar mavjud emas - birinchi bo'lib fikringizni bildiring
                 </div>
                 {% endfor %}
 
@@ -1014,7 +1035,7 @@
                 </div>
                 {% else %}
                 <div class="card login-note">
-                    <p>Izoh qoldirish uchun tizimga kirish kerak</p>
+                    <p>Izoh qoldirish uchun tizimga kiring</p>
                     <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn--outline">Kirish</a>
                 </div>
                 {% endif %}
@@ -1057,12 +1078,12 @@
                 {% if tags %}
                 <div>
                     {% for tag in tags %}
-                    <span class="tag-pill">{{ tag.title }}</span>
+                    <span class="tag-pill">#{{ tag.title }}</span>
                     {% endfor %}
                 </div>
                 {% else %}
                 <div class="sidebar-tags-empty">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path
                             d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
                         <circle cx="7.5" cy="7.5" r="1.5" />
@@ -1070,9 +1091,8 @@
                     <span>Hozirda teglar mavjud emas</span>
                 </div>
                 {% endif %}
-            </div>
+            </div> <br>
 
-            <br>
 
             <!-- KATEGORIYALAR -->
             <div class="card sidebar-widget">
