@@ -1596,7 +1596,7 @@
                 } else if (compact) {
                     display = formatCompactNumber(value);
                 } else {
-                    display = Math.round(value).toLocaleString('en-US');
+                    display = Math.round(value).toString();
                 }
                 el.textContent = display + suffix;
                 if (progress < 1) requestAnimationFrame(tick);

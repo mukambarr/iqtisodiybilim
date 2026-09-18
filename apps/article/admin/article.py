@@ -18,3 +18,11 @@ class ArticleAdmin(admin.ModelAdmin):
     list_filter = ('author',)
     filter_horizontal = ('tags',)
     autocomplete_fields = ('author', 'category',)
+    readonly_fields = (
+        "id",
+        "views",
+        "average_rate",
+        "rate_count",
+        "comment_count",
+        "created_at",
+    )

@@ -8,3 +8,9 @@ class CommentAdmin(admin.ModelAdmin):
     search_fields = ('article__title', 'user__email', 'rate',)
     autocomplete_fields = ('user', 'article',)
     list_filter = ('rate',)
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

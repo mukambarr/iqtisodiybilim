@@ -16,11 +16,9 @@ class ContactAdmin(admin.ModelAdmin):
         'email',
         'telegram_username',
     )
-    readonly_fields = (
-        "id",
-        "full_name",
-        "email",
-        "telegram_username",
-        "message",
-        "created_at",
-    )
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_add_permission(self, request):
+        return False

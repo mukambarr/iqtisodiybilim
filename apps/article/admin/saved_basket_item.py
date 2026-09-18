@@ -7,3 +7,9 @@ class SavedBasketItemAdmin(admin.ModelAdmin):
     list_display = ('id', 'saved_basket__user__email', 'article__title', 'created_at',)
     search_fields = ('saved_basket__user__email', 'article__title',)
     autocomplete_fields = ('saved_basket', 'article',)
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
