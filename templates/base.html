@@ -16,7 +16,7 @@
 
     <meta name="robots" content="index, follow">
 
-    <meta name="theme-color" content="#05060A">
+    <meta name="theme-color" content="#7F1633">
 
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
 
@@ -1268,6 +1268,147 @@
                 --hero-py: var(--space-lg);
             }
         }
+    
+        /* ============================================================
+           IBU BRAND REFRESH — Tangerine + Plum
+           Shared visual system for every page. Functional templates
+           and Django routes remain unchanged.
+           ============================================================ */
+        :root {
+            --bg: #FFF9F3;
+            --card: #FFFFFF;
+            --card-hover: #FFF1E4;
+            --card-border: rgba(127, 22, 51, 0.14);
+            --green: #F89847;
+            --magenta: #7F1633;
+            --cyan: #F89847;
+            --amber: #F89847;
+            --text: #35101F;
+            --text-dim: #755D65;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            cursor: auto;
+        }
+
+        .aurora, .noise, #particle-canvas,
+        .cursor-dot, .cursor-ring { display: none !important; }
+
+        .site-header {
+            background: rgba(255, 249, 243, 0.96);
+            backdrop-filter: none;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .site-header.is-scrolled {
+            box-shadow: 0 5px 18px rgba(53, 16, 31, 0.07);
+            border-bottom-color: var(--card-border);
+        }
+        .scroll-progress {
+            height: 3px;
+            background: var(--magenta);
+        }
+        .brand {
+            color: var(--magenta);
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.06em;
+        }
+        .brand .brand-dot {
+            color: var(--green);
+            text-shadow: none;
+            animation: none;
+        }
+        .primary-nav a:not(.btn)::after {
+            background: var(--green);
+            box-shadow: none;
+        }
+        .primary-nav a:hover,
+        .primary-nav a.is-active { color: var(--magenta); }
+
+        .btn { border-radius: 7px; }
+        .btn--glow {
+            background: var(--magenta);
+            color: #FFFFFF;
+            box-shadow: none;
+            animation: none;
+        }
+        .btn--glow:hover {
+            background: var(--green);
+            color: var(--magenta);
+            box-shadow: none;
+            transform: translateY(-1px);
+        }
+        .btn--outline {
+            color: var(--magenta);
+            border-color: rgba(127, 22, 51, 0.28);
+        }
+        .btn--outline:hover {
+            color: var(--magenta);
+            border-color: var(--green);
+            background: rgba(248, 152, 71, 0.10);
+        }
+        .btn--ghost { color: var(--text-dim); }
+        .card, .home-cta {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 5px 22px rgba(53, 16, 31, 0.045);
+            backdrop-filter: none;
+        }
+        .card--hoverable:hover {
+            border-color: rgba(248, 152, 71, 0.65);
+            box-shadow: 0 10px 28px rgba(53, 16, 31, 0.08);
+            transform: translateY(-3px);
+        }
+        .section-kicker, .section-link,
+        .card-title a:hover, .mini-card__body a:hover,
+        .sidebar-box ul a:hover { color: var(--magenta); }
+        .category-badge, .tag {
+            color: var(--magenta);
+            background: rgba(248, 152, 71, 0.18);
+            border-color: rgba(248, 152, 71, 0.35);
+        }
+        .eyebrow--green, .eyebrow--cyan, .eyebrow--magenta {
+            color: var(--magenta);
+            background: rgba(248, 152, 71, 0.12);
+            border-color: rgba(248, 152, 71, 0.45);
+        }
+        .eyebrow::before { background: var(--green); box-shadow: none; }
+        .icon-badge, .rank-badge {
+            color: var(--magenta);
+            background: rgba(248, 152, 71, 0.18);
+            box-shadow: none;
+        }
+        .section-divider { border-top-color: var(--card-border); }
+        .site-footer {
+            background: var(--magenta);
+            color: #FFFFFF;
+        }
+        .site-footer .brand, .site-footer .footer-col a,
+        .site-footer .footer-brand p, .site-footer .footer-bottom {
+            color: #FFFFFF;
+        }
+        .site-footer .brand .brand-dot { color: var(--green); }
+        .site-footer .footer-col a:hover { color: var(--green); }
+        .home-cta::before { display: none; }
+        .home-cta { background: #FFFFFF; }
+        .nav-toggle { border-color: var(--card-border); }
+        .nav-toggle span, .nav-toggle span::before,
+        .nav-toggle span::after { background: var(--magenta); }
+        .nav-toggle.is-open span { background: transparent; }
+        .nav-toggle.is-open span::before,
+        .nav-toggle.is-open span::after { background: var(--magenta); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
 
     {% block extra_css %}
@@ -1370,8 +1511,8 @@
 
             <div class="footer-brand">
                 <a class="brand" href="{% url 'home' %}">
-                    <span class="brand-dot" aria-hidden="true">●</span>
-                    <span>iqtisodiybilim.uz</span>
+                    <span class="brand-dot" aria-hidden="true">I</span>
+                    <span>BU</span>
                 </a>
                 <p>Moliya, investitsiya, biznes va iqtisodiyotni sodda til bilan tushuntiruvchi O'zbekiston platformasi
                 </p>
