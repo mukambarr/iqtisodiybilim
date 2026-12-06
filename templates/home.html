@@ -132,6 +132,36 @@
         .finance-cta { align-items:flex-start; flex-direction:column; }
         .finance-hero-actions .btn { width:100%; text-align:center; }
     }
+
+    /* IBU editorial homepage: restrained, formal, and consistent */
+    .finance-home { --home-line: rgba(255,255,255,.12); }
+    .finance-home, .finance-home * { box-shadow:none !important; text-shadow:none !important; animation:none !important; }
+    .finance-home a { transition:color .15s ease,border-color .15s ease,background .15s ease; }
+    .finance-eyebrow,.finance-kicker { color:#F89847; letter-spacing:.08em; }
+    .finance-eyebrow::before { background:#F89847; }
+    .finance-hero { padding:clamp(52px,7vw,88px) 0 68px; }
+    .finance-hero h1 { font-family:'Manrope',sans-serif; font-weight:800; letter-spacing:-.045em; }
+    .finance-hero h1 span { color:#F89847; }
+    .finance-hero-note { background:#191A1D; border:1px solid var(--home-line); border-radius:8px; }
+    .finance-hero-note::after { content:none !important; }
+    .finance-note-label { color:#F89847; }
+    .finance-divider { border-color:var(--home-line); }
+    .finance-section-head h2,.finance-feature h3,.finance-article h3,.finance-popular h3,.finance-note-title,.finance-cta h2 { font-family:'Manrope',sans-serif; letter-spacing:-.025em; }
+    .finance-section-link { color:#F89847; }
+    .finance-feature,.finance-article,.finance-popular,.finance-sidebar { background:#191A1D; border:1px solid var(--home-line); border-radius:8px; }
+    .finance-feature-media,.finance-article-image { background:#202125; }
+    .finance-tag { color:#F89847; border-color:rgba(248,152,71,.35); border-radius:3px; }
+    .finance-article:hover { transform:none; border-color:#F89847; }
+    .finance-article-image img { transition:none; }
+    .finance-article:hover .finance-article-image img { transform:none; }
+    .finance-category { background:#191A1D; border:1px solid var(--home-line); border-radius:5px; }
+    .finance-category:hover { color:#F89847; border-color:#F89847; }
+    .finance-event-date { color:#F89847; border-color:rgba(248,152,71,.35); border-radius:5px; }
+    .finance-tag-list .tag { background:#202125; border-radius:3px; }
+    .finance-cta { background:#191A1D; border:1px solid rgba(127,22,51,.65); border-radius:8px; }
+    .finance-hero-actions .btn--glow,.finance-cta .btn--glow { background:#F89847; color:#171311; }
+    @media (prefers-reduced-motion:reduce) { .finance-home * { transition:none !important; } }
+
 </style>
 {% endblock %}
 
