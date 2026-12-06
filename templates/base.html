@@ -8,7 +8,7 @@
 
     <!-- maximum-scale=1.0, user-scalable=no: pinch-zoom fixed elementlar (aurora/particle-canvas/cursor)
          ustida dizaynni cho'zib/siljitib yubormasligi uchun. Tugmalar, tap, scroll — bularga ta'sir qilmaydi. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Uy - iqtisodiybilim.uz{% endblock %}</title>
 
@@ -16,7 +16,7 @@
 
     <meta name="robots" content="index, follow">
 
-    <meta name="theme-color" content="#05060A">
+    <meta name="theme-color" content="#0B1118">
 
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
 
@@ -63,14 +63,14 @@
            ============================================================ */
         :root {
             /* Ranglar */
-            --bg: #05060A;
-            --card: rgba(20, 22, 32, 0.55);
-            --card-hover: rgba(24, 26, 38, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --green: #00FFA3;
-            --magenta: #FF2E9F;
-            --cyan: #00E5FF;
-            --amber: #FFD23F;
+            --bg: #0B1118;
+            --card: #121B25;
+            --card-hover: #192532;
+            --card-border: rgba(255, 255, 255, 0.09);
+            --green: #F89847;
+            --magenta: #7F1633;
+            --cyan: #E8B978;
+            --amber: #F2C98D;
             --text: #F7F8FC;
             --text-dim: #9498A8;
             --container: 1180px;
@@ -1507,7 +1507,7 @@
             }
         });
 
-        const particleColors = ['0,255,163', '0,229,255', '255,46,159', '255,210,63'];
+        const particleColors = ['248,152,71', '127,22,51', '232,185,120'];
         const PARTICLE_COUNT = Math.min(90, Math.floor(window.innerWidth / 16));
         const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
             x: Math.random() * W,
