@@ -51,9 +51,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* ============================================================
@@ -63,16 +61,16 @@
            ============================================================ */
         :root {
             /* Ranglar */
-            --bg: #0B1118;
-            --card: #121B25;
-            --card-hover: #192532;
-            --card-border: rgba(255, 255, 255, 0.09);
+            --bg: #111214;
+            --card: #191A1D;
+            --card-hover: #202125;
+            --card-border: rgba(255, 255, 255, 0.12);
             --green: #F89847;
             --magenta: #7F1633;
-            --cyan: #E8B978;
-            --amber: #F2C98D;
-            --text: #F7F8FC;
-            --text-dim: #9498A8;
+            --cyan: #F89847;
+            --amber: #F89847;
+            --text: #F3F1EE;
+            --text-dim: #A6A3A0;
             --container: 1180px;
 
             /* Masofa shkalasi — bitta izchil tizim, barcha sahifalarda shundan foydalaniladi */
@@ -148,7 +146,7 @@
         }
 
         .mono {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
         }
 
         .visually-hidden {
@@ -169,7 +167,7 @@
             z-index: 100;
             background: var(--green);
             color: var(--bg);
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 700;
             font-size: 0.85rem;
             padding: 10px 18px;
@@ -297,7 +295,7 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            border: 1.5px solid rgba(0, 255, 163, 0.55);
+            border: 1.5px solid rgba(248, 152, 71, 0.55);
             transition: width .2s, height .2s, border-color .2s;
         }
 
@@ -346,7 +344,7 @@
         }
 
         .brand {
-            font-family: 'Unbounded', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 700;
             font-size: 1.2rem;
             display: flex;
@@ -515,7 +513,7 @@
         }
 
         .btn--outline:hover {
-            border-color: rgba(0, 229, 255, 0.4);
+            border-color: rgba(248, 152, 71, 0.4);
             color: var(--cyan);
         }
 
@@ -524,11 +522,11 @@
             background-size: 200% 200%;
             animation: gradShift 4s ease infinite;
             color: #05060A;
-            box-shadow: 0 0 24px rgba(255, 46, 159, 0.4);
+            box-shadow: 0 0 24px rgba(127, 22, 51, 0.4);
         }
 
         .btn--glow:hover {
-            box-shadow: 0 0 40px rgba(0, 229, 255, 0.6);
+            box-shadow: 0 0 40px rgba(248, 152, 71, 0.6);
             transform: translateY(-1px);
         }
 
@@ -573,7 +571,7 @@
         }
 
         .section-title {
-            font-family: 'Unbounded', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 700;
             font-size: clamp(1.35rem, 3vw, 1.65rem);
         }
@@ -585,7 +583,7 @@
 
         .section-kicker {
             display: block;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
             font-size: 0.72rem;
             font-weight: 600;
             letter-spacing: 0.05em;
@@ -595,7 +593,7 @@
         }
 
         .section-link {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 600;
             font-size: 0.9rem;
             color: var(--cyan);
@@ -612,7 +610,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
             font-size: 0.76rem;
             font-weight: 600;
             letter-spacing: 0.03em;
@@ -624,20 +622,20 @@
 
         .eyebrow--green {
             color: var(--green);
-            background: rgba(0, 255, 163, 0.08);
-            border-color: rgba(0, 255, 163, 0.3);
+            background: rgba(248, 152, 71, 0.08);
+            border-color: rgba(248, 152, 71, 0.3);
         }
 
         .eyebrow--magenta {
             color: var(--magenta);
-            background: rgba(255, 46, 159, 0.08);
-            border-color: rgba(255, 46, 159, 0.3);
+            background: rgba(127, 22, 51, 0.08);
+            border-color: rgba(127, 22, 51, 0.3);
         }
 
         .eyebrow--cyan {
             color: var(--cyan);
-            background: rgba(0, 229, 255, 0.08);
-            border-color: rgba(0, 229, 255, 0.3);
+            background: rgba(248, 152, 71, 0.08);
+            border-color: rgba(248, 152, 71, 0.3);
         }
 
         .eyebrow::before {
@@ -699,18 +697,18 @@
         }
 
         .card--glow-cyan:hover {
-            border-color: rgba(0, 229, 255, 0.35);
-            box-shadow: 0 14px 32px rgba(0, 229, 255, 0.12);
+            border-color: rgba(248, 152, 71, 0.35);
+            box-shadow: 0 14px 32px rgba(248, 152, 71, 0.12);
         }
 
         .card--glow-magenta:hover {
-            border-color: rgba(255, 46, 159, 0.35);
-            box-shadow: 0 14px 32px rgba(255, 46, 159, 0.12);
+            border-color: rgba(127, 22, 51, 0.35);
+            box-shadow: 0 14px 32px rgba(127, 22, 51, 0.12);
         }
 
         .card--glow-green:hover {
-            border-color: rgba(0, 255, 163, 0.3);
-            box-shadow: 0 14px 32px rgba(0, 255, 163, 0.1);
+            border-color: rgba(248, 152, 71, 0.3);
+            box-shadow: 0 14px 32px rgba(248, 152, 71, 0.1);
         }
 
         /* Ikonka konteyner (inline SVG uchun) — rang modifikatorlari bilan */
@@ -737,32 +735,32 @@
 
         .icon-badge--green {
             color: var(--green);
-            background: rgba(0, 255, 163, 0.1);
-            border-color: rgba(0, 255, 163, 0.3);
+            background: rgba(248, 152, 71, 0.1);
+            border-color: rgba(248, 152, 71, 0.3);
         }
 
         .icon-badge--cyan {
             color: var(--cyan);
-            background: rgba(0, 229, 255, 0.1);
-            border-color: rgba(0, 229, 255, 0.3);
+            background: rgba(248, 152, 71, 0.1);
+            border-color: rgba(248, 152, 71, 0.3);
         }
 
         .icon-badge--magenta {
             color: var(--magenta);
-            background: rgba(255, 46, 159, 0.1);
-            border-color: rgba(255, 46, 159, 0.3);
+            background: rgba(127, 22, 51, 0.1);
+            border-color: rgba(127, 22, 51, 0.3);
         }
 
         .icon-badge--amber {
             color: var(--amber);
-            background: rgba(255, 210, 63, 0.1);
-            border-color: rgba(255, 210, 63, 0.3);
+            background: rgba(248, 152, 71, 0.1);
+            border-color: rgba(248, 152, 71, 0.3);
         }
 
         /* Gradient statistik raqam (hero-stats, about statistikasi va h.k.) */
         .stat-number {
             display: block;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 700;
             background: linear-gradient(135deg, var(--magenta), var(--amber));
             -webkit-background-clip: text;
@@ -779,14 +777,14 @@
         /* Kategoriya badge / teg (article-card, popular-card va h.k. uchun umumiy) */
         .category-badge {
             display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
             font-size: 0.7rem;
             font-weight: 600;
             letter-spacing: 0.03em;
             text-transform: uppercase;
             color: var(--amber);
-            background: rgba(255, 210, 63, 0.1);
-            border: 1px solid rgba(255, 210, 63, 0.3);
+            background: rgba(248, 152, 71, 0.1);
+            border: 1px solid rgba(248, 152, 71, 0.3);
             border-radius: 6px;
             padding: 3px 9px;
             margin-bottom: var(--space-xs);
@@ -794,11 +792,11 @@
 
         .tag {
             display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
             font-size: 0.74rem;
             color: var(--cyan);
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.25);
+            background: rgba(248, 152, 71, 0.08);
+            border: 1px solid rgba(248, 152, 71, 0.25);
             border-radius: 999px;
             padding: 3px 10px;
             margin: 0 6px 6px 0;
@@ -844,7 +842,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', monospace;
             font-size: 0.78rem;
             color: var(--text-dim);
             padding-top: var(--space-lg);
@@ -873,7 +871,7 @@
         }
 
         .page-hero h1 {
-            font-family: 'Unbounded', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 800;
             font-size: clamp(1.7rem, 4.5vw, 2.5rem);
             line-height: 1.25;
@@ -991,7 +989,7 @@
         }
 
         .footer-col h3 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 600;
             font-size: 0.88rem;
             margin-bottom: var(--space-sm);
@@ -1051,7 +1049,7 @@
                 align-items: center;
                 justify-content: center;
                 z-index: 60;
-                border-color: rgba(0, 229, 255, 0.25);
+                border-color: rgba(248, 152, 71, 0.25);
                 background: rgba(20, 22, 32, 0.55);
                 backdrop-filter: blur(12px);
                 transition: border-color .2s ease, background .2s ease, transform .2s ease;
@@ -1073,12 +1071,12 @@
             }
 
             .nav-toggle:hover {
-                border-color: rgba(0, 229, 255, 0.55);
+                border-color: rgba(248, 152, 71, 0.55);
             }
 
             .nav-toggle.is-open {
-                background: rgba(255, 46, 159, 0.08);
-                border-color: rgba(255, 46, 159, 0.4);
+                background: rgba(127, 22, 51, 0.08);
+                border-color: rgba(127, 22, 51, 0.4);
             }
 
             /*
@@ -1105,7 +1103,7 @@
                 border-radius: 20px;
                 box-shadow:
                     0 24px 70px rgba(0, 0, 0, 0.55),
-                    0 0 40px rgba(0, 229, 255, 0.06);
+                    0 0 40px rgba(248, 152, 71, 0.06);
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;
@@ -1122,7 +1120,7 @@
                 content: 'MENYU';
                 display: block;
                 padding: 8px 10px 10px;
-                font-family: 'JetBrains Mono', monospace;
+                font-family: 'Inter', monospace;
                 font-size: .68rem;
                 font-weight: 700;
                 letter-spacing: .12em;
@@ -1159,7 +1157,7 @@
                 border-radius: 13px;
                 color: var(--text-dim);
                 background: rgba(255, 255, 255, 0.025);
-                font-family: 'Space Grotesk', sans-serif;
+                font-family: 'Manrope', sans-serif;
                 font-size: .98rem;
                 font-weight: 600;
                 transition:
@@ -1186,8 +1184,8 @@
             .primary-nav a:hover,
             .primary-nav a.is-active {
                 color: var(--text);
-                background: rgba(0, 229, 255, 0.07);
-                border-color: rgba(0, 229, 255, 0.18);
+                background: rgba(248, 152, 71, 0.07);
+                border-color: rgba(248, 152, 71, 0.18);
                 transform: translateX(2px);
             }
 
@@ -1268,6 +1266,26 @@
                 --hero-py: var(--space-lg);
             }
         }
+
+        /* IBU brand system: quiet, formal, and static */
+        body { cursor:auto !important; background:var(--bg); }
+        .aurora, .noise, #particle-canvas, .cursor-dot, .cursor-ring { display:none !important; }
+        * { animation:none !important; box-shadow:none !important; text-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+        *::before, *::after { animation:none !important; box-shadow:none !important; text-shadow:none !important; }
+        .reveal, .fade-up { opacity:1 !important; transform:none !important; }
+        .brand { display:inline-flex; align-items:center; gap:14px; color:var(--text); text-decoration:none; white-space:nowrap; font-family:'Manrope',sans-serif; }
+        .brand-mark { display:flex; align-items:center; gap:12px; }
+        .brand-monogram { display:flex; align-items:center; gap:2px; font:800 2rem/1 'Manrope',sans-serif; letter-spacing:-.09em; }
+        .brand-i { position:relative; color:var(--green); padding-right:2px; }
+        .brand-arrow { position:absolute; top:-.38em; right:-.18em; font:800 .68em/1 'Manrope',sans-serif; color:var(--green); }
+        .brand-bu { color:var(--magenta); letter-spacing:-.1em; }
+        .brand-divider { width:1px; height:34px; background:var(--card-border); }
+        .brand-name { display:flex; flex-direction:column; gap:1px; color:var(--text); font:700 .78rem/1.15 'Manrope',sans-serif; letter-spacing:.015em; }
+        .brand-dot { display:none !important; }
+        .site-header { background:#111214 !important; }
+        .btn--glow { background:var(--green) !important; color:#171311 !important; border:1px solid var(--green) !important; }
+        .finance-hero-note::after { content:none !important; }
+
     </style>
 
     {% block extra_css %}
@@ -1280,28 +1298,10 @@
 
     <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
 
-    <div class="aurora" aria-hidden="true">
-        <div class="blob blob--1"></div>
-        <div class="blob blob--2"></div>
-        <div class="blob blob--3"></div>
-        <div class="blob blob--4"></div>
-    </div>
-
-    <div class="noise" aria-hidden="true"></div>
-
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
     <header class="site-header" id="siteHeader">
         <div class="nav-inner">
 
-            <a class="brand" href="{% url 'home' %}">
-                <span class="brand-dot" aria-hidden="true">●</span>
-                <span>iqtisodiybilim.uz</span>
-            </a>
+            <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim bosh sahifa"><span class="brand-mark"><span class="brand-monogram" aria-hidden="true"><span class="brand-i">I<span class="brand-arrow">↗</span></span><span class="brand-bu">BU</span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name"><span>Iqtisodiy</span><span>Bilim</span></span></span></a>
 
             <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menyuni ochish">
                 <span></span>
@@ -1340,8 +1340,6 @@
             </nav>
 
         </div>
-
-        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     </header>
 
     <main class="site-main" id="main">
@@ -1369,10 +1367,7 @@
         <div class="footer-inner">
 
             <div class="footer-brand">
-                <a class="brand" href="{% url 'home' %}">
-                    <span class="brand-dot" aria-hidden="true">●</span>
-                    <span>iqtisodiybilim.uz</span>
-                </a>
+                <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim bosh sahifa"><span class="brand-mark"><span class="brand-monogram" aria-hidden="true"><span class="brand-i">I<span class="brand-arrow">↗</span></span><span class="brand-bu">BU</span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name"><span>Iqtisodiy</span><span>Bilim</span></span></span></a>
                 <p>Moliya, investitsiya, biznes va iqtisodiyotni sodda til bilan tushuntiruvchi O'zbekiston platformasi
                 </p>
             </div>
@@ -1449,123 +1444,12 @@
 
         /* ---- Header: scroll chuqurligi + progress chizig'i ---- */
         const siteHeader = document.getElementById('siteHeader');
-        const scrollProgress = document.getElementById('scrollProgress');
         function updateScrollState() {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             siteHeader.classList.toggle('is-scrolled', scrollTop > 4);
-
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            scrollProgress.style.width = progress + '%';
         }
         document.addEventListener('scroll', updateScrollState, { passive: true });
         updateScrollState();
-
-        /* ---- Custom kursor ---- */
-        const cursorDot = document.getElementById('cursorDot');
-        const cursorRing = document.getElementById('cursorRing');
-        let ringX = 0, ringY = 0, mouseX = 0, mouseY = 0;
-        document.addEventListener('mousemove', (e) => {
-            cursorDot.style.left = e.clientX + 'px';
-            cursorDot.style.top = e.clientY + 'px';
-            mouseX = e.clientX; mouseY = e.clientY;
-        });
-        (function animateRing() {
-            ringX += (mouseX - ringX) * 0.18;
-            ringY += (mouseY - ringY) * 0.18;
-            cursorRing.style.left = ringX + 'px';
-            cursorRing.style.top = ringY + 'px';
-            requestAnimationFrame(animateRing);
-        })();
-        document.querySelectorAll('a, button, .btn').forEach((el) => {
-            el.addEventListener('mouseenter', () => {
-                cursorRing.style.width = '58px';
-                cursorRing.style.height = '58px';
-                cursorRing.style.borderColor = 'rgba(0,229,255,0.8)';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursorRing.style.width = '38px';
-                cursorRing.style.height = '38px';
-                cursorRing.style.borderColor = 'rgba(0,255,163,0.55)';
-            });
-        });
-
-        /* ---- Particle tarmoq foni ---- */
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let W, H;
-        function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-        resizeCanvas();
-
-        /* Faqat haqiqiy eni o'zgarganda qayta o'lchash — pinch-zoom paytida
-           ba'zi mobil brauzerlar keraksiz resize hodisasini chiqarib yuboradi */
-        let lastWidth = window.innerWidth;
-        window.addEventListener('resize', () => {
-            if (window.innerWidth !== lastWidth) {
-                lastWidth = window.innerWidth;
-                resizeCanvas();
-            }
-        });
-
-        const particleColors = ['248,152,71', '127,22,51', '232,185,120'];
-        const PARTICLE_COUNT = Math.min(90, Math.floor(window.innerWidth / 16));
-        const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            r: Math.random() * 1.8 + 0.9,
-            c: particleColors[Math.floor(Math.random() * particleColors.length)]
-        }));
-
-        let pMouseX = -9999, pMouseY = -9999;
-        document.addEventListener('mousemove', (e) => { pMouseX = e.clientX; pMouseY = e.clientY; });
-
-        function drawParticles() {
-            ctx.clearRect(0, 0, W, H);
-            for (const p of particles) {
-                p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > W) p.vx *= -1;
-                if (p.y < 0 || p.y > H) p.vy *= -1;
-                const dx = pMouseX - p.x, dy = pMouseY - p.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 130) { p.x -= dx * 0.004; p.y -= dy * 0.004; }
-            }
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const a = particles[i], b = particles[j];
-                    const dx = a.x - b.x, dy = a.y - b.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 140) {
-                        ctx.strokeStyle = `rgba(${a.c},${(1 - dist / 140) * 0.2})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                    }
-                }
-            }
-            for (const p of particles) {
-                ctx.shadowBlur = 8; ctx.shadowColor = `rgba(${p.c},0.9)`;
-                ctx.fillStyle = `rgba(${p.c},0.95)`;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-                ctx.shadowBlur = 0;
-            }
-            requestAnimationFrame(drawParticles);
-        }
-        drawParticles();
-
-        /* ---- Scroll-reveal (barcha sahifalarda .reveal klassi uchun umumiy) ---- */
-        const revealEls = document.querySelectorAll('.reveal');
-        if (revealEls.length) {
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry, i) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => entry.target.classList.add('is-visible'), (i % 6) * 60);
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-            revealEls.forEach((el) => revealObserver.observe(el));
-        }
 
         /* ---- Kinetik counter (barcha sahifalarda .counter klassi uchun umumiy) ----
            data-target: yakuniy raqam, data-decimals: kasr xonalar, data-suffix: oxiridagi belgi (%, + va h.k.),
