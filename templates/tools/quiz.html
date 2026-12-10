@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iqtisodiy mini-testlar | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Iqtisodiyot, moliya va biznes bo‘yicha qisqa testlar, javob izohlari bilan.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/quiz.js' %}"></script>{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell tools-shell-narrow">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><a href="{% url 'tools_home' %}">Amaliy vositalar</a><span aria-hidden="true">/</span><span>Mini-testlar</span></nav>
+        <header class="tools-hero tools-hero-compact">
+            <span class="tool-eyebrow">5 TA SAVOL · JAVOBLARGA IZOH</span>
+            <h1>Bilimingizni <span>sinang.</span></h1>
+            <p>Mavzuni tanlang. Har javobdan keyin to‘g‘ri javob va qisqa izoh ko‘rsatiladi.</p>
+        </header>
+
+        <section class="quiz-panel" data-quiz-app>
+            <div class="quiz-start" data-quiz-start-panel>
+                <label class="calc-field" for="quizTopic">Mavzu</label>
+                <div class="quiz-start-row">
+                    <select id="quizTopic" class="tool-select">
+                        <option value="all">Aralash mavzular</option>
+                        <option value="economics">Iqtisodiyot</option>
+                        <option value="finance">Moliya</option>
+                        <option value="business">Biznes</option>
+                    </select>
+                    <button class="btn btn--glow" type="button" data-start-quiz>Testni boshlash</button>
+                </div>
+            </div>
+
+            <div class="quiz-game" data-quiz-game hidden>
+                <div class="quiz-progress-row"><span data-question-meta></span><span class="quiz-progress-track"><span data-progress></span></span></div>
+                <h2 class="quiz-question" data-question></h2>
+                <div class="quiz-options" data-options role="group" aria-label="Javob variantlari"></div>
+                <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+                <button class="btn btn--glow" type="button" data-next-question hidden>Keyingi savol</button>
+            </div>
+
+            <div class="quiz-result" data-quiz-result hidden aria-live="polite">
+                <span class="tool-eyebrow">TEST YAKUNLANDI</span>
+                <h2 data-score-title></h2>
+                <p data-score-copy></p>
+                <button class="btn btn--glow" type="button" data-restart-quiz>Yana bir test</button>
+            </div>
+        </section>
+        <p class="tool-note">Savollar umumiy iqtisodiy tushunchalarni o‘rganish uchun tuzilgan.</p>
+    </div>
+</div>
+{% endblock %}

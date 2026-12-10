@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}IqtisodiyBilim | Moliya, biznes va iqtisodiy tahlil{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">
 <style>
     .finance-home { --home-line: rgba(255,255,255,.09); }
     .finance-home a { text-decoration: none; }
@@ -155,6 +157,19 @@
             </div>
             <p class="finance-note-bottom">Murakkab iqtisodiy g‘oyalarni kundalik hayot bilan bog‘laymiz.</p>
         </aside>
+    </section>
+
+    <section class="tools-preview" aria-labelledby="toolsPreviewTitle">
+        <div class="tools-preview-head">
+            <div><span class="finance-kicker">Amaliy bilimlar</span><h2 id="toolsPreviewTitle">Bilimni qo‘llab ko‘ring</h2></div>
+            <a href="{% url 'tools_home' %}">Barcha vositalar ↗</a>
+        </div>
+        <div class="tools-preview-grid">
+            <a class="tools-preview-link" href="{% url 'calculators' %}"><span aria-hidden="true">∑</span>Kalkulyatorlar</a>
+            <a class="tools-preview-link" href="{% url 'quiz' %}"><span aria-hidden="true">?</span>Mini-testlar</a>
+            <a class="tools-preview-link" href="{% url 'glossary' %}"><span aria-hidden="true">Aa</span>Iqtisodiy lug‘at</a>
+            <a class="tools-preview-link" href="{% url 'indicators' %}"><span aria-hidden="true">↗</span>Ko‘rsatkichlar</a>
+        </div>
     </section>
 
     <hr class="finance-divider">

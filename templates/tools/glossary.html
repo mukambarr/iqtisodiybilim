@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iqtisodiy atamalar lug‘ati | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Iqtisodiy, moliyaviy va biznes atamalarini sodda ta’riflar bilan qidiring.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/glossary.js' %}"></script>{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><a href="{% url 'tools_home' %}">Amaliy vositalar</a><span aria-hidden="true">/</span><span>Iqtisodiy lug‘at</span></nav>
+        <header class="tools-hero tools-hero-compact">
+            <span class="tool-eyebrow">QIDIRING VA O‘RGANING</span>
+            <h1>Iqtisodiy <span>lug‘at.</span></h1>
+            <p>Murakkab atamalarni qisqa ta’rif va kundalik misollar bilan tushuning.</p>
+        </header>
+
+        <div class="glossary-controls">
+            <label class="glossary-search-label" for="glossarySearch">Atamani qidiring</label>
+            <div class="glossary-control-row">
+                <input id="glossarySearch" class="tool-input" type="search" placeholder="Masalan: inflyatsiya" autocomplete="off">
+                <select id="glossaryCategory" class="tool-select" aria-label="Atamalarni turkum bo‘yicha saralash">
+                    <option value="all">Barcha turkumlar</option>
+                    {% for category in categories %}<option value="{{ category }}">{{ category }}</option>{% endfor %}
+                </select>
+            </div>
+            <p class="glossary-count" data-glossary-count aria-live="polite"></p>
+        </div>
+
+        <section class="glossary-grid" data-glossary-list aria-label="Atamalar">
+            {% for item in terms %}
+            <article class="glossary-card" data-term-card data-category="{{ item.category }}" data-search="{{ item.term|lower }} {{ item.definition|lower }}">
+                <div class="glossary-card-top"><span class="tool-card-kicker">{{ item.category }}</span><span class="glossary-mark" aria-hidden="true">↗</span></div>
+                <h2>{{ item.term }}</h2>
+                <p>{{ item.definition }}</p>
+            </article>
+            {% endfor %}
+        </section>
+        <p class="empty-state tool-empty" data-glossary-empty hidden>Bu qidiruv bo‘yicha atama topilmadi.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iqtisodiy kalkulyatorlar | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Jamg‘arma, kredit to‘lovi, inflyatsiya va oylik budjetni sodda kalkulyatorlarda hisoblang.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/calculators.js' %}"></script>{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><a href="{% url 'tools_home' %}">Amaliy vositalar</a><span aria-hidden="true">/</span><span>Kalkulyatorlar</span></nav>
+        <header class="tools-hero tools-hero-compact">
+            <span class="tool-eyebrow">HISOB-KITOBNI TUSHUNING</span>
+            <h1>Iqtisodiy <span>kalkulyatorlar.</span></h1>
+            <p>Qiymatlarni o‘zgartirib, natijaga qaysi omillar ta’sir qilishini ko‘ring.</p>
+        </header>
+
+        <section class="calculator-grid" aria-label="Hisoblash vositalari">
+            <article class="calc-card">
+                <span class="tool-card-kicker">JAMG‘ARMA</span>
+                <h2>Jamg‘arma qancha bo‘ladi?</h2>
+                <p class="calc-intro">Boshlang‘ich pul, har oylik qo‘shimcha va taxminiy yillik foizni kiriting.</p>
+                <form data-calculator="savings" class="calc-form">
+                    <label class="calc-field">Boshlang‘ich summa, so‘m<input name="principal" type="number" min="0" step="10000" value="1000000" required></label>
+                    <label class="calc-field">Har oy qo‘shiladigan summa, so‘m<input name="monthly" type="number" min="0" step="10000" value="500000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Yillik foiz, %<input name="rate" type="number" min="0" max="100" step="0.1" value="15" required></label>
+                        <label class="calc-field">Muddat, yil<input name="years" type="number" min="1" max="80" step="1" value="5" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Oylik qo‘shimcha har oy oxirida kiritiladi, foiz esa oyma-oy hisoblanadi.</p>
+            </article>
+
+            <article class="calc-card">
+                <span class="tool-card-kicker">KREDIT</span>
+                <h2>Taxminiy oylik to‘lov</h2>
+                <p class="calc-intro">Annuitet usulidagi hisob. Bank komissiyasi, sug‘urta va alohida shartlar kiritilmagan.</p>
+                <form data-calculator="loan" class="calc-form">
+                    <label class="calc-field">Kredit summasi, so‘m<input name="principal" type="number" min="1" step="100000" value="50000000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Yillik foiz, %<input name="rate" type="number" min="0" max="100" step="0.1" value="24" required></label>
+                        <label class="calc-field">Muddat, oy<input name="months" type="number" min="1" max="600" step="1" value="36" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Bu ta’limiy taxmin. Haqiqiy to‘lovni bank shartnomasi belgilaydi.</p>
+            </article>
+
+            <article class="calc-card">
+                <span class="tool-card-kicker">INFLYATSIYA</span>
+                <h2>Pulning xarid quvvati</h2>
+                <p class="calc-intro">Narxlar ko‘tarilsa, bugungi pul miqdorining kelajakdagi xarid quvvati qanday bo‘lishini ko‘ring.</p>
+                <form data-calculator="inflation" class="calc-form">
+                    <label class="calc-field">Bugungi summa, so‘m<input name="amount" type="number" min="1" step="10000" value="1000000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Yillik inflyatsiya, %<input name="rate" type="number" min="0" max="100" step="0.1" value="10" required></label>
+                        <label class="calc-field">Davr, yil<input name="years" type="number" min="1" max="80" step="1" value="5" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Inflyatsiya foizi o‘zgarmas deb olingan soddalashtirilgan hisob.</p>
+            </article>
+
+            <article class="calc-card">
+                <span class="tool-card-kicker">OILAVIY BUDJET</span>
+                <h2>Daromadni taqsimlang</h2>
+                <p class="calc-intro">Foizlarni kiriting. Uch bo‘lim yig‘indisi 100% bo‘lishi kerak.</p>
+                <form data-calculator="budget" class="calc-form">
+                    <label class="calc-field">Oylik daromad, so‘m<input name="income" type="number" min="1" step="10000" value="10000000" required></label>
+                    <div class="calc-field-row calc-field-row-three">
+                        <label class="calc-field">Zarur, %<input name="needs" type="number" min="0" max="100" step="1" value="50" required></label>
+                        <label class="calc-field">Xohish, %<input name="wants" type="number" min="0" max="100" step="1" value="30" required></label>
+                        <label class="calc-field">Jamg‘arma, %<input name="savings" type="number" min="0" max="100" step="1" value="20" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">50/30/20 — faqat namunaviy taqsimot. O‘z ehtiyojingizga moslang.</p>
+            </article>
+        </section>
+    </div>
+</div>
+{% endblock %}

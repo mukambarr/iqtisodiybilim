@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Amaliy vositalar | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Iqtisodiy kalkulyatorlar, qisqa testlar, atamalar lug‘ati va O‘zbekistonning rasmiy ko‘rsatkichlari.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><span>Amaliy vositalar</span></nav>
+        <header class="tools-hero">
+            <span class="tool-eyebrow">BILIMNI AMALDA QO‘LLANG</span>
+            <h1>Iqtisodiyotni <span>sinab ko‘ring.</span></h1>
+            <p>Mablag‘ni hisoblang, bilimingizni tekshiring va iqtisodiy atamalarni sodda misollar bilan o‘rganing.</p>
+        </header>
+
+        <section class="tool-card-grid" aria-label="Amaliy vositalar">
+            <a class="tool-card" href="{% url 'calculators' %}">
+                <span class="tool-card-icon" aria-hidden="true">∑</span>
+                <span class="tool-card-kicker">HISOB-KITOB</span>
+                <h2>Iqtisodiy kalkulyatorlar</h2>
+                <p>Kredit to‘lovi, jamg‘arma o‘sishi, inflyatsiya va oilaviy budjetni taxminiy hisoblang.</p>
+                <span class="tool-card-link">Kalkulyatorlarni ochish <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card" href="{% url 'quiz' %}">
+                <span class="tool-card-icon" aria-hidden="true">?</span>
+                <span class="tool-card-kicker">5 TA SAVOL</span>
+                <h2>Mini-testlar</h2>
+                <p>Iqtisodiyot, moliya yoki biznes bo‘yicha savollarga javob bering va izohini o‘qing.</p>
+                <span class="tool-card-link">Testni boshlash <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card" href="{% url 'glossary' %}">
+                <span class="tool-card-icon" aria-hidden="true">Aa</span>
+                <span class="tool-card-kicker">SODDA TA’RIFLAR</span>
+                <h2>Iqtisodiy lug‘at</h2>
+                <p>Bozor, pul va biznesga oid tushunchalarni qidiring, tegishli so‘zlar bilan bog‘lang.</p>
+                <span class="tool-card-link">Lug‘atni ko‘rish <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card" href="{% url 'indicators' %}">
+                <span class="tool-card-icon" aria-hidden="true">↗</span>
+                <span class="tool-card-kicker">RASMIY MANBALAR</span>
+                <h2>Iqtisodiy ko‘rsatkichlar</h2>
+                <p>Markaziy bankning valyuta kurslarini ko‘ring va asosiy stavka hamda narxlar statistikasi manbalariga o‘ting.</p>
+                <span class="tool-card-link">Ko‘rsatkichlarni ochish <span aria-hidden="true">↗</span></span>
+            </a>
+        </section>
+
+        <aside class="tool-note"><strong>O‘rganish usuli:</strong> kalkulyatordagi sonlarni o‘zgartirib ko‘ring, so‘ng mavzuga oid testni bajaring.</aside>
+    </div>
+</div>
+{% endblock %}

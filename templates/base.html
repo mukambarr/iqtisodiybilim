@@ -1389,6 +1389,8 @@
                     <li><a href="{% url 'articles' %}"
                             class="{% if request.resolver_match.url_name == 'articles' %}is-active{% endif %}">Maqolalar</a>
                     </li>
+                    <li><a href="{% url 'tools_home' %}"
+                            class="{% if request.resolver_match.url_name == 'tools_home' or request.resolver_match.url_name == 'calculators' or request.resolver_match.url_name == 'quiz' or request.resolver_match.url_name == 'glossary' or request.resolver_match.url_name == 'indicators' %}is-active{% endif %}">Vositalar</a></li>
                     <li><a href="{% url 'events' %}"
                             class="{% if request.resolver_match.url_name == 'events' %}is-active{% endif %}">Tadbirlar</a>
                     </li>
@@ -1450,6 +1452,7 @@
                     <li><a href="{% url 'about' %}">Haqimizda</a></li>
                     <li><a href="{% url 'articles' %}">Maqolalar</a></li>
                     <li><a href="{% url 'events' %}">Tadbirlar</a></li>
+                    <li><a href="{% url 'tools_home' %}">Amaliy vositalar</a></li>
                 </ul>
             </nav>
 

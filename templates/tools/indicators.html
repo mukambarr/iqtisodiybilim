@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iqtisodiy ko‘rsatkichlar | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Markaziy bank valyuta kurslari va O‘zbekistonning rasmiy iqtisodiy ko‘rsatkichlari manbalari.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><a href="{% url 'tools_home' %}">Amaliy vositalar</a><span aria-hidden="true">/</span><span>Ko‘rsatkichlar</span></nav>
+        <header class="tools-hero tools-hero-compact">
+            <span class="tool-eyebrow">MANBA: O‘ZBEKISTON MARKAZIY BANKI</span>
+            <h1>Iqtisodiy <span>ko‘rsatkichlar.</span></h1>
+            <p>Valyuta kurslari Markaziy bankning rasmiy JSON manbasidan olinadi. Kurslar har yarim soatda yangilanadi.</p>
+        </header>
+
+        <section class="indicator-section" aria-labelledby="currencyTitle">
+            <div class="indicator-heading"><div><span class="tool-card-kicker">SO‘MGA NISBATAN</span><h2 id="currencyTitle">Valyuta kurslari</h2></div>
+                {% if rate_data.date %}<p class="indicator-date">Kurs sanasi: <strong>{{ rate_data.date }}</strong>{% if rate_data.stale %}<span class="stale-label"> · oxirgi saqlangan ma’lumot</span>{% endif %}</p>{% endif %}
+            </div>
+            {% if rate_data.rates %}
+            <div class="currency-grid">
+                {% for rate in rate_data.rates %}
+                <article class="currency-card">
+                    <div class="currency-card-top"><span class="currency-code">{{ rate.code }}</span><span class="currency-direction currency-direction--{{ rate.trend }}">{{ rate.change_text }}</span></div>
+                    <p class="currency-name">{{ rate.label }}</p>
+                    <p class="currency-value">{{ rate.value|floatformat:2 }} <span>so‘m</span></p>
+                    <p class="currency-caption">1 {{ rate.code }} uchun rasmiy kurs</p>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="tool-note" role="status">Kurslarni hozir olib bo‘lmadi. <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/" target="_blank" rel="noopener">Markaziy bank sahifasida ko‘ring ↗</a></div>
+            {% endif %}
+            <p class="indicator-disclaimer">Rasmiy kurs hisob-kitob va hisobotlar uchun belgilanadi; banklarning valyuta sotib olish yoki sotish narxi bundan farq qilishi mumkin.</p>
+        </section>
+
+        <section class="indicator-section" aria-labelledby="macroTitle">
+            <div class="indicator-heading"><div><span class="tool-card-kicker">RASMIY MANBALAR</span><h2 id="macroTitle">Yana kuzatish mumkin</h2></div></div>
+            <div class="source-grid">
+                <a class="source-card" href="https://cbu.uz/uz/monetary-policy/refinancing-rate/" target="_blank" rel="noopener">
+                    <span class="source-symbol" aria-hidden="true">%</span><span class="tool-card-kicker">MARKAZIY BANK</span>
+                    <h3>Asosiy stavka</h3><p>Stavka darajasi, qaror sanasi va uning mazmunini rasmiy manbada ko‘ring.</p><span class="tool-card-link">Rasmiy sahifani ochish ↗</span>
+                </a>
+                <a class="source-card" href="https://stat.uz/uz/rasmiy-statistika/prices-and-indexes-2" target="_blank" rel="noopener">
+                    <span class="source-symbol" aria-hidden="true">↗</span><span class="tool-card-kicker">MILLIY STATISTIKA QO‘MITASI</span>
+                    <h3>Inflyatsiya va narxlar</h3><p>Iste’mol narxlari indeksining so‘nggi e’lon qilingan ko‘rsatkichlarini tekshiring.</p><span class="tool-card-link">Rasmiy statistikani ochish ↗</span>
+                </a>
+            </div>
+        </section>
+        <p class="tool-note">Valyuta ma’lumoti <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/veb-masteram/" target="_blank" rel="noopener">Markaziy bankning JSON xizmati</a> orqali olinadi va vaqtincha keshlanadi.</p>
+    </div>
+</div>
+{% endblock %}

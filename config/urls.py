@@ -11,6 +11,7 @@ urlpatterns = [
     path('', include('apps.user.urls')),
     path('', include('apps.category.urls')),
     path('', include('apps.contact.urls')),
+    path('', include('apps.tools.urls')),
     path('', include('apps.article.urls')),
 ]
 

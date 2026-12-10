@@ -55,6 +55,7 @@ LOCAL_APPS = [
     'apps.category',
     'apps.contact',
     'apps.article',
+    'apps.tools',
 ]
 
 INSTALLED_APPS = DEFAULT_APPS + THIRD_PARTY_APPS + LOCAL_APPS
