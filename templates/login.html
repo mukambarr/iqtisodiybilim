@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}Kirish - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    .auth-section {
+        display: flex;
+        justify-content: center;
+        padding: var(--space-2xl) 0 var(--space-3xl);
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    @media (max-width: 480px) {
+        .auth-card {
+            padding: var(--space-lg) var(--space-md);
+        }
+    }
+
+    .auth-card__head {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+    }
+
+    .auth-card__head .eyebrow {
+        margin-bottom: var(--space-md);
+    }
+
+    .auth-card__head h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 4vw, 1.7rem);
+        margin-bottom: 10px;
+    }
+
+    .auth-card__head p {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: var(--space-sm);
+    }
+
+    .form-group label {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+
+    .input-field {
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-field::placeholder {
+        color: var(--text-dim);
+        opacity: 0.7;
+    }
+
+    .input-field:focus-visible {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(248, 152, 71, 0.18);
+    }
+
+    .password-field {
+        position: relative;
+    }
+
+    .password-field .input-field {
+        padding-right: 44px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        border-radius: 8px;
+        color: var(--text-dim);
+        cursor: pointer;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .password-toggle:hover {
+        color: var(--cyan);
+        background: rgba(248, 152, 71, 0.08);
+    }
+
+    .password-toggle:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+    }
+
+    .password-toggle svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .password-toggle .icon-off {
+        display: none;
+    }
+
+    .password-toggle.is-visible .icon-on {
+        display: none;
+    }
+
+    .password-toggle.is-visible .icon-off {
+        display: block;
+    }
+
+    .field-error {
+        color: var(--magenta);
+        font-size: 0.8rem;
+        margin: 6px 0 0;
+    }
+
+    .auth-submit {
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .auth-card__footer {
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        margin: var(--space-lg) 0 0;
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--card-border);
+    }
+
+    .auth-card__footer a {
+        color: var(--cyan);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-card__footer a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Kirish</span>
+</nav>
+
+<section class="auth-section">
+    <div class="card auth-card reveal">
+
+        <div class="auth-card__head">
+            <span class="eyebrow eyebrow--cyan">Hisobga kirish</span>
+
+            <h1>Xush kelibsiz</h1>
+
+            <p>
+                Hisobingizga kirib, iqtisodiy bilimlarni o'rganishni davom ettiring
+            </p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    {{ form.email.label }}
+                </label>
+
+                {{ form.email }}
+
+                {% if form.email.errors %}
+                <p class="field-error">{{ form.email.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    {{ form.password.label }}
+                </label>
+
+                <div class="password-field">
+                    {{ form.password }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="{{ form.password.id_for_label }}"
+                        aria-label="Parolni ko'rsatish/yashirish"
+                        aria-pressed="false"
+                    >
+                        <svg
+                            class="icon-on"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+
+                        <svg
+                            class="icon-off"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.3 21.3 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.3 21.3 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"
+                            />
+                            <path d="M1 1l22 22" />
+                        </svg>
+                    </button>
+                </div>
+
+                {% if form.password.errors %}
+                <p class="field-error">{{ form.password.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn--glow auth-submit">
+                Kirish
+            </button>
+        </form>
+
+        <p class="auth-card__footer">
+            Hisobingiz yo'qmi?
+            <a href="{% url 'register' %}">Ro'yxatdan o'ting</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    document.querySelectorAll('.password-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.target);
+            const isVisible = input.type === 'text';
+
+            input.type = isVisible ? 'password' : 'text';
+
+            btn.classList.toggle('is-visible', !isVisible);
+            btn.setAttribute('aria-pressed', String(!isVisible));
+            btn.setAttribute(
+                'aria-label',
+                isVisible
+                    ? "Parolni ko'rsatish"
+                    : "Parolni yashirish"
+            );
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,645 @@
+{% extends "base.html" %}
+
+{% block title %}Barcha maqolalar - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cat-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: var(--space-lg);
+        align-items: start;
+    }
+
+    .article-search {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .article-search__input {
+        flex: 1;
+        min-width: 220px;
+        min-height: 48px;
+        padding: 12px 16px;
+        color: var(--text);
+        background: rgba(25, 26, 29, 0.94);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        font: inherit;
+        color-scheme: dark;
+        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .article-search__input::placeholder {
+        color: var(--text-dim);
+        opacity: 1;
+    }
+
+    .article-search__input:focus-visible {
+        outline: none;
+        border-color: var(--green);
+        background: var(--card);
+        box-shadow: 0 0 0 3px rgba(248, 152, 71, .2);
+    }
+
+    .article-search .btn {
+        min-height: 48px;
+    }
+
+    @media (max-width: 1024px) {
+        .cat-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ---- Maqola kartalari ---- */
+    .article-card {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .article-card img,
+    .image-placeholder {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-placeholder {
+        background: linear-gradient(135deg, rgba(248, 152, 71, 0.12), rgba(248, 152, 71, 0.12));
+    }
+
+    .article-card__category {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--green);
+        border-radius: 999px;
+        padding: 4px 11px;
+    }
+
+    .card-body {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        margin-bottom: var(--space-xs);
+    }
+
+    .card-meta .rate {
+        color: var(--amber);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .card-meta .dot {
+        opacity: 0.5;
+    }
+
+    .card-meta svg,
+    .card-footer__author svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+    }
+
+    .card-meta .rate svg {
+        fill: currentColor;
+        stroke-width: 1.5;
+    }
+
+    .card-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .card-title a {
+        text-decoration: none;
+        color: var(--text);
+    }
+
+    .card-title a:hover {
+        color: var(--cyan);
+    }
+
+    .card-excerpt {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--text-dim);
+        margin-bottom: var(--space-sm);
+        flex: 1;
+    }
+
+    .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: var(--space-sm);
+    }
+
+    .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 4px;
+        border-top: 1px solid var(--card-border);
+        font-size: 0.8rem;
+    }
+
+    .card-footer__author {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-dim);
+    }
+
+    .card-footer__read {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        color: var(--green);
+        text-decoration: none;
+    }
+
+    .card-footer__read svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform .2s ease;
+    }
+
+    .card-footer__read:hover svg {
+        transform: translateX(3px);
+    }
+
+    /* ---- Sidebar ---- */
+    .sidebar-box {
+        padding: 8px;
+        margin-bottom: var(--space-md);
+    }
+
+    .sidebar-box h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 0.98rem;
+        padding: var(--space-sm) var(--space-sm) 12px;
+    }
+
+    .sidebar-box ul {
+        list-style: none;
+    }
+
+    .sidebar-box li + li {
+        border-top: 1px solid var(--card-border);
+    }
+
+    .sidebar-box a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px var(--space-sm);
+        text-decoration: none;
+        font-size: 0.88rem;
+        color: var(--text-dim);
+        border-radius: 10px;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .sidebar-box a:hover {
+        color: var(--green);
+        background: rgba(248, 152, 71, 0.05);
+    }
+
+    .sidebar-box a span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--text-dim);
+        opacity: 0.7;
+    }
+
+    .sidebar-box__empty {
+        display: block;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        padding: 12px var(--space-sm);
+    }
+
+    .sidebar-box__tags {
+        padding: var(--space-sm);
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    /* ---- Bo'sh holat ---- */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: var(--space-2xl) var(--space-md);
+    }
+
+    .empty-state .empty-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--space-sm);
+        background: rgba(248, 152, 71, 0.1);
+        border: 1px solid rgba(248, 152, 71, 0.25);
+    }
+
+    .empty-state .empty-icon svg {
+        width: 25px;
+        height: 25px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        color: var(--green);
+    }
+
+    .empty-state p {
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    /* ---- Pagination ---- */
+    .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        margin-top: var(--space-lg);
+        flex-wrap: wrap;
+    }
+
+    .pagination__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--card-border);
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: border-color .2s ease, color .2s ease, background .2s ease;
+    }
+
+    .pagination__btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .pagination__btn:hover {
+        border-color: var(--green);
+        color: var(--green);
+    }
+
+    .pagination__btn--disabled {
+        opacity: .4;
+        pointer-events: none;
+    }
+
+    .pagination__pages {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .pagination__page {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .85rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+    }
+
+    .pagination__page:hover {
+        background: var(--card-hover);
+        color: var(--text);
+    }
+
+    .pagination__page--active {
+        background: var(--green);
+        color: var(--bg);
+        font-weight: 700;
+    }
+
+    .pagination__gap {
+        color: var(--text-dim);
+        font-family: 'JetBrains Mono', monospace;
+        padding: 0 2px;
+    }
+
+    @media (max-width: 480px) {
+        .pagination__btn span {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Maqolalar</span>
+</nav>
+
+<header class="page-hero">
+    <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Kutubxona</span>
+    <h1 class="fade-up" style="animation-delay:.15s">Barcha <span class="highlight">maqolalar</span></h1>
+    <p class="fade-up" style="animation-delay:.25s">
+        Iqtisodiyot, moliya, investitsiya va biznes bo'yicha sifatli va amaliy maqolalar
+    </p>
+</header>
+
+<section class="section">
+    <div class="cat-layout">
+
+        <!-- ===== ASOSIY QISM ===== -->
+        <div>
+            <form class="article-search" method="get" role="search" aria-label="Maqolalarni qidirish">
+                <label class="visually-hidden" for="article-search">Maqolalarni qidirish</label>
+                <input id="article-search" class="article-search__input" type="search" name="q" value="{{ request.GET.q }}" placeholder="Maqola yoki mavzuni qidiring">
+                {% if request.GET.tag %}<input type="hidden" name="tag" value="{{ request.GET.tag }}">{% endif %}
+                <button class="btn btn--glow" type="submit">Qidirish</button>
+                {% if request.GET.q or request.GET.tag %}<a class="btn btn--ghost" href="{% url 'articles' %}">Tozalash</a>{% endif %}
+            </form>
+            <div class="section-head">
+                <h2 class="section-title">So'nggi maqolalar</h2>
+                <span class="section-link mono" style="color:var(--text-dim); cursor:default; text-decoration:none;" aria-live="polite">
+                    <span class="counter" data-target="{{ page_obj.paginator.count }}">{{ page_obj.paginator.count }}</span> ta maqola
+                </span>
+            </div>
+
+            <div class="grid grid--2">
+                {% for article in articles %}
+                <article class="card card--hoverable card--glow-cyan article-card reveal">
+
+                    <a href="{{ article.get_absolute_url }}" aria-label="{{ article.title }}">
+                        {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+                        {% else %}
+                        <div class="image-placeholder" aria-hidden="true"></div>
+                        {% endif %}
+                        <span class="article-card__category">{{ article.category.title }}</span>
+                    </a>
+
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                {{ article.views }}
+                            </span>
+
+                            {% if article.average_rate > 0 %}
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span class="rate">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L12 3Z" />
+                                </svg>
+                                {{ article.average_rate }} ({{ article.rate_count }})
+                            </span>
+                            {% endif %}
+
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 8.5 8.5 0 0 1-6.5-3L3 18l1.2-3A8.5 8.5 0 1 1 21 11.5Z" />
+                                </svg>
+                                {{ article.comment_count }}
+                            </span>
+
+                            <span class="dot" aria-hidden="true">•</span>
+                            <span style="display:inline-flex;align-items:center;gap:5px;">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M8 3v4M16 3v4M3 10h18" />
+                                </svg>
+                                {{ article.created_at|date:"d.m.Y" }}
+                            </span>
+                        </div>
+
+                        <h3 class="card-title">
+                            <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                        </h3>
+
+                        <p class="card-excerpt">{{ article.description|truncatewords:25 }}</p>
+
+                        {% if article.tags.exists %}
+                        <div class="card-tags">
+                            {% for tag in article.tags.all|slice:":3" %}
+                            <span class="tag">#{{ tag.title }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="card-footer">
+                            <span class="card-footer__author">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                {% if article.author %}{{ article.author.profile.full_name }}{% else %}Iqtisodiy Bilim Uz{% endif %}
+                            </span>
+
+                            <a href="{{ article.get_absolute_url }}" class="card-footer__read">
+                                Batafsil
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                {% empty %}
+                <div class="empty-state-card">
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 3h9l3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                            <path d="M14 3v4h4M8 12h8M8 16h6" />
+                        </svg>
+                    </div>
+                    {% if request.GET.q or request.GET.tag %}
+                    <h3>Maqola topilmadi</h3>
+                    <p>Boshqa so‘z bilan qidiring yoki filtrni tozalab, barcha maqolalarni ko‘ring.</p>
+                    <a class="btn btn--outline" href="{% url 'articles' %}">Filtrlarni tozalash</a>
+                    {% else %}
+                    <h3>Yangi maqolalar tayyorlanmoqda</h3>
+                    <p>Hozircha bu bo‘limda maqola yo‘q. Yangi materiallar joylanganda shu yerda ko‘rinadi.</p>
+                    <a class="btn btn--outline" href="{% url 'home' %}">Bosh sahifaga qaytish</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+            <nav class="pagination reveal" aria-label="Sahifalash">
+
+                {% if page_obj.has_previous %}
+                <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.previous_page_number }}"
+                    class="pagination__btn pagination__btn--prev"
+                    aria-label="Oldingi sahifa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                    <span>Oldingi</span>
+                </a>
+                {% else %}
+                <span class="pagination__btn pagination__btn--disabled" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                    <span>Oldingi</span>
+                </span>
+                {% endif %}
+
+                <div class="pagination__pages">
+                    {% if page_obj.number > 3 %}
+                    <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page=1" class="pagination__page" aria-label="1-sahifa">1</a>
+                    {% if page_obj.number > 4 %}
+                    <span class="pagination__gap" aria-hidden="true">…</span>
+                    {% endif %}
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+                            {% if num == page_obj.number %}
+                            <span class="pagination__page pagination__page--active"
+                                aria-current="page">{{ num }}</span>
+                            {% else %}
+                            <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ num }}" class="pagination__page"
+                                aria-label="{{ num }}-sahifa">{{ num }}</a>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                    {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
+                    <span class="pagination__gap" aria-hidden="true">…</span>
+                    {% endif %}
+                    <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.paginator.num_pages }}" class="pagination__page"
+                        aria-label="{{ page_obj.paginator.num_pages }}-sahifa">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                    {% endif %}
+                </div>
+
+                {% if page_obj.has_next %}
+                <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.next_page_number }}"
+                    class="pagination__btn pagination__btn--next"
+                    aria-label="Keyingi sahifa">
+                    <span>Keyingi</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </a>
+                {% else %}
+                <span class="pagination__btn pagination__btn--disabled" aria-hidden="true">
+                    <span>Keyingi</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </span>
+                {% endif %}
+
+            </nav>
+            {% endif %}
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside>
+
+            <div class="card sidebar-box reveal">
+                <h3>Kategoriyalar</h3>
+                <ul>
+                    {% for cat in categories %}
+                    <li>
+                        <a href="{% url 'categories' cat.slug %}">
+                            {{ cat.title }}
+                            <span>{{ cat.article_category.count }}</span>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li class="sidebar-box__empty">Maqolalar joylangach, mavzular shu yerda chiqadi.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card sidebar-box reveal">
+                <h3>Teglar</h3>
+                <div class="sidebar-box__tags">
+                    {% for tag in tags %}
+                    <a class="tag" href="?q={{ request.GET.q|urlencode }}&amp;tag={{ tag.id }}">#{{ tag.title }}</a>
+                    {% empty %}
+                    <span class="sidebar-box__empty" style="padding:0;">Hozircha teglar qo‘shilmagan.</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </aside>
+    </div>
+</section>
+
+{% endblock %}

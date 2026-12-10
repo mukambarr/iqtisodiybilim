@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}" aria-label="Iqtisodiy Bilim Uz admin bosh sahifasi">
+        <img src="{% static 'logo.svg' %}" alt="Iqtisodiy Bilim Uz" style="height:42px;width:auto;vertical-align:middle;">
+    </a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    #header { background: #351024; }
+    #branding h1 { display: flex; align-items: center; min-height: 42px; }
+    #site-name a { display: inline-flex; align-items: center; }
+</style>
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" href="{% static 'logo.svg' %}" type="image/svg+xml">
+{% endblock %}

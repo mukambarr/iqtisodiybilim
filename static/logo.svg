@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Iqtisodiy Bilim Uz</title>
+  <desc id="desc">Orange star and initial beside the burgundy letters BU, with the words Iqtisodiy Bilim Uz below.</desc>
+  <g fill="#F58D38">
+    <path d="M245 28 274 112 358 141 274 170 245 254 216 170 132 141 216 112Z"/>
+    <path d="M154 210h83v183h-83z"/>
+  </g>
+  <text x="267" y="397" fill="#78153D" font-family="Manrope, Arial, sans-serif" font-size="286" font-weight="900" letter-spacing="-22">BU</text>
+  <text x="500" y="484" text-anchor="middle" fill="#78153D" font-family="Manrope, Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="1">Iqtisodiy Bilim Uz</text>
+</svg>

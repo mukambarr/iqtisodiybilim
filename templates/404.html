@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Sahifa topilmadi | iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: var(--hero-py) var(--space-sm) var(--space-2xl);
+    }
+
+    .error-icon {
+        margin-bottom: var(--space-md);
+    }
+
+    .error-section .eyebrow {
+        margin-bottom: var(--space-lg);
+    }
+
+    .error-code {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 900;
+        font-size: clamp(5rem, 18vw, 9.5rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--magenta);
+        margin-bottom: 8px;
+        user-select: none;
+        text-shadow: 0 0 30px rgba(127, 22, 51, 0.4);
+    }
+
+    .error-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+        margin-bottom: var(--space-sm);
+    }
+
+    .error-desc {
+        max-width: 460px;
+        color: var(--text-dim);
+        font-size: 0.98rem;
+        line-height: 1.75;
+        margin-bottom: var(--space-xl);
+    }
+
+    .error-actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+        margin-bottom: var(--space-2xl);
+    }
+
+    .error-actions .btn {
+        padding: 12px 26px;
+        font-size: 0.92rem;
+    }
+
+    .error-links {
+        width: 100%;
+        max-width: 640px;
+    }
+
+    .error-links p {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: var(--space-sm);
+    }
+
+    .error-links ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: var(--space-xs);
+        flex-wrap: wrap;
+        padding: 0;
+    }
+
+    .error-links a {
+        display: inline-block;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 0.86rem;
+        text-decoration: none;
+        padding: 9px 18px;
+    }
+
+    .error-links a:hover {
+        color: var(--green);
+        border-color: rgba(248, 152, 71, 0.35);
+    }
+
+    @media (max-width: 480px) {
+        .error-actions {
+            flex-direction: column;
+        }
+
+        .error-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="error-section" role="alert" aria-labelledby="error-heading">
+
+    <span class="icon-badge icon-badge--magenta error-icon fade-up" style="animation-delay:.05s" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M9 9l4 4M13 9l-4 4" />
+        </svg>
+    </span>
+
+    <span class="eyebrow eyebrow--magenta mono fade-up" style="animation-delay:.12s">Xatolik kodi 404</span>
+
+    <p class="error-code" aria-hidden="true">404</p>
+
+    <h1 id="error-heading" class="error-title fade-up" style="animation-delay:.3s">Siz izlagan sahifa topilmadi</h1>
+
+    <p class="error-desc fade-up" style="animation-delay:.38s">
+        Ushbu sahifa mavjud emas yoki ko'chirilgan.
+    </p>
+
+    <nav class="error-actions fade-up" style="animation-delay:.46s" aria-label="Sahifa navigatsiyasi">
+        <a href="{% url 'home' %}" class="btn btn--glow">Uyga qaytish</a>
+        <a href="{% url 'articles' %}" class="btn btn--outline">Maqolalarni ko'rish</a>
+    </nav>
+
+    <div class="error-links fade-up" style="animation-delay:.54s">
+        <p>Foydali bo'limlar</p>
+        <ul>
+            <li><a href="{% url 'about' %}" class="card card--hoverable card--glow-green">Haqimizda</a></li>
+            <li><a href="{% url 'articles' %}" class="card card--hoverable card--glow-green">Maqolalar</a></li>
+            <li><a href="{% url 'events' %}" class="card card--hoverable card--glow-green">Tadbirlar</a></li>
+            <li><a href="{% url 'contact' %}" class="card card--hoverable card--glow-green">Aloqa</a></li>
+        </ul>
+    </div>
+
+</section>
+{% endblock %}

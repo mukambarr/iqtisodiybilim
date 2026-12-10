@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}Haqimizda - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-story {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: var(--space-xl);
+        align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .about-story {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .about-story__text p {
+        font-size: 0.98rem;
+        line-height: 1.85;
+        color: var(--text-dim);
+        margin-bottom: var(--space-sm);
+    }
+
+    .about-story__text strong {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .about-story__text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xs);
+    }
+
+    .stat-card {
+        padding: var(--space-md) var(--space-sm);
+        text-align: center;
+    }
+
+    .stat-card .stat-number {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+    }
+
+    .stat-card span {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+    }
+
+    .mission-card {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .mission-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        margin: var(--space-sm) 0 8px;
+    }
+
+    .mission-card p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--text-dim);
+    }
+
+    .value-row {
+        display: flex;
+        gap: var(--space-sm);
+        padding: var(--space-md) 0;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .value-row:first-of-type {
+        border-top: none;
+    }
+
+    .value-row:last-child {
+        padding-bottom: 0;
+    }
+
+    .value-row__num {
+        flex: none;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--cyan);
+        padding-top: 3px;
+    }
+
+    .value-row h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 6px;
+    }
+
+    .value-row p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--text-dim);
+        max-width: 620px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb" aria-label="Yo'l ko'rsatkichi">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Haqimizda</span>
+</nav>
+
+<!-- ===== HERO ===== -->
+
+<header class="page-hero">
+    <span class="eyebrow eyebrow--green fade-up" style="animation-delay:.05s">Haqimizda</span>
+
+    <h1 class="fade-up" style="animation-delay:.15s">
+        Iqtisodiy bilimlarni <span class="highlight">har kim uchun</span> sodda qilib yetkazamiz
+    </h1>
+
+    <p class="fade-up" style="animation-delay:.25s">
+        Maqsadimiz - iqtisodiyot, moliya va investitsiyalarni tushunarli, amaliy va real hayotga yaqin qilib yetkazish
+    </p>
+</header>
+
+<!-- ===== HIKOYAMIZ ===== -->
+
+<section class="section" style="padding-top:0" aria-labelledby="story-heading">
+
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Biz kimmiz?</span>
+            <h2 id="story-heading" class="section-title">Bizning hikoyamiz</h2>
+        </div>
+    </div>
+
+    <div class="about-story">
+
+        <div class="about-story__text">
+            <p>
+                <strong>iqtisodiybilim.uz</strong> O'zbekistonda iqtisodiy savodxonlikni oshirishga
+                qaratilgan mustaqil platformadir
+            </p>
+
+            <p>
+                Biz murakkab iqtisodiy tushunchalarni sodda misollar va real hayotiy vaziyatlar orqali
+                tushuntiramiz. Maqsad - bilimni faqat o'qish emas, balki amalda qo'llash
+            </p>
+
+            <p>
+                Platformamiz doimiy ravishda yangilanib boradi va foydalanuvchilarga eng so'nggi iqtisodiy
+                tahlillar hamda amaliy bilimlarni yetkazishga intiladi
+            </p>
+        </div>
+
+        <dl class="stat-grid">
+
+            <div class="card stat-card reveal">
+                <dt>
+                    <strong class="stat-number counter" data-target="{{ article_count }}">{{ article_count }}</strong>
+                </dt>
+                <dd>
+                    <span>Maqolalar</span>
+                </dd>
+            </div>
+
+            <div class="card stat-card reveal">
+                <dt>
+                    <strong class="stat-number counter" data-target="{{ category_count }}">{{ category_count }}</strong>
+                </dt>
+                <dd>
+                    <span>Kategoriyalar</span>
+                </dd>
+            </div>
+
+            <div class="card stat-card reveal">
+                <dt>
+                    <strong
+                        class="stat-number counter"
+                        data-target="{{ tag_count }}"
+                    >{{ tag_count }}</strong>
+                </dt>
+                <dd>
+                    <span>Teglar</span>
+                </dd>
+            </div>
+
+            <div class="card stat-card reveal">
+                <dt>
+                    <strong
+                        class="stat-number counter"
+                        data-target="{{ event_count }}"
+                    >{{ event_count }}</strong>
+                </dt>
+                <dd>
+                    <span>Tadbirlar</span>
+                </dd>
+            </div>
+
+        </dl>
+
+    </div>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ===== VAZIFAMIZ ===== -->
+
+<section class="section" aria-labelledby="mission-heading">
+
+    <div class="section-head">
+        <h2 id="mission-heading" class="section-title text-center">Bizning vazifamiz</h2>
+    </div>
+
+    <div class="grid grid--3">
+
+        <article class="card card--hoverable card--glow-green mission-card reveal">
+            <span class="icon-badge icon-badge--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+            </span>
+
+            <h3>Sodda tushuntirish</h3>
+            <p>
+                Murakkab iqtisodiy tushunchalarni har kim tushunadigan darajada soddalashtiramiz
+            </p>
+        </article>
+
+        <article class="card card--hoverable card--glow-cyan mission-card reveal">
+            <span class="icon-badge icon-badge--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1" />
+                </svg>
+            </span>
+
+            <h3>Amaliy foyda</h3>
+            <p>
+                O'quvchilarga real hayotda qo'llaniladigan bilimlarni yetkazamiz
+            </p>
+        </article>
+
+        <article class="card card--hoverable card--glow-magenta mission-card reveal">
+            <span class="icon-badge icon-badge--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                </svg>
+            </span>
+
+            <h3>Ishonch</h3>
+            <p>
+                Ochiq, to'g'ri va ishonchli kontent yaratamiz
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ===== TAMOYILLARIMIZ ===== -->
+
+<section class="section" aria-labelledby="values-heading">
+
+    <div class="section-head">
+        <div>
+            <span class="section-kicker">Tamoyillar</span>
+            <h2 id="values-heading" class="section-title">Ish tamoyillarimiz</h2>
+        </div>
+    </div>
+
+    <div class="card reveal" style="padding:8px var(--space-lg);">
+
+        <div class="value-row">
+            <div>
+                <h3>Faktlarga asoslangan kontent</h3>
+                <p>
+                    Har bir maqola tekshirilgan manba va real ma'lumotlar asosida tayyorlanadi
+                </p>
+            </div>
+        </div>
+
+        <div class="value-row">
+            <div>
+                <h3>Doimiy o'sish</h3>
+                <p>
+                    Platforma va kontent sifatini o'quvchilar fikri asosida muntazam yaxshilab boramiz
+                </p>
+            </div>
+        </div>
+
+        <div class="value-row">
+            <div>
+                <h3>Ochiqlik</h3>
+                <p>
+                    Har kim, har qanday darajada bilim olishi mumkin bo'lgan ochiq muhit yaratamiz
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

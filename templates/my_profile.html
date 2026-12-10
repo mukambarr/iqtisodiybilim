@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Mening profilim - iqtisodiybilim.uz{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    .profile-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: var(--space-lg);
+        align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .profile-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ---- Foydalanuvchi kartasi ---- */
+
+    .profile-user-card {
+        padding: var(--space-lg) var(--space-md);
+        text-align: center;
+        margin-bottom: var(--space-sm);
+    }
+
+    .profile-user-card__avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(248, 152, 71, 0.4);
+        box-shadow: 0 0 20px rgba(248, 152, 71, 0.18);
+        margin: 0 auto var(--space-sm);
+        display: block;
+    }
+
+    .profile-user-card h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        margin-bottom: 3px;
+    }
+
+    .profile-user-card__email {
+        color: var(--text-dim);
+        font-size: 0.82rem;
+        margin: 0;
+    }
+
+    .profile-user-card__bio {
+        color: var(--text-dim);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin: var(--space-xs) 0 0;
+        padding-top: var(--space-xs);
+        border-top: 1px solid var(--card-border);
+    }
+
+    /* ---- Nav menu ---- */
+
+    .profile-nav {
+        padding: 8px;
+    }
+
+    .profile-nav a,
+    .profile-nav button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.88rem;
+        color: var(--text-dim);
+        text-align: left;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .profile-nav a:hover,
+    .profile-nav button:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .profile-nav a.is-active {
+        color: var(--green);
+        background: rgba(248, 152, 71, 0.08);
+        font-weight: 600;
+    }
+
+    .profile-nav .icon {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-nav .icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .profile-nav__danger {
+        color: var(--magenta);
+    }
+
+    .profile-nav__danger:hover {
+        color: var(--magenta);
+        background: rgba(127, 22, 51, 0.08);
+    }
+
+    .profile-nav form {
+        margin: 0;
+    }
+
+    /* ---- Asosiy qism ---- */
+
+    .profile-head {
+        margin-bottom: var(--space-lg);
+    }
+
+    .profile-head h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 3.4vw, 1.8rem);
+        margin-bottom: 6px;
+    }
+
+    .profile-head p {
+        color: var(--text-dim);
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    /* ---- Info grid ---- */
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-xs);
+        margin-bottom: var(--space-lg);
+    }
+
+    .info-card {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .info-card--wide {
+        grid-column: span 2;
+    }
+
+    .info-card--full {
+        grid-column: 1 / -1;
+    }
+
+    .info-card__label {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+    }
+
+    .info-card__value {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.96rem;
+    }
+
+    .info-card__value--muted {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        color: var(--text-dim);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .info-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .info-card--wide {
+            grid-column: 1 / -1;
+        }
+    }
+
+    /* ---- Statistika ---- */
+
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+        .profile-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .profile-stat-card {
+        padding: var(--space-md) var(--space-sm);
+        text-align: center;
+    }
+
+    .profile-stat-card .stat-number {
+        font-size: 1.65rem;
+        margin-bottom: 6px;
+    }
+
+    .profile-stat-card span {
+        font-size: 0.82rem;
+        color: var(--text-dim);
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
+    <a href="{% url 'home' %}">Uy</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Mening profilim</span>
+</nav>
+
+<section class="section">
+    <div class="profile-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+
+        <aside>
+
+            <div class="card profile-user-card reveal">
+
+                <img
+                    src="{% if request.user.profile.profile_image %}{{ request.user.profile.profile_image.url }}{% else %}{% static 'default.png' %}{% endif %}"
+                    alt="Profil rasmi"
+                    class="profile-user-card__avatar"
+                >
+
+                <h2>{{ request.user.profile.full_name }}</h2>
+
+                <p class="profile-user-card__email">
+                    {{ request.user.email }}
+                </p>
+
+                {% if request.user.profile.bio %}
+                <p class="profile-user-card__bio">
+                    {{ request.user.profile.bio|truncatechars:100 }}
+                </p>
+                {% endif %}
+
+            </div>
+
+            <nav class="card profile-nav reveal" aria-label="Kabinet menyusi">
+
+                <a
+                    href="{% url 'saved_articles' %}"
+                    class="{% if request.resolver_match.url_name == 'saved_articles' %}is-active{% endif %}"
+                    {% if request.resolver_match.url_name == 'saved_articles' %}aria-current="page"{% endif %}
+                >
+                    <span class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.5L6 21V4.5Z" />
+                        </svg>
+                    </span>
+                    <span>Saqlangan maqolalar</span>
+                </a>
+
+                <a
+                    href="{% url 'edit_profile' %}"
+                    class="{% if request.resolver_match.url_name == 'edit_profile' %}is-active{% endif %}"
+                    {% if request.resolver_match.url_name == 'edit_profile' %}aria-current="page"{% endif %}
+                >
+                    <span class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path d="M5 21a7 7 0 0 1 14 0" />
+                        </svg>
+                    </span>
+                    <span>Profilni tahrirlash</span>
+                </a>
+
+                <form method="post" action="{% url 'delete_account' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="profile-nav__danger" onclick="return confirm('Hisobingizni butunlay o‘chirishni tasdiqlaysizmi?')">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 7h16" />
+                                <path d="M10 11v6M14 11v6" />
+                                <path d="M6 7l1 14h10l1-14" />
+                                <path d="M9 7V4h6v3" />
+                            </svg>
+                        </span>
+                        <span>Hisobni o'chirish</span>
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" />
+                                <path d="m14 8 4 4-4 4" />
+                                <path d="M9 12h9" />
+                            </svg>
+                        </span>
+                        <span>Chiqish</span>
+                    </button>
+                </form>
+
+            </nav>
+
+        </aside>
+
+        <!-- ===== ASOSIY QISM ===== -->
+
+        <div>
+
+            <div class="profile-head fade-up">
+                <h1>Mening profilim</h1>
+                <p>Hisobingiz va faolligingiz haqida ma'lumot</p>
+            </div>
+
+            <!-- INFO GRID -->
+
+            <div class="info-grid">
+
+                <div class="card info-card reveal">
+                    <span class="info-card__label">Ism</span>
+                    <strong class="info-card__value">
+                        {{ request.user.profile.first_name|default:"-" }}
+                    </strong>
+                </div>
+
+                <div class="card info-card reveal">
+                    <span class="info-card__label">Familiya</span>
+                    <strong class="info-card__value">
+                        {{ request.user.profile.last_name|default:"-" }}
+                    </strong>
+                </div>
+
+                <div class="card info-card info-card--wide reveal">
+                    <span class="info-card__label">Email</span>
+                    <strong class="info-card__value">
+                        {{ request.user.email }}
+                    </strong>
+                </div>
+
+                <div class="card info-card info-card--full reveal">
+                    <span class="info-card__label">Bio</span>
+
+                    <p class="info-card__value info-card__value--muted">
+                        {{ request.user.profile.bio|default:"-" }}
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="profile-stats">
+
+                <div class="card profile-stat-card reveal">
+                    <strong
+                        class="stat-number stat-number--cyan counter"
+                        data-target="{{ saved_count }}"
+                    >0</strong>
+
+                    <span>Saqlangan maqolalar</span>
+                </div>
+
+                <div class="card profile-stat-card reveal">
+                    <strong class="stat-number stat-number--cyan">
+                        {{ request.user.date_joined|date:"d.m.Y" }}
+                    </strong>
+
+                    <span>A'zo bo'lgan sana</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

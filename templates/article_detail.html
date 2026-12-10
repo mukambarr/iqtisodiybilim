@@ -1,0 +1,1124 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}{{ article.title }} - iqtisodiybilim.uz{% endblock %}
+{% block social_title %}{{ article.title }} - Iqtisodiy Bilim Uz{% endblock %}
+{% block meta_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
+{% block social_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
+{% block twitter_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ========================================================
+     Breadcrumb ostidagi bo'sh joy
+     ======================================================== */
+    .article-detail-wrap {
+        padding-bottom: 20px;
+    }
+
+    /* ========================================================
+     ARTICLE HEADER
+     ======================================================== */
+    .article-header {
+        max-width: 860px;
+        margin: 28px auto 0;
+        text-align: center;
+    }
+
+    .article-category-pill {
+        text-decoration: none;
+    }
+
+    .article-category-note {
+        display: block;
+        margin-top: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--text-dim);
+    }
+
+    .article-main-title {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 4.2vw, 2.6rem);
+        line-height: 1.28;
+        margin: 20px 0 22px;
+    }
+
+    .article-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 18px;
+        margin-bottom: 28px;
+    }
+
+    .article-meta-row .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+    }
+
+    .meta-item svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+    }
+
+    .rating-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: var(--amber);
+        background: rgba(255, 210, 63, 0.1);
+        border: 1px solid rgba(255, 210, 63, 0.3);
+        border-radius: 999px;
+        padding: 4px 12px;
+    }
+
+    .rating-badge small {
+        color: var(--text-dim);
+        font-weight: 400;
+    }
+
+    .rating-badge--empty {
+        color: var(--text-dim);
+        background: rgba(255, 255, 255, 0.03);
+        border-color: var(--card-border);
+    }
+
+    /* ---- Saqlash tugmasi ---- */
+    .btn-save {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-save svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .btn-save.is-saved svg {
+        fill: currentColor;
+    }
+
+    .save-action {
+        margin-bottom: 30px;
+    }
+
+    .save-login-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 999px;
+        padding: 8px 16px;
+        text-decoration: none;
+        transition: border-color .2s ease, color .2s ease;
+    }
+
+    .save-login-hint:hover {
+        color: var(--cyan);
+        border-color: rgba(248, 152, 71, 0.35);
+    }
+
+    /* ---- Muallif qatori ---- */
+    .author-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        padding: 12px 20px 12px 12px;
+    }
+
+    .author-row img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(248, 152, 71, 0.35);
+        flex: none;
+    }
+
+    .author-row strong {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 2px;
+    }
+
+    .author-row span {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        max-width: 340px;
+    }
+
+    /* ========================================================
+     HERO IMAGE — barcha o'lchamdagi rasm sig'ishi uchun object-fit: cover
+     ======================================================== */
+    .article-hero-img {
+        max-width: 900px;
+        margin: 8px auto 0;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+    }
+
+    .article-hero-img img {
+        width: 100%;
+        height: clamp(220px, 42vw, 440px);
+        object-fit: cover;
+        display: block;
+    }
+
+    .article-hero-img--empty {
+        height: clamp(180px, 32vw, 320px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+        background: linear-gradient(135deg, rgba(248, 152, 71, 0.08), rgba(127, 22, 51, 0.08));
+        color: var(--text-dim);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+    }
+
+    .article-hero-img--empty svg {
+        width: 30px;
+        height: 30px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.5;
+        opacity: 0.6;
+    }
+
+    /* ========================================================
+     LAYOUT: asosiy matn + sidebar
+     ======================================================== */
+    .article-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+        align-items: start;
+        max-width: 1180px;
+        margin: 56px auto 0;
+    }
+
+    @media (max-width: 900px) {
+        .article-layout {
+            grid-template-columns: 1fr;
+            margin-top: 44px;
+        }
+    }
+
+    /* ---- Prose (maqola matni) ---- */
+    .prose {
+        font-size: 1.02rem;
+        line-height: 1.9;
+        color: var(--text-dim);
+        max-width: 720px;
+    }
+
+    .prose p {
+        margin-bottom: 20px;
+    }
+
+    .prose p:last-child {
+        margin-bottom: 0;
+    }
+
+    .prose strong {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .prose h2,
+    .prose h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--text);
+        line-height: 1.4;
+        margin: 32px 0 14px;
+    }
+
+    .prose h2 {
+        font-size: 1.3rem;
+    }
+
+    .prose h3 {
+        font-size: 1.12rem;
+    }
+
+    .prose ul,
+    .prose ol {
+        margin: 0 0 20px 22px;
+    }
+
+    .prose li {
+        margin-bottom: 8px;
+    }
+
+    .prose blockquote {
+        border-left: 3px solid var(--cyan);
+        background: rgba(248, 152, 71, 0.05);
+        padding: 14px 18px;
+        border-radius: 0 10px 10px 0;
+        margin: 0 0 20px;
+        color: var(--text);
+    }
+
+    .prose a {
+        color: var(--cyan);
+    }
+
+    /* ---- Bo'sh holat xabarlari (rasm yo'q, matn yo'q, teg yo'q va h.k.) ---- */
+    .empty-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 720px;
+        padding: 16px 18px;
+        border: 1px dashed var(--card-border);
+        border-radius: 12px;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        background: rgba(255, 255, 255, 0.015);
+    }
+
+    .empty-note svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        flex: none;
+        opacity: 0.6;
+    }
+
+    /* ---- Teglar ---- */
+    .article-tags {
+        max-width: 720px;
+        margin-top: 40px;
+        padding-top: 28px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .article-tags h4 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 12px;
+    }
+
+    .tag-pill {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--cyan);
+        background: rgba(248, 152, 71, 0.08);
+        border: 1px solid rgba(248, 152, 71, 0.25);
+        border-radius: 999px;
+        padding: 5px 14px;
+        margin: 0 8px 8px 0;
+        text-decoration: none;
+        transition: color .2s ease, border-color .2s ease;
+    }
+
+    .tag-pill:hover {
+        color: var(--green);
+        border-color: rgba(248, 152, 71, 0.35);
+    }
+
+    /* ---- Tavsiya etiladi ---- */
+    .related-section {
+        max-width: 900px;
+        margin-top: 56px;
+        padding-top: 40px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .related-section h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 24px;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+        .related-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 520px) {
+        .related-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .related-card {
+        display: block;
+        text-decoration: none;
+        color: var(--text);
+        overflow: hidden;
+    }
+
+    .related-card img,
+    .related-card .related-img-placeholder {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        display: block;
+    }
+
+    .related-card .related-img-placeholder {
+        background: linear-gradient(135deg, rgba(248, 152, 71, 0.1), rgba(127, 22, 51, 0.1));
+    }
+
+    .related-card-body {
+        padding: 14px 16px 16px;
+    }
+
+    .related-card-body .category-badge {
+        margin-bottom: 8px;
+    }
+
+    .related-card-body h4 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.92rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .related-card-body .related-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--text-dim);
+    }
+
+    /* ========================================================
+     IZOHLAR
+     ======================================================== */
+    .comments-section {
+        max-width: 900px;
+        margin-top: 56px;
+        padding-top: 40px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .comments-section>h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 26px;
+    }
+
+    .comments-section>h3 span {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: var(--text-dim);
+    }
+
+    .comment-card {
+        padding: 18px 20px;
+        margin-bottom: 14px;
+    }
+
+    .comment-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .comment-head img,
+    .comment-head .avatar-fallback {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: none;
+    }
+
+    .comment-head .avatar-fallback {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--magenta), var(--cyan));
+        color: var(--bg);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .comment-head strong {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .comment-head time {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--text-dim);
+    }
+
+    .comment-rating {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--amber);
+        white-space: nowrap;
+    }
+
+    .btn-delete-comment {
+        margin-left: auto;
+        background: none;
+        border: none;
+        color: var(--text-dim);
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.78rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: color .2s ease, background .2s ease;
+        white-space: nowrap;
+    }
+
+    .btn-delete-comment:hover {
+        color: var(--magenta);
+        background: rgba(127, 22, 51, 0.08);
+    }
+
+    .comment-text {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        color: var(--text-dim);
+        margin-left: 50px;
+    }
+
+    /* ---- Izoh formasi ---- */
+    .comment-form-box {
+        padding: 26px 24px;
+        margin-top: 22px;
+    }
+
+    .comment-form-box h4 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 18px;
+    }
+
+    .cf-label {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+
+    select.cf-select,
+    textarea.cf-textarea {
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    select.cf-select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239498A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 38px;
+    }
+
+    select.cf-select option {
+        background: #0b0d14;
+        color: var(--text);
+    }
+
+    textarea.cf-textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    select.cf-select:focus-visible,
+    textarea.cf-textarea:focus-visible {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(248, 152, 71, 0.18);
+    }
+
+    .cf-submit {
+        padding: 11px 26px;
+        font-size: 0.9rem;
+    }
+
+    .login-note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 22px;
+        margin-top: 22px;
+    }
+
+    .login-note p {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+    }
+
+    .login-note a {
+        flex: none;
+    }
+
+    /* ========================================================
+     SIDEBAR
+     ======================================================== */
+    .sidebar-widget {
+        padding: 8px;
+        margin-bottom: 20px;
+    }
+
+    .widget-head {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 14px 16px 12px;
+    }
+
+    .widget-cat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 16px;
+        text-decoration: none;
+        font-size: 0.87rem;
+        color: var(--text-dim);
+        border-radius: 10px;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .widget-cat-item:hover {
+        color: var(--green);
+        background: rgba(248, 152, 71, 0.06);
+    }
+
+    .widget-cat-item.is-active {
+        color: var(--green);
+        background: rgba(248, 152, 71, 0.08);
+        font-weight: 600;
+    }
+
+    .widget-cat-item span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        opacity: 0.7;
+    }
+
+    .widget-empty {
+        padding: 4px 16px 16px;
+        color: var(--text-dim);
+        font-size: 0.85rem;
+    }
+
+    /* ---- Maqola statistikasi widgeti ---- */
+    .article-stats-widget {
+        padding: 20px 18px;
+        margin-bottom: 20px;
+    }
+
+    .article-stats-widget h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+    }
+
+    .stat-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-mini-item {
+        text-align: center;
+        padding: 14px 8px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+    }
+
+    .stat-mini-item .stat-number {
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+    }
+
+    .stat-mini-item span {
+        font-size: 0.72rem;
+        color: var(--text-dim);
+    }
+
+    /* ---- Sidebar: teglar (global) — bo'sh holat alohida dizaynda ---- */
+    .sidebar-tags {
+        padding: 20px 18px;
+    }
+
+    .sidebar-tags h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 14px;
+    }
+
+    .sidebar-tags-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding: 18px 10px 6px;
+        color: var(--text-dim);
+        font-size: 0.84rem;
+    }
+
+    .sidebar-tags-empty svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        opacity: 0.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="article-detail-wrap">
+
+    <nav class="breadcrumb" aria-label="Sahifa yo'nalishi">
+        <a href="{% url 'home' %}">Uy</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'articles' %}">Maqolalar</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'categories' article.category.slug %}">{{ article.category.title }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ article.title|truncatechars:40 }}</span>
+    </nav>
+
+    <!-- ===== ARTICLE HEADER ===== -->
+    <header class="article-header">
+
+        <a href="{% url 'categories' article.category.slug %}" class="eyebrow eyebrow--cyan article-category-pill">
+            {{ article.category.title }}
+        </a>
+        <span class="article-category-note">
+            {{ article.category.article_category.count }} ta maqola shu kategoriyada
+        </span>
+
+        <h1 class="article-main-title">{{ article.title }}</h1>
+
+        <!-- META -->
+        <div class="article-meta-row">
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M8 3v4M16 3v4M3 10h18" />
+                </svg>
+                <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:"d F Y" }}</time>
+            </span>
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 3" />
+                </svg>
+                {{ reading_time }} daqiqa o'qish
+            </span>
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                {{ article.views }} ko'rishlar
+            </span>
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                {{ article.comment_count }} izoh
+            </span>
+
+            {% if article.average_rate %}
+            <span class="rating-badge">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    style="width:14px;height:14px;stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;">
+                    <path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3Z" />
+                </svg>
+                {{ article.average_rate }}
+                <small>({{ article.rate_count }})</small>
+            </span>
+            {% else %}
+            <span class="rating-badge rating-badge--empty">Hali baho berilmagan</span>
+            {% endif %}
+        </div>
+
+        <!-- MAQOLANI SAQLASH TUGMASI -->
+        <div class="save-action">
+            {% if request.user.is_authenticated %}
+            <form action="{% url 'toggle_save_article' article.id %}" method="post" style="display:inline-block;">
+                {% csrf_token %}
+                <button type="submit" class="btn {% if is_saved %}btn--glow{% else %}btn--outline{% endif %} btn-save">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                    {% if is_saved %}Saqlanganlardan olib tashlash{% else %}Saqlash{% endif %}
+                </button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}" class="save-login-hint">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                Maqolani saqlash uchun tizimga kiring
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- AUTHOR -->
+        <div class="card author-row">
+            {% if article.author %}
+            {% if article.author.profile.profile_image %}
+            <img src="{{ article.author.profile.profile_image.url }}" alt="{{ article.author.profile.full_name }}">
+            {% else %}
+            <span class="avatar-fallback" aria-hidden="true"
+                style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--bg);font-family:'Space Grotesk',sans-serif;font-weight:700;">
+                {{ article.author.profile.full_name|first|upper }}
+            </span>
+            {% endif %}
+            <div>
+                <strong>{{ article.author.profile.full_name }}</strong>
+                {% if article.author.profile.bio %}
+                <span>{{ article.author.profile.bio|truncatechars:80 }}</span>
+                {% else %}
+                <span>Muallif</span>
+                {% endif %}
+            </div>
+            {% else %}
+            <div><strong>Iqtisodiy Bilim Uz</strong><span>Muallif hisobi o‘chirilgan</span></div>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <!-- ===== HERO IMAGE ===== -->
+    <div class="article-hero-img{% if not article.image %} article-hero-img--empty{% endif %}">
+        {% if article.image %}
+        <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+        {% else %}
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>Ushbu maqola uchun rasm mavjud emas</span>
+        {% endif %}
+    </div>
+
+    <!-- ===== LAYOUT ===== -->
+    <div class="article-layout">
+
+        <!-- MAIN -->
+        <main>
+
+            <!-- PROSE -->
+            {% if article.description %}
+            <div class="prose">{{ article.description|linebreaks }}</div>
+            {% else %}
+            <div class="empty-note">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                </svg>
+                Ushbu maqola uchun matn mavjud emas
+            </div>
+            {% endif %}
+
+            <!-- TEGLAR -->
+            <div class="article-tags">
+                <h4>Teglar</h4>
+                {% if article.tags.all %}
+                {% for tag in article.tags.all %}
+                <a class="tag-pill" href="{% url 'articles' %}?tag={{ tag.id }}">#{{ tag.title }}</a>
+                {% endfor %}
+                {% else %}
+                <div class="empty-note">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
+                        <circle cx="7.5" cy="7.5" r="1.5" />
+                    </svg>
+                    Ushbu maqolaga teglar biriktirilmagan
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- RELATED -->
+            <div class="related-section">
+                <h3>Tavsiya etiladi</h3>
+                {% if related_articles %}
+                <div class="related-grid">
+                    {% for ra in related_articles %}
+                    <a href="{{ ra.get_absolute_url }}" class="card card--hoverable card--glow-cyan related-card">
+                        {% if ra.image %}
+                        <img src="{{ ra.image.url }}" alt="{{ ra.title }}" loading="lazy">
+                        {% else %}
+                        <div class="related-img-placeholder"></div>
+                        {% endif %}
+                        <div class="related-card-body">
+                            {% if ra.category %}
+                            <span class="category-badge">{{ ra.category.title }}</span>
+                            {% endif %}
+                            <h4>{{ ra.title }}</h4>
+                            <div class="related-meta">
+                                <span style="display:inline-flex;align-items:center;gap:5px;">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true"
+                                        style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">
+                                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    {{ ra.views }}
+                                </span>
+                                <span>•</span>
+                                <span>{{ ra.created_at|date:"d.m.Y" }}</span>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-note">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    Hozircha tavsiya etiladigan boshqa maqolalar mavjud emas
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- IZOHLAR -->
+            <div class="comments-section" id="comments">
+                <h3>
+                    Izohlar
+                    <span>({{ article.comment_count }})</span>
+                </h3>
+
+                <!-- COMMENT LIST -->
+                {% for comment in comments %}
+                <div class="card comment-card">
+                    <div class="comment-head">
+                        {% if comment.user.profile.profile_image %}
+                        <img src="{{ comment.user.profile.profile_image.url }}"
+                            alt="{{ comment.user.profile.full_name }}">
+                        {% else %}
+                        <span class="avatar-fallback" aria-hidden="true">
+                            {{ comment.user.profile.full_name|first|upper }}
+                        </span>
+                        {% endif %}
+                        <div>
+                            <strong>{{ comment.user.profile.full_name }}</strong>
+                            <time>{{ comment.created_at|date:"d.m.Y H:i" }}</time>
+                        </div>
+                        {% if comment.rate %}
+                        <span class="comment-rating">⭐ {{ comment.rate }}</span>
+                        {% endif %}
+                        {% if comment.user == request.user %}
+                        <form action="{% url 'delete_comment' comment.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete-comment"
+                                onclick="return confirm('Haqiqatan ham ushbu izohni o\'chirmoqchimisiz?');"
+                                aria-label="Izohni o'chirish">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
+                                    style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2M19 6l-1 15H6L5 6" />
+                                    <path d="M10 11v6M14 11v6" />
+                                </svg>
+                                O'chirish
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    <p class="comment-text">{{ comment.comment|linebreaks }}</p>
+                </div>
+                {% empty %}
+                <div class="empty-note">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Hozircha izohlar mavjud emas - birinchi bo'lib fikringizni bildiring
+                </div>
+                {% endfor %}
+
+                <!-- FORM -->
+                {% if user.is_authenticated %}
+                <div class="card comment-form-box">
+                    <h4>Izoh qoldiring</h4>
+                    <form method="POST" action="{% url 'comment_create' article_slug=article.slug %}">
+                        {% csrf_token %}
+
+                        <label class="cf-label" for="{{ form.rate.id_for_label }}">
+                            {{ form.rate.label }}
+                        </label>
+                        {{ form.rate }}
+
+                        <label class="cf-label" for="{{ form.comment.id_for_label }}">
+                            {{ form.comment.label }}
+                        </label>
+                        {{ form.comment }}
+
+                        <button type="submit" class="btn btn--glow cf-submit">Yuborish</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="card login-note">
+                    <p>Izoh qoldirish uchun tizimga kiring</p>
+                    <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn--outline">Kirish</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside>
+
+            <!-- MAQOLA STATISTIKASI -->
+            <div class="card article-stats-widget">
+                <h3>Maqola haqida</h3>
+                <div class="stat-mini-grid">
+                    <div class="stat-mini-item">
+                        <strong class="stat-number stat-number--cyan">{{ article.views }}</strong>
+                        <span>Ko'rishlar</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        <strong class="stat-number stat-number--cyan">{{ reading_time }}</strong>
+                        <span>Daqiqa</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        {% if article.average_rate %}
+                        <strong class="stat-number">{{ article.average_rate }}</strong>
+                        {% else %}
+                        <strong class="stat-number" style="color:var(--text-dim);">-</strong>
+                        {% endif %}
+                        <span>O'rtacha baho</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        <strong class="stat-number">{{ article.comment_count }}</strong>
+                        <span>Izohlar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card sidebar-tags">
+                <h3>Teglar</h3>
+                {% if tags %}
+                <div>
+                    {% for tag in tags %}
+                    <a class="tag-pill" href="{% url 'articles' %}?tag={{ tag.id }}">#{{ tag.title }}</a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="sidebar-tags-empty">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l6.41-6.41a2 2 0 0 0 .19-2.81Z" />
+                        <circle cx="7.5" cy="7.5" r="1.5" />
+                    </svg>
+                    <span>Hozirda teglar mavjud emas</span>
+                </div>
+                {% endif %}
+            </div> <br>
+
+
+            <!-- KATEGORIYALAR -->
+            <div class="card sidebar-widget">
+                <div class="widget-head">Kategoriyalar</div>
+                {% for cat in categories %}
+                <a href="{% url 'categories' cat.slug %}"
+                    class="widget-cat-item {% if cat.slug == article.category.slug %}is-active{% endif %}">
+                    {{ cat.title }}
+                    <span>{{ cat.article_category.count }}</span>
+                </a>
+                {% empty %}
+                <span class="widget-empty">Hozirda kategoriyalar mavjud emas</span>
+                {% endfor %}
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}
