@@ -12,12 +12,17 @@
 
     <title>{% block title %}Uy - iqtisodiybilim.uz{% endblock %}</title>
 
+<<<<<<< HEAD
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
+=======
+    <link rel="canonical" href="https://iqtisodiybilim.uz">
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
     <meta name="robots" content="index, follow">
 
     <meta name="theme-color" content="#0B1118">
 
+<<<<<<< HEAD
     <link rel="icon" href="{% static 'logo.svg' %}" type="image/svg+xml">
 
     <link rel="apple-touch-icon" href="{% static 'logo.svg' %}">
@@ -25,10 +30,21 @@
     <meta name="author" content="IqtisodiyBilim Team">
 
     <meta name="description" content="{% block meta_description %}Iqtisodiyot, moliya, investitsiya va biznes bo‘yicha sodda tildagi maqolalar va tahlillar.{% endblock %}">
+=======
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+
+    <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+
+    <meta name="author" content="IqtisodiyBilim Team">
+
+    <meta name="description"
+        content="iqtisodiybilim.uz - moliya, investitsiya, biznes va iqtisodiyot bo'yicha sodda tilda maqolalar va tahlillar. O'zbekistondagi iqtisodiy savodxonlikni oshirish platformasi">
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
     <meta name="keywords"
         content="iqtisodiybilim.uz, iqtisodiyot, moliya, investitsiya, biznes, iqtisodiy savodxonlik, O'zbekiston iqtisodiyoti, moliyaviy bilim">
 
+<<<<<<< HEAD
     <meta property="og:title" content="{% block social_title %}Iqtisodiy Bilim Uz{% endblock %}">
     <meta property="og:description" content="{% block social_description %}Iqtisodiyot, moliya va biznes bo‘yicha sodda tildagi maqolalar.{% endblock %}">
     <meta property="og:type" content="website">
@@ -44,11 +60,34 @@
     <meta name="twitter:title" content="Iqtisodiy Bilim Uz">
     <meta name="twitter:description" content="{% block twitter_description %}Iqtisodiyot, moliya va biznes bo‘yicha sodda tildagi maqolalar.{% endblock %}">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'logo.svg' %}">
+=======
+    <meta property="og:title" content="iqtisodiybilim.uz - Iqtisodiy bilimlar oddiy va tushunarli tilda">
+    <meta property="og:description"
+        content="Moliya, investitsiya va biznes bo'yicha sodda tilda maqolalar va tahlillar">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="iqtisodiybilim.uz">
+    <meta property="og:url" content="https://iqtisodiybilim.uz">
+    <meta property="og:image" content="https://static.iqtisodiybilim.uz/preview.png">
+    <meta property="og:locale" content="uz_UZ">
+
+    <link rel="alternate" hreflang="uz" href="https://iqtisodiybilim.uz">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="iqtisodiybilim.uz">
+    <meta name="twitter:title" content="iqtisodiybilim.uz - Iqtisodiy bilimlar oddiy va tushunarli tilda">
+    <meta name="twitter:description"
+        content="Moliya, investitsiya va biznes bo'yicha sodda tilda maqolalar va tahlillar">
+    <meta name="twitter:image" content="https://static.iqtisodiybilim.uz/preview.png">
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+<<<<<<< HEAD
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+=======
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
     <style>
         /* ============================================================
@@ -68,7 +107,10 @@
             --amber: #F89847;
             --text: #F3F1EE;
             --text-dim: #A6A3A0;
+<<<<<<< HEAD
             --accent-ink: #25150D;
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             --container: 1180px;
 
             /* Masofa shkalasi — bitta izchil tizim, barcha sahifalarda shundan foydalaniladi */
@@ -115,6 +157,7 @@
             padding: 0;
         }
 
+<<<<<<< HEAD
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 scroll-behavior: auto !important;
@@ -124,6 +167,8 @@
             }
         }
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         html {
             scroll-behavior: smooth;
         }
@@ -134,6 +179,7 @@
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             position: relative;
+<<<<<<< HEAD
             cursor: auto;
         }
 
@@ -153,6 +199,17 @@
             outline-offset: 3px;
         }
 
+=======
+            cursor: none;
+        }
+
+        @media (pointer: coarse) {
+            body {
+                cursor: auto;
+            }
+        }
+
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         a {
             color: inherit;
         }
@@ -207,6 +264,7 @@
             overflow: hidden;
         }
 
+<<<<<<< HEAD
         .aurora::after {
             content: '';
             position: absolute;
@@ -215,11 +273,17 @@
             pointer-events: none;
         }
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         .blob {
             position: absolute;
             border-radius: 50%;
             filter: blur(90px);
+<<<<<<< HEAD
             opacity: 0.18;
+=======
+            opacity: 0.55;
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             mix-blend-mode: screen;
             animation: float 16s ease-in-out infinite;
         }
@@ -261,7 +325,11 @@
             right: 15%;
             animation-duration: 24s;
             animation-delay: -12s;
+<<<<<<< HEAD
             opacity: 0.14;
+=======
+            opacity: 0.4;
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         }
 
         @keyframes float {
@@ -285,7 +353,11 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
+<<<<<<< HEAD
             opacity: 0.025;
+=======
+            opacity: 0.035;
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
@@ -295,8 +367,12 @@
             width: 100%;
             height: 100%;
             z-index: 1;
+<<<<<<< HEAD
             opacity: 0.32;
             pointer-events: none;
+=======
+            opacity: 0.8;
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         }
 
         .cursor-dot,
@@ -333,6 +409,7 @@
             }
         }
 
+<<<<<<< HEAD
         @media (prefers-reduced-motion: reduce) {
             .cursor-dot,
             .cursor-ring {
@@ -340,6 +417,8 @@
             }
         }
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         /* ========================================================
            Header / Navigatsiya
            ======================================================== */
@@ -372,8 +451,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+<<<<<<< HEAD
             min-height: 80px;
             padding: 2px var(--space-md);
+=======
+            padding: var(--space-md) var(--space-md);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             gap: var(--space-sm);
         }
 
@@ -388,6 +471,7 @@
             white-space: nowrap;
         }
 
+<<<<<<< HEAD
         .brand-logo {
             display: block;
             width: 144px;
@@ -401,6 +485,8 @@
             .brand-logo { width: 116px; height: 62px; }
         }
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         .brand .brand-dot {
             color: var(--green);
             text-shadow: 0 0 10px var(--green);
@@ -565,6 +651,7 @@
         }
 
         .btn--glow {
+<<<<<<< HEAD
             background: var(--green);
             color: var(--accent-ink);
             box-shadow: 0 8px 24px rgba(248, 152, 71, 0.2);
@@ -573,6 +660,17 @@
         .btn--glow:hover {
             background: #FFAA5E;
             box-shadow: 0 10px 28px rgba(248, 152, 71, 0.3);
+=======
+            background: linear-gradient(135deg, var(--magenta), var(--cyan));
+            background-size: 200% 200%;
+            animation: gradShift 4s ease infinite;
+            color: #05060A;
+            box-shadow: 0 0 24px rgba(127, 22, 51, 0.4);
+        }
+
+        .btn--glow:hover {
+            box-shadow: 0 0 40px rgba(248, 152, 71, 0.6);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             transform: translateY(-1px);
         }
 
@@ -853,6 +951,7 @@
             font-size: 0.92rem;
             grid-column: 1 / -1;
             text-align: center;
+<<<<<<< HEAD
             padding: var(--space-xl) var(--space-md);
             border: 1px dashed rgba(248, 152, 71, 0.28);
             border-radius: 16px;
@@ -882,22 +981,32 @@
             color: var(--text-dim);
             font-size: .92rem;
             line-height: 1.7;
+=======
+            padding: var(--space-lg) 0;
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         }
 
         /* Scroll-reveal — har qanday sahifada .reveal klassi qo'shilgan
            elementga qo'llaniladi, JS avtomatik kuzatadi (pastda) */
         .reveal {
+<<<<<<< HEAD
             opacity: 1;
             transform: none;
         }
 
         .js-reveal .reveal {
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             opacity: 0;
             transform: translateY(24px);
             transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1);
         }
 
+<<<<<<< HEAD
         .js-reveal .reveal.is-visible {
+=======
+        .reveal.is-visible {
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             opacity: 1;
             transform: translateY(0);
         }
@@ -1346,6 +1455,28 @@
             }
         }
 
+<<<<<<< HEAD
+=======
+        /* IBU brand system: quiet, formal, and static */
+        body { cursor:auto !important; background:var(--bg); }
+        .aurora, .noise, #particle-canvas, .cursor-dot, .cursor-ring { display:none !important; }
+        * { animation:none !important; box-shadow:none !important; text-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+        *::before, *::after { animation:none !important; box-shadow:none !important; text-shadow:none !important; }
+        .reveal, .fade-up { opacity:1 !important; transform:none !important; }
+        .brand { display:inline-flex; align-items:center; gap:14px; color:var(--text); text-decoration:none; white-space:nowrap; font-family:'Manrope',sans-serif; }
+        .brand-mark { display:flex; align-items:center; gap:12px; }
+        .brand-monogram { display:flex; align-items:center; gap:2px; font:800 2rem/1 'Manrope',sans-serif; letter-spacing:-.09em; }
+        .brand-i { position:relative; color:var(--green); padding-right:2px; }
+        .brand-arrow { position:absolute; top:-.38em; right:-.18em; font:800 .68em/1 'Manrope',sans-serif; color:var(--green); }
+        .brand-bu { color:var(--magenta); letter-spacing:-.1em; }
+        .brand-divider { width:1px; height:34px; background:var(--card-border); }
+        .brand-name { display:flex; flex-direction:column; gap:1px; color:var(--text); font:700 .78rem/1.15 'Manrope',sans-serif; letter-spacing:.015em; }
+        .brand-dot { display:none !important; }
+        .site-header { background:#111214 !important; }
+        .btn--glow { background:var(--green) !important; color:#171311 !important; border:1px solid var(--green) !important; }
+        .finance-hero-note::after { content:none !important; }
+
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     </style>
 
     {% block extra_css %}
@@ -1356,6 +1487,7 @@
 
 <body>
 
+<<<<<<< HEAD
     <div class="aurora" aria-hidden="true">
         <span class="blob blob--1"></span>
         <span class="blob blob--2"></span>
@@ -1367,12 +1499,18 @@
     <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
 
     <header class="site-header" id="siteHeader">
         <div class="nav-inner">
 
+<<<<<<< HEAD
             <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim Uz bosh sahifa"><img class="brand-logo" src="{% static 'logo.svg' %}" alt="Iqtisodiy Bilim Uz logotipi"></a>
+=======
+            <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim bosh sahifa"><span class="brand-mark"><span class="brand-monogram" aria-hidden="true"><span class="brand-i">I<span class="brand-arrow">↗</span></span><span class="brand-bu">BU</span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name"><span>Iqtisodiy</span><span>Bilim</span></span></span></a>
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
             <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menyuni ochish">
                 <span></span>
@@ -1438,7 +1576,11 @@
         <div class="footer-inner">
 
             <div class="footer-brand">
+<<<<<<< HEAD
                 <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim Uz bosh sahifa"><img class="brand-logo" src="{% static 'logo.svg' %}" alt="Iqtisodiy Bilim Uz logotipi"></a>
+=======
+                <a class="brand" href="{% url 'home' %}" aria-label="Iqtisodiy Bilim bosh sahifa"><span class="brand-mark"><span class="brand-monogram" aria-hidden="true"><span class="brand-i">I<span class="brand-arrow">↗</span></span><span class="brand-bu">BU</span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name"><span>Iqtisodiy</span><span>Bilim</span></span></span></a>
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                 <p>Moliya, investitsiya, biznes va iqtisodiyotni sodda til bilan tushuntiruvchi O'zbekiston platformasi
                 </p>
             </div>
@@ -1522,6 +1664,7 @@
         document.addEventListener('scroll', updateScrollState, { passive: true });
         updateScrollState();
 
+<<<<<<< HEAD
         /* Scroll reveal animatsiyalari */
         const revealElements = document.querySelectorAll('.reveal');
         document.documentElement.classList.add('js-reveal');
@@ -1632,6 +1775,8 @@
             document.addEventListener('keydown', () => document.body.classList.remove('has-custom-cursor'));
         }
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         /* ---- Kinetik counter (barcha sahifalarda .counter klassi uchun umumiy) ----
            data-target: yakuniy raqam, data-decimals: kasr xonalar, data-suffix: oxiridagi belgi (%, + va h.k.),
            data-compact: "true" bo'lsa 1000 -> "1K", 1500 -> "1.5K" ko'rinishida qisqartiradi */
@@ -1644,12 +1789,16 @@
         }
 
         const counterEls = document.querySelectorAll('.counter');
+<<<<<<< HEAD
         const reduceCounterMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         counterEls.forEach((el) => {
             const target = parseFloat(el.dataset.target);
             const decimals = parseInt(el.dataset.decimals || '0');
             const suffix = el.dataset.suffix || '';
             const compact = el.dataset.compact === 'true';
+<<<<<<< HEAD
             if (reduceCounterMotion) {
                 const finalDisplay = decimals
                     ? target.toFixed(decimals)
@@ -1659,6 +1808,8 @@
                 el.textContent = finalDisplay + suffix;
                 return;
             }
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             const duration = 1400;
             const start = performance.now();
             function tick(now) {
@@ -1687,4 +1838,8 @@
 
 </body>
 
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

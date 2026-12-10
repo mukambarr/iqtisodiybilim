@@ -26,8 +26,13 @@
         justify-content: center;
         background: linear-gradient(
             135deg,
+<<<<<<< HEAD
             rgba(248, 152, 71, 0.12),
             rgba(248, 152, 71, 0.12)
+=======
+            rgba(0, 255, 163, 0.12),
+            rgba(0, 229, 255, 0.12)
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         );
         color: var(--text-dim);
         font-size: 0.82rem;
@@ -275,7 +280,11 @@
                         <path d="M8 3v4M16 3v4M3 10h18" />
                     </svg>
 
+<<<<<<< HEAD
                     {{ event.event_date|default:event.created_at|date:"d.m.Y H:i" }}
+=======
+                    {{ event.created_at|date:"d.m.Y" }}
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                 </span>
 
                 <h2 class="event-card__title">
@@ -466,4 +475,8 @@
 
 </section>
 
+<<<<<<< HEAD
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

@@ -130,9 +130,16 @@
         opacity: 0.7;
     }
 
+<<<<<<< HEAD
     .input-field:focus-visible {
         border-color: var(--green);
         box-shadow: 0 0 0 3px rgba(248, 152, 71, 0.18);
+=======
+    .input-field:focus {
+        outline: none;
+        border-color: rgba(0, 229, 255, 0.5);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     textarea.input-field {
@@ -254,7 +261,10 @@
 
                 <form method="POST" id="contactForm" novalidate>
                     {% csrf_token %}
+<<<<<<< HEAD
                     {{ form.website }}
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
                     <div class="form-row">
 
@@ -322,4 +332,8 @@
 
 </section>
 
+<<<<<<< HEAD
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

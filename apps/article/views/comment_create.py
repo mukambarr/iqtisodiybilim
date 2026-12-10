@@ -3,7 +3,10 @@ from django.shortcuts import redirect, render
 from django.views import View
 
 from ..forms.comment import CommentForm
+<<<<<<< HEAD
 from ..models.comment import Comment
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 from ..utils.article import get_article
 from ..utils.article_detail import get_article_detail_context
 
@@ -23,6 +26,7 @@ class CommentCreateView(View):
         form = CommentForm(request.POST)
 
         if form.is_valid():
+<<<<<<< HEAD
             comment = Comment.objects.filter(
                 article=article,
                 user=request.user,
@@ -42,6 +46,16 @@ class CommentCreateView(View):
             messages.success(
                 request,
                 success_message,
+=======
+            comment = form.save(commit=False)
+            comment.user = request.user
+            comment.article = article
+            comment.save()
+
+            messages.success(
+                request,
+                "Izohingiz uchun rahmat",
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             )
 
             return redirect(article.get_absolute_url())

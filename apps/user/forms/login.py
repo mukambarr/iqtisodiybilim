@@ -42,7 +42,11 @@ class LoginForm(forms.Form):
         if not email or not password:
             return cleaned_data
 
+<<<<<<< HEAD
         email = email.strip().casefold()
+=======
+        email = email.strip().lower()
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
         self.user = authenticate(
             self.request,

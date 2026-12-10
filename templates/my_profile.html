@@ -33,8 +33,13 @@
         height: 84px;
         border-radius: 50%;
         object-fit: cover;
+<<<<<<< HEAD
         border: 2px solid rgba(248, 152, 71, 0.4);
         box-shadow: 0 0 20px rgba(248, 152, 71, 0.18);
+=======
+        border: 2px solid rgba(0, 229, 255, 0.4);
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         margin: 0 auto var(--space-sm);
         display: block;
     }
@@ -94,7 +99,11 @@
 
     .profile-nav a.is-active {
         color: var(--green);
+<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.08);
+=======
+        background: rgba(0, 255, 163, 0.08);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         font-weight: 600;
     }
 
@@ -123,7 +132,11 @@
 
     .profile-nav__danger:hover {
         color: var(--magenta);
+<<<<<<< HEAD
         background: rgba(127, 22, 51, 0.08);
+=======
+        background: rgba(255, 46, 159, 0.08);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .profile-nav form {
@@ -305,7 +318,11 @@
                 <form method="post" action="{% url 'delete_account' %}">
                     {% csrf_token %}
 
+<<<<<<< HEAD
                     <button type="submit" class="profile-nav__danger" onclick="return confirm('Hisobingizni butunlay o‘chirishni tasdiqlaysizmi?')">
+=======
+                    <button type="submit" class="profile-nav__danger">
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                         <span class="icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M4 7h16" />
@@ -409,4 +426,8 @@
     </div>
 </section>
 
+<<<<<<< HEAD
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

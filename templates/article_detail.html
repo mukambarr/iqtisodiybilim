@@ -3,10 +3,13 @@
 {% load static %}
 
 {% block title %}{{ article.title }} - iqtisodiybilim.uz{% endblock %}
+<<<<<<< HEAD
 {% block social_title %}{{ article.title }} - Iqtisodiy Bilim Uz{% endblock %}
 {% block meta_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
 {% block social_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
 {% block twitter_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
 {% block extra_css %}
 <style>
@@ -142,7 +145,11 @@
 
     .save-login-hint:hover {
         color: var(--cyan);
+<<<<<<< HEAD
         border-color: rgba(248, 152, 71, 0.35);
+=======
+        border-color: rgba(0, 229, 255, 0.35);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     /* ---- Muallif qatori ---- */
@@ -159,7 +166,11 @@
         height: 48px;
         border-radius: 50%;
         object-fit: cover;
+<<<<<<< HEAD
         border: 2px solid rgba(248, 152, 71, 0.35);
+=======
+        border: 2px solid rgba(0, 229, 255, 0.35);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         flex: none;
     }
 
@@ -203,7 +214,11 @@
         justify-content: center;
         flex-direction: column;
         gap: 10px;
+<<<<<<< HEAD
         background: linear-gradient(135deg, rgba(248, 152, 71, 0.08), rgba(127, 22, 51, 0.08));
+=======
+        background: linear-gradient(135deg, rgba(0, 255, 163, 0.08), rgba(255, 46, 159, 0.08));
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         color: var(--text-dim);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.82rem;
@@ -285,7 +300,11 @@
 
     .prose blockquote {
         border-left: 3px solid var(--cyan);
+<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.05);
+=======
+        background: rgba(0, 229, 255, 0.05);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         padding: 14px 18px;
         border-radius: 0 10px 10px 0;
         margin: 0 0 20px;
@@ -343,8 +362,13 @@
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.76rem;
         color: var(--cyan);
+<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.08);
         border: 1px solid rgba(248, 152, 71, 0.25);
+=======
+        background: rgba(0, 229, 255, 0.08);
+        border: 1px solid rgba(0, 229, 255, 0.25);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         border-radius: 999px;
         padding: 5px 14px;
         margin: 0 8px 8px 0;
@@ -354,7 +378,11 @@
 
     .tag-pill:hover {
         color: var(--green);
+<<<<<<< HEAD
         border-color: rgba(248, 152, 71, 0.35);
+=======
+        border-color: rgba(0, 255, 163, 0.35);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     /* ---- Tavsiya etiladi ---- */
@@ -406,7 +434,11 @@
     }
 
     .related-card .related-img-placeholder {
+<<<<<<< HEAD
         background: linear-gradient(135deg, rgba(248, 152, 71, 0.1), rgba(127, 22, 51, 0.1));
+=======
+        background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(255, 46, 159, 0.1));
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .related-card-body {
@@ -531,7 +563,11 @@
 
     .btn-delete-comment:hover {
         color: var(--magenta);
+<<<<<<< HEAD
         background: rgba(127, 22, 51, 0.08);
+=======
+        background: rgba(255, 46, 159, 0.08);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .comment-text {
@@ -595,10 +631,18 @@
         min-height: 120px;
     }
 
+<<<<<<< HEAD
     select.cf-select:focus-visible,
     textarea.cf-textarea:focus-visible {
         border-color: var(--green);
         box-shadow: 0 0 0 3px rgba(248, 152, 71, 0.18);
+=======
+    select.cf-select:focus,
+    textarea.cf-textarea:focus {
+        outline: none;
+        border-color: rgba(0, 229, 255, 0.5);
+        box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .cf-submit {
@@ -655,12 +699,20 @@
 
     .widget-cat-item:hover {
         color: var(--green);
+<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.06);
+=======
+        background: rgba(0, 255, 163, 0.06);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .widget-cat-item.is-active {
         color: var(--green);
+<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.08);
+=======
+        background: rgba(0, 255, 163, 0.08);
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         font-weight: 600;
     }
 
@@ -843,7 +895,10 @@
 
         <!-- AUTHOR -->
         <div class="card author-row">
+<<<<<<< HEAD
             {% if article.author %}
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             {% if article.author.profile.profile_image %}
             <img src="{{ article.author.profile.profile_image.url }}" alt="{{ article.author.profile.full_name }}">
             {% else %}
@@ -860,9 +915,12 @@
                 <span>Muallif</span>
                 {% endif %}
             </div>
+<<<<<<< HEAD
             {% else %}
             <div><strong>Iqtisodiy Bilim Uz</strong><span>Muallif hisobi o‘chirilgan</span></div>
             {% endif %}
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         </div>
 
     </header>
@@ -905,7 +963,11 @@
                 <h4>Teglar</h4>
                 {% if article.tags.all %}
                 {% for tag in article.tags.all %}
+<<<<<<< HEAD
                 <a class="tag-pill" href="{% url 'articles' %}?tag={{ tag.id }}">#{{ tag.title }}</a>
+=======
+                <span class="tag-pill">#{{ tag.title }}</span>
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                 {% endfor %}
                 {% else %}
                 <div class="empty-note">
@@ -1085,7 +1147,11 @@
                 {% if tags %}
                 <div>
                     {% for tag in tags %}
+<<<<<<< HEAD
                     <a class="tag-pill" href="{% url 'articles' %}?tag={{ tag.id }}">#{{ tag.title }}</a>
+=======
+                    <span class="tag-pill">#{{ tag.title }}</span>
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     {% endfor %}
                 </div>
                 {% else %}
@@ -1121,4 +1187,8 @@
 
 </div>
 
+<<<<<<< HEAD
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

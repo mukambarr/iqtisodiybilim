@@ -6,7 +6,11 @@ class CustomUserManager(UserManager):
         if not email:
             raise ValueError("Email kiritilishi shart")
 
+<<<<<<< HEAD
         email = self.normalize_email(email.strip()).casefold()
+=======
+        email = self.normalize_email(email)
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
         user = self.model(email=email, **extra_fields)
         user.set_password(password)

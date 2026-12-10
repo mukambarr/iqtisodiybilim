@@ -1,12 +1,19 @@
 from django.contrib import messages
+<<<<<<< HEAD
 from django.contrib.auth.mixins import LoginRequiredMixin
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from ..models.article import Article
 from ..models.saved_basket import SavedBasket, SavedBasketItem
 
 
+<<<<<<< HEAD
 class ToggleSaveArticleView(LoginRequiredMixin, View):
+=======
+class ToggleSaveArticleView(View):
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     def post(self, request, article_id):
         article = get_object_or_404(Article, id=article_id)
 

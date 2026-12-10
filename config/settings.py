@@ -24,6 +24,7 @@ CSRF_COOKIE_SECURE = not DEBUG
 
 AUTH_USER_MODEL = 'user.CustomUser'
 
+<<<<<<< HEAD
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -31,6 +32,8 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 # Auth urls
 
 LOGIN_URL = 'login'
@@ -121,7 +124,10 @@ MEDIA_URL = "https://media.iqtisodiybilim.uz/"
 # MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / 'media'
+<<<<<<< HEAD
 
 if DEBUG:
     STATIC_URL = "/static/"
     MEDIA_URL = "/media/"
+=======
+>>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
