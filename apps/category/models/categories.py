@@ -1,13 +1,9 @@
 from django.db import models
-<<<<<<< HEAD
 from django.utils.text import slugify
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
 
 class Category(models.Model):
     title = models.CharField(max_length=100, unique=True, db_index=True)
-<<<<<<< HEAD
     slug = models.SlugField(max_length=100, db_index=True, unique=True)
 
     def save(self, *args, **kwargs):
@@ -20,9 +16,6 @@ class Category(models.Model):
             suffix += 1
         self.slug = candidate
         super().save(*args, **kwargs)
-=======
-    slug = models.SlugField(max_length=100, db_index=True)
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
     class Meta:
         verbose_name = 'Kategoriya'

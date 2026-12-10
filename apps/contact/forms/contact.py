@@ -3,7 +3,6 @@ from ..models.contact import Contact
 
 
 class ContactForm(forms.ModelForm):
-<<<<<<< HEAD
     website = forms.CharField(
         required=False,
         widget=forms.TextInput(attrs={
@@ -14,8 +13,6 @@ class ContactForm(forms.ModelForm):
         }),
     )
 
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     class Meta:
         model = Contact
         fields = [
@@ -64,12 +61,9 @@ class ContactForm(forms.ModelForm):
                 'placeholder': 'Fikringiz yoki savolingizni yozing...'
             }),
         }
-<<<<<<< HEAD
 
     def clean_website(self):
         website = self.cleaned_data.get("website", "")
         if website:
             raise forms.ValidationError("Forma noto‘g‘ri yuborildi.")
         return website
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

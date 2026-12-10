@@ -35,13 +35,8 @@
     .image-placeholder {
         background: linear-gradient(
             135deg,
-<<<<<<< HEAD
             rgba(248, 152, 71, 0.12),
             rgba(248, 152, 71, 0.12)
-=======
-            rgba(0, 255, 163, 0.12),
-            rgba(0, 229, 255, 0.12)
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         );
     }
 
@@ -266,11 +261,7 @@
 
     .sidebar-box a.is-active {
         color: var(--green);
-<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.08);
-=======
-        background: rgba(0, 255, 163, 0.08);
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         font-weight: 600;
     }
 
@@ -296,13 +287,8 @@
         align-items: center;
         justify-content: center;
         margin: 0 auto var(--space-sm);
-<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.1);
         border: 1px solid rgba(248, 152, 71, 0.25);
-=======
-        background: rgba(0, 255, 163, 0.1);
-        border: 1px solid rgba(0, 255, 163, 0.25);
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .empty-state .empty-icon svg {
@@ -452,11 +438,7 @@
                                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                                     <circle cx="12" cy="7" r="4"/>
                                 </svg>
-<<<<<<< HEAD
                                 {% if article.author %}{{ article.author.profile.full_name }}{% else %}Iqtisodiy Bilim Uz{% endif %}
-=======
-                                {{ article.author.profile.full_name }}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                             </span>
 
                             <a
@@ -501,7 +483,6 @@
 
             </div>
 
-<<<<<<< HEAD
             {% if is_paginated %}
             <nav class="pagination" aria-label="Sahifalash">
                 {% if page_obj.has_previous %}<a class="pagination__btn" href="?page={{ page_obj.previous_page_number }}">Oldingi</a>{% endif %}
@@ -510,8 +491,6 @@
             </nav>
             {% endif %}
 
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             {% if popular_articles %}
 
             <div>
@@ -643,8 +622,4 @@
     </div>
 </section>
 
-<<<<<<< HEAD
 {% endblock %}
-=======
-{% endblock %}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

@@ -226,20 +226,13 @@ Contact  (mustaqil model — faqat admin uchun)
 | Bosh sahifa | `/` | `home` |
 | Haqimizda | `/about/` | `about` |
 | Maqolalar ro'yxati | `/articles/` | `articles` |
-<<<<<<< HEAD
 | Maqola batafsil | `/articles/<slug>/` | `article_detail` |
 | Maqolani saqlash/olib tashlash | `/articles/<id>/toggle-save/` | `toggle_save_article` |
 | Izohni o'chirish | `/comments/<id>/delete/` | `delete_comment` |
-=======
-| Maqola batafsil | `/articles/article-detail/<slug>/` | `article_detail` |
-| Maqolani saqlash/olib tashlash | `/articles/article-detail/toggle-save-article/<id>/` | `toggle_save_article` |
-| Izohni o'chirish | `/articles/comments/delete-comment/<id>/` | `delete_comment` |
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 | Kategoriya bo'yicha | `/articles/categories/<slug>/` | `categories` |
 | Tadbirlar | `/events/` | `events` |
 | Tadbir batafsil | `/events/event-detail/<slug>/` | `event_detail` |
 | Aloqa | `/contact/` | `contact` |
-<<<<<<< HEAD
 | Ro'yxatdan o'tish | `/auth/register/` | `register` |
 | Kirish | `/auth/login/` | `login` |
 | Chiqish | `/auth/logout/` | `logout` |
@@ -247,15 +240,6 @@ Contact  (mustaqil model — faqat admin uchun)
 | Saqlangan maqolalar | `/profile/saved-articles/` | `saved_articles` |
 | Profilni tahrirlash | `/profile/edit/` | `edit_profile` |
 | Hisobni o'chirish | `/profile/settings/delete/` | `delete_account` |
-=======
-| Ro'yxatdan o'tish | `/accounts/register/` | `register` |
-| Kirish | `/accounts/login/` | `login` |
-| Chiqish | `/my-profile/settings/logout/` | `logout` |
-| Profilim | `/accounts/my-profile/` | `my_profile` |
-| Saqlangan maqolalar | `/my-profile/saved-articles/` | `saved_articles` |
-| Profilni tahrirlash | `/my-profile/settings/change-profile/` | `change_profile` |
-| Hisobni o'chirish | `/my-profile/settings/delete-account/` | `delete_account` |
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
 > 🌐 `admin.iqtisodiybilim.uz` subdomeni `HostBasedRoutingMiddleware` orqali butunlay alohida `config/admin_urls.py`ga yo'naltiriladi — asosiy sayt marshrutlaridan mustaqil.
 
@@ -349,11 +333,7 @@ Frontend `base.html` ichida markazlashtirilgan yagona dizayn tizimiga asoslanadi
 ### 1️⃣ Repozitoriyani klonlash
 
 ```bash
-<<<<<<< HEAD
 git clone https://github.com/mukambarr/iqtisodiybilim.git
-=======
-git clone git@github.com:turdialixasanbayev/iqtisodiybilim.git
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 cd iqtisodiybilim
 ```
 
@@ -384,11 +364,7 @@ cp .env.example .env
 SECRET_KEY=django-insecure-your-secret-key-here
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
-<<<<<<< HEAD
 DATABASE_URL=postgres://user:password@localhost:5432/iqtisodiybilim
-=======
-DATABASE_URL=psql://user:password@localhost:5432/iqtisodiybilim
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 CSRF_TRUSTED_ORIGINS=http://localhost:8000
 ```
 

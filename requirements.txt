@@ -4,10 +4,6 @@ django-cleanup==9.0.0
 django-environ==0.14.0
 pillow==12.3.0
 sqlparse==0.5.5
-<<<<<<< HEAD
 gunicorn==26.0.0; sys_platform != "win32"
-=======
-gunicorn==26.0.0
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 packaging==26.2
 psycopg==3.3.4

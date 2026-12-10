@@ -1,10 +1,7 @@
 from django.views.generic import TemplateView
 from ..models.article import Article
-<<<<<<< HEAD
 from ..models.event import Event
 from apps.category.models import Category, Tag
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 from ..utils.latest_events import get_latest_events
 
 
@@ -32,7 +29,6 @@ class HomeView(TemplateView):
 
 class AboutView(TemplateView):
     template_name = "about.html"
-<<<<<<< HEAD
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -41,5 +37,3 @@ class AboutView(TemplateView):
         context["tag_count"] = Tag.objects.count()
         context["event_count"] = Event.objects.count()
         return context
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

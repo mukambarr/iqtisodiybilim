@@ -11,7 +11,6 @@
         align-items: start;
     }
 
-<<<<<<< HEAD
     .article-search {
         display: flex;
         align-items: stretch;
@@ -50,8 +49,6 @@
         min-height: 48px;
     }
 
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     @media (max-width: 1024px) {
         .cat-layout {
             grid-template-columns: 1fr;
@@ -75,11 +72,7 @@
     }
 
     .image-placeholder {
-<<<<<<< HEAD
         background: linear-gradient(135deg, rgba(248, 152, 71, 0.12), rgba(248, 152, 71, 0.12));
-=======
-        background: linear-gradient(135deg, rgba(0, 255, 163, 0.12), rgba(0, 229, 255, 0.12));
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .article-card__category {
@@ -252,11 +245,7 @@
 
     .sidebar-box a:hover {
         color: var(--green);
-<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.05);
-=======
-        background: rgba(0, 255, 163, 0.05);
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .sidebar-box a span {
@@ -294,13 +283,8 @@
         align-items: center;
         justify-content: center;
         margin: 0 auto var(--space-sm);
-<<<<<<< HEAD
         background: rgba(248, 152, 71, 0.1);
         border: 1px solid rgba(248, 152, 71, 0.25);
-=======
-        background: rgba(0, 255, 163, 0.1);
-        border: 1px solid rgba(0, 255, 163, 0.25);
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
     }
 
     .empty-state .empty-icon svg {
@@ -431,7 +415,6 @@
 
         <!-- ===== ASOSIY QISM ===== -->
         <div>
-<<<<<<< HEAD
             <form class="article-search" method="get" role="search" aria-label="Maqolalarni qidirish">
                 <label class="visually-hidden" for="article-search">Maqolalarni qidirish</label>
                 <input id="article-search" class="article-search__input" type="search" name="q" value="{{ request.GET.q }}" placeholder="Maqola yoki mavzuni qidiring">
@@ -443,12 +426,6 @@
                 <h2 class="section-title">So'nggi maqolalar</h2>
                 <span class="section-link mono" style="color:var(--text-dim); cursor:default; text-decoration:none;" aria-live="polite">
                     <span class="counter" data-target="{{ page_obj.paginator.count }}">{{ page_obj.paginator.count }}</span> ta maqola
-=======
-            <div class="section-head">
-                <h2 class="section-title">So'nggi maqolalar</h2>
-                <span class="section-link mono" style="color:var(--text-dim); cursor:default; text-decoration:none;">
-                    <span class="counter" data-target="{{ articles|length }}">0</span> ta maqola
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                 </span>
             </div>
 
@@ -523,11 +500,7 @@
                                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                                     <circle cx="12" cy="7" r="4" />
                                 </svg>
-<<<<<<< HEAD
                                 {% if article.author %}{{ article.author.profile.full_name }}{% else %}Iqtisodiy Bilim Uz{% endif %}
-=======
-                                {{ article.author.profile.full_name }}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                             </span>
 
                             <a href="{{ article.get_absolute_url }}" class="card-footer__read">
@@ -541,18 +514,13 @@
                 </article>
 
                 {% empty %}
-<<<<<<< HEAD
                 <div class="empty-state-card">
-=======
-                <div class="empty-state">
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     <div class="empty-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
                             <path d="M6 3h9l3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
                             <path d="M14 3v4h4M8 12h8M8 16h6" />
                         </svg>
                     </div>
-<<<<<<< HEAD
                     {% if request.GET.q or request.GET.tag %}
                     <h3>Maqola topilmadi</h3>
                     <p>Boshqa so‘z bilan qidiring yoki filtrni tozalab, barcha maqolalarni ko‘ring.</p>
@@ -562,9 +530,6 @@
                     <p>Hozircha bu bo‘limda maqola yo‘q. Yangi materiallar joylanganda shu yerda ko‘rinadi.</p>
                     <a class="btn btn--outline" href="{% url 'home' %}">Bosh sahifaga qaytish</a>
                     {% endif %}
-=======
-                    <p>Hozirda maqolalar mavjud emas</p>
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                 </div>
                 {% endfor %}
             </div>
@@ -573,11 +538,7 @@
             <nav class="pagination reveal" aria-label="Sahifalash">
 
                 {% if page_obj.has_previous %}
-<<<<<<< HEAD
                 <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.previous_page_number }}"
-=======
-                <a href="?page={{ page_obj.previous_page_number }}"
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     class="pagination__btn pagination__btn--prev"
                     aria-label="Oldingi sahifa">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -596,11 +557,7 @@
 
                 <div class="pagination__pages">
                     {% if page_obj.number > 3 %}
-<<<<<<< HEAD
                     <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page=1" class="pagination__page" aria-label="1-sahifa">1</a>
-=======
-                    <a href="?page=1" class="pagination__page" aria-label="1-sahifa">1</a>
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     {% if page_obj.number > 4 %}
                     <span class="pagination__gap" aria-hidden="true">…</span>
                     {% endif %}
@@ -612,11 +569,7 @@
                             <span class="pagination__page pagination__page--active"
                                 aria-current="page">{{ num }}</span>
                             {% else %}
-<<<<<<< HEAD
                             <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ num }}" class="pagination__page"
-=======
-                            <a href="?page={{ num }}" class="pagination__page"
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                                 aria-label="{{ num }}-sahifa">{{ num }}</a>
                             {% endif %}
                         {% endif %}
@@ -626,11 +579,7 @@
                     {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
                     <span class="pagination__gap" aria-hidden="true">…</span>
                     {% endif %}
-<<<<<<< HEAD
                     <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.paginator.num_pages }}" class="pagination__page"
-=======
-                    <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination__page"
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                         aria-label="{{ page_obj.paginator.num_pages }}-sahifa">
                         {{ page_obj.paginator.num_pages }}
                     </a>
@@ -638,11 +587,7 @@
                 </div>
 
                 {% if page_obj.has_next %}
-<<<<<<< HEAD
                 <a href="?q={{ request.GET.q|urlencode }}&amp;tag={{ request.GET.tag|urlencode }}&amp;page={{ page_obj.next_page_number }}"
-=======
-                <a href="?page={{ page_obj.next_page_number }}"
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     class="pagination__btn pagination__btn--next"
                     aria-label="Keyingi sahifa">
                     <span>Keyingi</span>
@@ -677,11 +622,7 @@
                         </a>
                     </li>
                     {% empty %}
-<<<<<<< HEAD
                     <li class="sidebar-box__empty">Maqolalar joylangach, mavzular shu yerda chiqadi.</li>
-=======
-                    <li class="sidebar-box__empty">Hozirda kategoriyalar mavjud emas</li>
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     {% endfor %}
                 </ul>
             </div>
@@ -690,15 +631,9 @@
                 <h3>Teglar</h3>
                 <div class="sidebar-box__tags">
                     {% for tag in tags %}
-<<<<<<< HEAD
                     <a class="tag" href="?q={{ request.GET.q|urlencode }}&amp;tag={{ tag.id }}">#{{ tag.title }}</a>
                     {% empty %}
                     <span class="sidebar-box__empty" style="padding:0;">Hozircha teglar qo‘shilmagan.</span>
-=======
-                    <span class="tag">#{{ tag.title }}</span>
-                    {% empty %}
-                    <span class="sidebar-box__empty" style="padding:0;">Hozirda teglar mavjud emas</span>
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
                     {% endfor %}
                 </div>
             </div>
@@ -707,8 +642,4 @@
     </div>
 </section>
 
-<<<<<<< HEAD
 {% endblock %}
-=======
-{% endblock %}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c

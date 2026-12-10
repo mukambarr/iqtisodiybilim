@@ -1,13 +1,10 @@
 {% extends "base.html" %}
 
 {% block title %}{{ event.title }} - iqtisodiybilim.uz{% endblock %}
-<<<<<<< HEAD
 {% block social_title %}{{ event.title }} - Iqtisodiy Bilim Uz{% endblock %}
 {% block meta_description %}{{ event.description|striptags|truncatechars:155 }}{% endblock %}
 {% block social_description %}{{ event.description|striptags|truncatechars:155 }}{% endblock %}
 {% block twitter_description %}{{ event.description|striptags|truncatechars:155 }}{% endblock %}
-=======
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
 
 {% block extra_css %}
 
@@ -39,13 +36,8 @@
         justify-content: center;
         background: linear-gradient(
             135deg,
-<<<<<<< HEAD
             rgba(248, 152, 71, 0.12),
             rgba(248, 152, 71, 0.12)
-=======
-            rgba(0, 255, 163, 0.12),
-            rgba(0, 229, 255, 0.12)
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
         );
         color: var(--text-dim);
         font-size: 0.9rem;
@@ -184,13 +176,8 @@
                 <path d="M8 3v4M16 3v4M3 10h18" />
             </svg>
 
-<<<<<<< HEAD
             <time datetime="{{ event.event_date|default:event.created_at|date:'Y-m-d' }}">
                 {{ event.event_date|default:event.created_at|date:"d.m.Y H:i" }}
-=======
-            <time datetime="{{ event.created_at|date:'Y-m-d' }}">
-                {{ event.created_at|date:"d.m.Y" }}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
             </time>
         </span>
 
@@ -242,8 +229,4 @@
 
 </section>
 
-<<<<<<< HEAD
 {% endblock %}
-=======
-{% endblock %}
->>>>>>> bf840c3d9d545feddae5de32828a5cd34430f05c
