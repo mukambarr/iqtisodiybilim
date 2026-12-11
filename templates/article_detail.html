@@ -4,6 +4,10 @@
 
 {% block title %}{{ article.title }} - iqtisodiybilim.uz{% endblock %}
 {% block social_title %}{{ article.title }} - Iqtisodiy Bilim Uz{% endblock %}
+{% block twitter_title %}{{ article.title }} - Iqtisodiy Bilim Uz{% endblock %}
+{% block social_type %}article{% endblock %}
+{% block social_image %}{% if article.image %}{{ article.image.url }}{% else %}{% static 'preview.png' %}{% endif %}{% endblock %}
+{% block twitter_image %}{% if article.image %}{{ article.image.url }}{% else %}{% static 'preview.png' %}{% endif %}{% endblock %}
 {% block meta_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
 {% block social_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}
 {% block twitter_description %}{{ article.description|striptags|truncatechars:155 }}{% endblock %}

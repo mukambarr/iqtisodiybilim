@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Amaliy vositalar | IqtisodiyBilim{% endblock %}
-{% block meta_description %}Iqtisodiy kalkulyatorlar, qisqa testlar, atamalar lug‘ati va O‘zbekistonning rasmiy ko‘rsatkichlari.{% endblock %}
+{% block meta_description %}Iqtisodiy kalkulyatorlar, mini-testlar, lug‘at, rasmiy ko‘rsatkichlar va kundalik pul boshqarish bo‘yicha qo‘llanmalar.{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
 
 {% block content %}
@@ -43,6 +43,13 @@
                 <h2>Iqtisodiy ko‘rsatkichlar</h2>
                 <p>Markaziy bankning valyuta kurslarini ko‘ring va asosiy stavka hamda narxlar statistikasi manbalariga o‘ting.</p>
                 <span class="tool-card-link">Ko‘rsatkichlarni ochish <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card" href="{% url 'learning' %}">
+                <span class="tool-card-icon" aria-hidden="true">◎</span>
+                <span class="tool-card-kicker">BOSHLASH UCHUN</span>
+                <h2>Pulni boshqarish yo‘li</h2>
+                <p>Budjet tuzish, jamg‘arish, kreditni solishtirish va raqamli xavfsizlik bo‘yicha qisqa qo‘llanmalar.</p>
+                <span class="tool-card-link">Qo‘llanmalarni ochish <span aria-hidden="true">↗</span></span>
             </a>
         </section>
 

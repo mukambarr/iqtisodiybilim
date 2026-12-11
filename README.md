@@ -38,7 +38,7 @@
 
 ## 📖 Loyiha haqida
 
-**iqtisodiybilim.uz** — foydalanuvchilarga iqtisodiyot sohasida sifatli maqolalar, tahliliy materiallar va tadbirlar haqida ma'lumot taqdim etuvchi, to'liq **Django** asosida qurilgan veb-platforma.
+**iqtisodiybilim.uz** — iqtisodiy maqolalar, tahlillar, tadbirlar va kundalik moliyaviy savodxonlik vositalarini birlashtirgan, **Django** asosida qurilgan o‘zbekcha ta’lim platformasi.
 
 Loyiha **toza arxitektura (clean architecture)** tamoyillariga amal qiladi: har bir funksional blok (foydalanuvchilar, maqolalar, kategoriyalar, aloqa) alohida Django ilovasi (app) sifatida ajratilgan, har bir ilova esa o'z ichida `models/`, `views/`, `forms/`, `admin/`, `urls/` kabi papkalarga bo'lingan — bitta katta `models.py` yoki `views.py` fayli o'rniga mantiqiy jihatdan alohida fayllar ishlatiladi. Bu loyihani kengaytirish va qo'llab-quvvatlashni sezilarli osonlashtiradi.
 
@@ -86,6 +86,14 @@ Loyiha **toza arxitektura (clean architecture)** tamoyillariga amal qiladi: har 
 </td>
 </tr>
 </table>
+
+### Amaliy moliyaviy savodxonlik
+- Jamg‘arma o‘sishi va maqsadiga yetish muddatini hisoblash
+- Annuitet kredit to‘lovi, qarz yuki, inflyatsiya va oilaviy budjet kalkulyatorlari
+- Iqtisodiyot, moliya, biznes va raqamli xavfsizlik bo‘yicha izohli mini-testlar
+- Qidiriladigan iqtisodiy lug‘at hamda Markaziy bankdan olinadigan valyuta kurslari
+- Budjet, jamg‘arma, kredit va firibgarlikdan himoyalanish bo‘yicha amaliy yo‘l-yo‘riq
+- `/sitemap.xml` orqali qidiruv tizimlariga ochiq sahifalarni taqdim etish
 
 ---
 
@@ -231,6 +239,13 @@ Contact  (mustaqil model — faqat admin uchun)
 | Izohni o'chirish | `/comments/<id>/delete/` | `delete_comment` |
 | Kategoriya bo'yicha | `/articles/categories/<slug>/` | `categories` |
 | Tadbirlar | `/events/` | `events` |
+| Amaliy vositalar | `/tools/` | `tools_home` |
+| Kalkulyatorlar | `/calculators/` | `calculators` |
+| O‘rganish yo‘li | `/learning/` | `learning` |
+| Mini-testlar | `/quiz/` | `quiz` |
+| Iqtisodiy lug‘at | `/glossary/` | `glossary` |
+| Rasmiy ko‘rsatkichlar | `/indicators/` | `indicators` |
+| XML sitemap | `/sitemap.xml` | `django.contrib.sitemaps.views.sitemap` |
 | Tadbir batafsil | `/events/event-detail/<slug>/` | `event_detail` |
 | Aloqa | `/contact/` | `contact` |
 | Ro'yxatdan o'tish | `/auth/register/` | `register` |

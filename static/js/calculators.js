@@ -81,11 +81,76 @@
         ]);
     }
 
+    function calculateSavingsGoal(form) {
+        const target = read(form, "target");
+        const saved = read(form, "saved");
+        const monthly = read(form, "monthly");
+        const monthlyRate = read(form, "rate") / 100 / 12;
+
+        if (target <= saved) {
+            show(form, ["Maqsad summasi allaqachon yig‘ilgan puldan oshmaydi."]);
+            return;
+        }
+
+        let months;
+        if (monthlyRate === 0) {
+            if (monthly === 0) {
+                show(form, ["Foiz va oylik jamg‘arma nol bo‘lsa, maqsadga yetish muddatini hisoblab bo‘lmaydi."]);
+                return;
+            }
+            months = Math.ceil((target - saved) / monthly);
+        } else {
+            const monthlyContributionValue = monthly / monthlyRate;
+            const startValue = saved + monthlyContributionValue;
+            const targetValue = target + monthlyContributionValue;
+            if (startValue <= 0 || targetValue <= startValue) {
+                show(form, ["Kiritilgan qiymatlarni tekshiring."]);
+                return;
+            }
+            months = Math.ceil(Math.log(targetValue / startValue) / Math.log1p(monthlyRate));
+        }
+
+        if (!Number.isFinite(months) || months > 12000) {
+            show(form, ["Bu qiymatlar bilan maqsadga yetish muddati juda uzoq yoki hisoblab bo‘lmaydi."]);
+            return;
+        }
+
+        const years = Math.floor(months / 12);
+        const remainingMonths = months % 12;
+        const duration = [years ? `${years} yil` : "", remainingMonths ? `${remainingMonths} oy` : ""]
+            .filter(Boolean).join(" ") || "0 oy";
+        const factor = Math.pow(1 + monthlyRate, months);
+        const estimatedTotal = saved * factor + monthly * (monthlyRate === 0 ? months : (factor - 1) / monthlyRate);
+        show(form, [
+            `Taxminiy muddat: ${duration} (${months} oy)`,
+            `Shu vaqt ichida kiritilgan pul: ${money(saved + monthly * months)}`,
+            `Taxminiy yakuniy summa: ${money(estimatedTotal)}`,
+        ]);
+    }
+
+    function calculateDebtBurden(form) {
+        const income = read(form, "income");
+        const existing = read(form, "existing");
+        const proposed = read(form, "proposed");
+        if (income <= 0) throw new Error("Oylik daromad noldan katta bo‘lishi kerak.");
+
+        const currentRatio = existing / income * 100;
+        const futurePayments = existing + proposed;
+        const futureRatio = futurePayments / income * 100;
+        show(form, [
+            `Hozirgi to‘lovlar daromadning ${currentRatio.toFixed(1)}% ini tashkil qiladi.`,
+            `Yangi to‘lov bilan jami: ${money(futurePayments)} (${futureRatio.toFixed(1)}%).`,
+            `To‘lovlardan keyin qoladigan daromad: ${money(income - futurePayments)}.`,
+        ]);
+    }
+
     const calculations = {
         savings: calculateSavings,
         loan: calculateLoan,
         inflation: calculateInflation,
         budget: calculateBudget,
+        savingsGoal: calculateSavingsGoal,
+        debtBurden: calculateDebtBurden,
     };
 
     document.querySelectorAll("[data-calculator]").forEach((form) => {

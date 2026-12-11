@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Barcha maqolalar - iqtisodiybilim.uz{% endblock %}
+{% block robots_meta %}{% if request.GET.q or request.GET.tag %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
 
 {% block extra_css %}
 <style>

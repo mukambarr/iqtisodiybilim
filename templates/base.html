@@ -12,9 +12,9 @@
 
     <title>{% block title %}Uy - iqtisodiybilim.uz{% endblock %}</title>
 
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{% block robots_meta %}index, follow{% endblock %}">
 
     <meta name="theme-color" content="#0B1118">
 
@@ -31,19 +31,19 @@
 
     <meta property="og:title" content="{% block social_title %}Iqtisodiy Bilim Uz{% endblock %}">
     <meta property="og:description" content="{% block social_description %}Iqtisodiyot, moliya va biznes bo‘yicha sodda tildagi maqolalar.{% endblock %}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{% block social_type %}website{% endblock %}">
     <meta property="og:site_name" content="iqtisodiybilim.uz">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'logo.svg' %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{% block social_image %}{% static 'preview.png' %}{% endblock %}">
     <meta property="og:locale" content="uz_UZ">
 
-    <link rel="alternate" hreflang="uz" href="{{ request.build_absolute_uri }}">
+    <link rel="alternate" hreflang="uz" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="iqtisodiybilim.uz">
-    <meta name="twitter:title" content="Iqtisodiy Bilim Uz">
+    <meta name="twitter:title" content="{% block twitter_title %}Iqtisodiy Bilim Uz{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}Iqtisodiyot, moliya va biznes bo‘yicha sodda tildagi maqolalar.{% endblock %}">
-    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'logo.svg' %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{% static 'preview.png' %}{% endblock %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

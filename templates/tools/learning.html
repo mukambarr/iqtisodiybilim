@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pulni boshqarish bo‘yicha qo‘llanma | IqtisodiyBilim{% endblock %}
+{% block meta_description %}Budjet, jamg‘arma, kredit va raqamli moliyaviy xavfsizlik bo‘yicha sodda, amaliy qo‘llanma.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+
+{% block content %}
+<div class="tools-page">
+    <div class="tools-shell">
+        <nav class="tool-breadcrumb" aria-label="Sahifa yo‘li"><a href="{% url 'home' %}">Bosh sahifa</a><span aria-hidden="true">/</span><a href="{% url 'tools_home' %}">Amaliy vositalar</a><span aria-hidden="true">/</span><span>Qo‘llanma</span></nav>
+        <header class="tools-hero">
+            <span class="tool-eyebrow">KUNDALIK MOLIYAVIY KO‘NIKMALAR</span>
+            <h1>Pulni boshqarish <span>yo‘li.</span></h1>
+            <p>Qisqa amaliy qadamlar bilan daromad va xarajatni rejalang, maqsadli jamg‘aring, kredit shartlarini solishtiring va raqamli firibgarlikdan ehtiyot bo‘ling.</p>
+        </header>
+
+        <section class="learning-content-grid" aria-label="Moliyaviy savodxonlik qo‘llanmalari">
+            <article class="learning-lesson" aria-labelledby="budgetLesson">
+                <span class="tool-card-kicker">01 · REJALASH</span>
+                <h2 id="budgetLesson">Budjetni sodda boshlang</h2>
+                <p>Budjet — daromad va xarajatlarni oldindan ko‘rib, maqsadlar uchun pul ajratish usuli.</p>
+                <ol>
+                    <li>Bir oyda keladigan daromad manbalarini yozing.</li>
+                    <li>Majburiy xarajatlarni kundalik xarajatlardan ajrating.</li>
+                    <li>Jamg‘arma yoki muhim maqsad uchun qancha ajratishingizni belgilang.</li>
+                    <li>Oy oxirida reja bilan haqiqiy xarajatni solishtirib, keyingi oyga moslang.</li>
+                </ol>
+                <a href="{% url 'calculators' %}">Budjet kalkulyatorini ochish ↗</a>
+            </article>
+
+            <article class="learning-lesson" aria-labelledby="savingLesson">
+                <span class="tool-card-kicker">02 · JAMG‘ARMA</span>
+                <h2 id="savingLesson">Maqsadni summaga va muddatga aylantiring</h2>
+                <p>Masalan, o‘qish, zarur xarid yoki kutilmagan xarajat uchun kerakli summa va taxminiy muddatni belgilang.</p>
+                <ol>
+                    <li>Maqsad summasidan allaqachon yig‘ilgan pulni ayiring.</li>
+                    <li>Qolgan summani oylar soniga bo‘lib, boshlang‘ich oylik maqsadni toping.</li>
+                    <li>Daromad o‘zgarsa, planni qayta hisoblang; kichik va muntazam qadam ham foydali.</li>
+                </ol>
+                <a href="{% url 'calculators' %}#savings-goal">Jamg‘arma maqsadini hisoblash ↗</a>
+            </article>
+
+            <article class="learning-lesson" aria-labelledby="creditLesson">
+                <span class="tool-card-kicker">03 · KREDIT</span>
+                <h2 id="creditLesson">Faqat oylik to‘lovni emas, jami narxni solishtiring</h2>
+                <p>Kredit takliflarini ko‘rganda foiz, muddat, komissiya, jami qaytariladigan summa va kechikish shartlarini birgalikda o‘qing.</p>
+                <ol>
+                    <li>Oylik to‘lovni hozirgi daromad va boshqa qarz to‘lovlari bilan birga hisoblang.</li>
+                    <li>Shartnoma va to‘lov jadvalidagi jami summani tekshiring.</li>
+                    <li>Shoshiltirish yoki tushunarsiz shart bo‘lsa, hujjatni o‘qib chiqish uchun vaqt oling.</li>
+                </ol>
+                <a href="{% url 'calculators' %}#debt-burden">Qarz yukini hisoblash ↗</a>
+            </article>
+
+            <article class="learning-lesson" id="safety" aria-labelledby="safetyLesson">
+                <span class="tool-card-kicker">04 · RAQAMLI XAVFSIZLIK</span>
+                <h2 id="safetyLesson">Kod, parol va karta ma’lumotlarini himoya qiling</h2>
+                <p>Notanish qo‘ng‘iroq, “mukofot”, yordam puli yoki shoshilinch “hisobingiz xavfda” xabari ehtiyotkorlik talab qiladi.</p>
+                <ul>
+                    <li>SMS tasdiqlash kodi, PIN, CVV va ilova parolini hech kimga aytmang.</li>
+                    <li>Xabardagi shubhali havolani ochmang; tashkilotga uning rasmiy sayti yoki ilovasidagi aloqa orqali o‘zingiz bog‘laning.</li>
+                    <li>Notanish odam yuborgan ilovani o‘rnatmang va pulni “xavfsiz hisob”ga o‘tkazmang.</li>
+                    <li>Ma’lumotni aytib yuborgan bo‘lsangiz, bankning rasmiy kanali orqali darhol murojaat qilib, kartani yoki kirishni bloklashni so‘rang.</li>
+                </ul>
+                <a href="{% url 'quiz' %}?topic=safety">Xavfsizlik bo‘yicha mini-testni yechish ↗</a>
+            </article>
+        </section>
+
+        <aside class="learning-callout"><strong>Eslatma:</strong> bu materiallar umumiy ta’lim uchun. Bank mahsulotlarining shartlari farq qiladi; qaror qilishdan oldin rasmiy shartlarni o‘qing. Kalkulyator natijalari taxminiy va hech qanday daromad yoki kredit tasdig‘ini kafolatlamaydi.</aside>
+
+        <section class="indicator-section" aria-labelledby="sourcesTitle">
+            <div class="indicator-heading"><div><span class="tool-card-kicker">TEKSHIRILGAN MANBALAR</span><h2 id="sourcesTitle">Rasmiy tavsiyalar</h2></div></div>
+            <div class="learning-sources">
+                <a href="https://cbu.uz/uz/press_center/question_answer/4173/" target="_blank" rel="noopener">Markaziy bank: karta va SMS-kodlar bo‘yicha savol-javob ↗</a>
+                <a href="https://finlit.uz/uz/articles/payments-and-transfers/social-engineering-financial-security/" target="_blank" rel="noopener">Finlit.uz: ijtimoiy muhandislik va moliyaviy xavfsizlik ↗</a>
+                <a href="https://finlit.uz/uz/articles/payments-and-transfers/two-step-autentification/" target="_blank" rel="noopener">Finlit.uz: ikki faktorli autentifikatsiya ↗</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

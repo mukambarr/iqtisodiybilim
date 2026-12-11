@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Iqtisodiy kalkulyatorlar | IqtisodiyBilim{% endblock %}
-{% block meta_description %}Jamg‘arma, kredit to‘lovi, inflyatsiya va oylik budjetni sodda kalkulyatorlarda hisoblang.{% endblock %}
+{% block meta_description %}Jamg‘arma maqsadi, kredit to‘lovi va qarz yuki, inflyatsiya hamda oylik budjetni taxminiy hisoblang.{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
 {% block extra_js %}<script defer src="{% static 'js/calculators.js' %}"></script>{% endblock %}
 
@@ -81,6 +81,37 @@
                     <output class="calc-result" data-result aria-live="polite"></output>
                 </form>
                 <p class="calc-footnote">50/30/20 — faqat namunaviy taqsimot. O‘z ehtiyojingizga moslang.</p>
+            </article>
+
+            <article class="calc-card" id="savings-goal">
+                <span class="tool-card-kicker">MAQSADLI JAMG‘ARMA</span>
+                <h2>Maqsadga qancha vaqtda yetaman?</h2>
+                <p class="calc-intro">Maqsad summasi, yig‘ilgan pul va oyma-oy ajratadigan mablag‘ni kiriting.</p>
+                <form data-calculator="savingsGoal" class="calc-form">
+                    <label class="calc-field">Maqsad summasi, so‘m<input name="target" type="number" min="1" max="1000000000000" step="10000" value="20000000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Yig‘ilgan pul, so‘m<input name="saved" type="number" min="0" max="1000000000000" step="10000" value="2000000" required></label>
+                        <label class="calc-field">Har oy ajratiladigan pul<input name="monthly" type="number" min="0" max="1000000000000" step="10000" value="1000000" required></label>
+                    </div>
+                    <label class="calc-field">Taxminiy yillik foiz, % (ixtiyoriy)<input name="rate" type="number" min="0" max="100" step="0.1" value="0"></label>
+                    <button class="btn btn--glow" type="submit">Muddatni hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Oylik qo‘shimcha oy oxirida kiritiladi. Foiz o‘zgarmaydi deb olingan taxmin; haqiqiy omonat shartlari boshqacha bo‘lishi mumkin.</p>
+            </article>
+
+            <article class="calc-card" id="debt-burden">
+                <span class="tool-card-kicker">QARZ YUKI</span>
+                <h2>Kredit to‘lovlari daromadning qancha qismini oladi?</h2>
+                <p class="calc-intro">Mavjud va rejalashtirilgan oylik kredit to‘lovlarini birgalikda ko‘ring.</p>
+                <form data-calculator="debtBurden" class="calc-form">
+                    <label class="calc-field">Oylik qo‘lga tegadigan daromad, so‘m<input name="income" type="number" min="1" max="1000000000000" step="10000" value="10000000" required></label>
+                    <label class="calc-field">Hozirgi oylik qarz to‘lovlari, so‘m<input name="existing" type="number" min="0" max="1000000000000" step="10000" value="1500000" required></label>
+                    <label class="calc-field">Yangi kreditning taxminiy oylik to‘lovi, so‘m<input name="proposed" type="number" min="0" max="1000000000000" step="10000" value="0" required></label>
+                    <button class="btn btn--glow" type="submit">Yukni hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Bu faqat nisbatni ko‘rsatadi; hamma uchun bir xil xavfsiz foiz chegarasi yo‘q. Bank qarori va oilaviy xarajatlar alohida baholanadi.</p>
             </article>
         </section>
     </div>

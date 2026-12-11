@@ -55,6 +55,10 @@ def calculators(request):
     return render(request, "tools/calculators.html")
 
 
+def learning(request):
+    return render(request, "tools/learning.html")
+
+
 def quiz(request):
     return render(request, "tools/quiz.html")
 
