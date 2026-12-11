@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Iqtisodiy kalkulyatorlar | IqtisodiyBilim{% endblock %}
-{% block meta_description %}Jamg‘arma maqsadi, kredit to‘lovi va qarz yuki, inflyatsiya hamda oylik budjetni taxminiy hisoblang.{% endblock %}
+{% block meta_description %}Jamg‘arma, kredit, inflyatsiya va budjet bilan birga kichik biznesning zararsizlik nuqtasi va oylik pul oqimini hisoblang.{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
 {% block extra_js %}<script defer src="{% static 'js/calculators.js' %}"></script>{% endblock %}
 
@@ -112,6 +112,45 @@
                     <output class="calc-result" data-result aria-live="polite"></output>
                 </form>
                 <p class="calc-footnote">Bu faqat nisbatni ko‘rsatadi; hamma uchun bir xil xavfsiz foiz chegarasi yo‘q. Bank qarori va oilaviy xarajatlar alohida baholanadi.</p>
+            </article>
+
+            <article class="calc-card" id="business-break-even">
+                <span class="tool-card-kicker">KICHIK BIZNES</span>
+                <h2>Zararsizlik nuqtasi</h2>
+                <p class="calc-intro">Oylik doimiy xarajatlarni qoplash uchun mahsulotdan nechta sotish kerakligini taxmin qiling.</p>
+                <form data-calculator="breakEven" class="calc-form">
+                    <label class="calc-field">Bir dona sotuv narxi, so‘m<input name="price" type="number" min="1" max="1000000000000" step="1000" value="50000" required></label>
+                    <label class="calc-field">Bir dona o‘zgaruvchan xarajat, so‘m<input name="variableCost" type="number" min="0" max="1000000000000" step="1000" value="25000" required></label>
+                    <label class="calc-field">Oylik doimiy xarajatlar, so‘m<input name="fixedCosts" type="number" min="0" max="1000000000000" step="10000" value="5000000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Rejadagi sotuv, dona<input name="plannedUnits" type="number" min="0" max="1000000000" step="1" value="250" required></label>
+                        <label class="calc-field">Maqsadli foyda, so‘m<input name="targetProfit" type="number" min="0" max="1000000000000" step="10000" value="0" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Hisoblash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Soddalashtirilgan hisob: soliq, chegirma, foiz va mavsumiy o‘zgarishlar kiritilmagan.</p>
+            </article>
+
+            <article class="calc-card" id="business-cash-flow">
+                <span class="tool-card-kicker">AYLANMA MABLAG‘</span>
+                <h2>Oylik pul oqimi rejasi</h2>
+                <p class="calc-intro">Kutilayotgan tushum va to‘lovlardan keyin biznesda qancha pul qolishini ko‘ring.</p>
+                <form data-calculator="cashFlow" class="calc-form">
+                    <label class="calc-field">Oy boshidagi pul qoldig‘i, so‘m<input name="opening" type="number" min="0" max="1000000000000" step="10000" value="10000000" required></label>
+                    <label class="calc-field">Oy davomida kutilayotgan tushum, so‘m<input name="receipts" type="number" min="0" max="1000000000000" step="10000" value="30000000" required></label>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Tovar va xomashyo, so‘m<input name="supplies" type="number" min="0" max="1000000000000" step="10000" value="12000000" required></label>
+                        <label class="calc-field">Ish haqi, so‘m<input name="payroll" type="number" min="0" max="1000000000000" step="10000" value="8000000" required></label>
+                    </div>
+                    <div class="calc-field-row">
+                        <label class="calc-field">Ijara va boshqa to‘lovlar, so‘m<input name="otherCosts" type="number" min="0" max="1000000000000" step="10000" value="5000000" required></label>
+                        <label class="calc-field">Qarz va soliq to‘lovlari, so‘m<input name="obligations" type="number" min="0" max="1000000000000" step="10000" value="3000000" required></label>
+                    </div>
+                    <button class="btn btn--glow" type="submit">Oyni rejalash</button>
+                    <output class="calc-result" data-result aria-live="polite"></output>
+                </form>
+                <p class="calc-footnote">Bu pul oqimi taxmini, foyda yoki buxgalteriya hisobi emas. Haqiqiy tushum va to‘lov sanalari farq qilishi mumkin.</p>
             </article>
         </section>
     </div>

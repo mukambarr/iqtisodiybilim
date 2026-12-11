@@ -4,6 +4,7 @@
 {% block title %}Iqtisodiy ko‘rsatkichlar | IqtisodiyBilim{% endblock %}
 {% block meta_description %}Markaziy bank valyuta kurslari va O‘zbekistonning rasmiy iqtisodiy ko‘rsatkichlari manbalari.{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/learning-tools.css' %}">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/currency-converter.js' %}"></script>{% endblock %}
 
 {% block content %}
 <div class="tools-page">
@@ -35,6 +36,30 @@
             {% endif %}
             <p class="indicator-disclaimer">Rasmiy kurs hisob-kitob va hisobotlar uchun belgilanadi; banklarning valyuta sotib olish yoki sotish narxi bundan farq qilishi mumkin.</p>
         </section>
+
+        {% if rate_data.rates %}
+        <section class="indicator-section" aria-labelledby="converterTitle">
+            <div class="indicator-heading"><div><span class="tool-card-kicker">CBU RASMIY KURSI</span><h2 id="converterTitle">Valyutani hisoblang</h2></div></div>
+            <form class="calc-form currency-converter" data-currency-converter>
+                <label class="calc-field">Miqdor<input class="tool-input" name="amount" type="number" min="0" step="any" value="1" inputmode="decimal" required></label>
+                <label class="calc-field">Qaysi valyutadan
+                    <select class="tool-select" name="from" required>
+                        <option value="UZS" data-rate="1">O‘zbekiston so‘mi (UZS)</option>
+                        {% for rate in rate_data.rates %}<option value="{{ rate.code }}" data-rate="{{ rate.value }}">{{ rate.label }} ({{ rate.code }})</option>{% endfor %}
+                    </select>
+                </label>
+                <button class="btn btn--glow" type="button" data-swap-currency aria-label="Valyuta yo‘nalishini almashtirish">⇄ Almashtirish</button>
+                <label class="calc-field">Qaysi valyutaga
+                    <select class="tool-select" name="to" required>
+                        <option value="UZS">O‘zbekiston so‘mi (UZS)</option>
+                        {% for rate in rate_data.rates %}<option value="{{ rate.code }}" data-rate="{{ rate.value }}" {% if rate.code == "USD" %}selected{% endif %}>{{ rate.label }} ({{ rate.code }})</option>{% endfor %}
+                    </select>
+                </label>
+                <output class="calc-result" data-conversion-result aria-live="polite"></output>
+            </form>
+            <p class="indicator-disclaimer">Natija {{ rate_data.date }} sanasidagi rasmiy kurs bilan hisoblanadi. Ayirboshlash shoxobchasi yoki bank kursi va komissiyasi sabab haqiqiy summa farq qilishi mumkin.</p>
+        </section>
+        {% endif %}
 
         <section class="indicator-section" aria-labelledby="macroTitle">
             <div class="indicator-heading"><div><span class="tool-card-kicker">RASMIY MANBALAR</span><h2 id="macroTitle">Yana kuzatish mumkin</h2></div></div>

@@ -144,6 +144,48 @@
         ]);
     }
 
+    function calculateBreakEven(form) {
+        const price = read(form, "price");
+        const variableCost = read(form, "variableCost");
+        const fixedCosts = read(form, "fixedCosts");
+        const plannedUnits = read(form, "plannedUnits");
+        const targetProfit = read(form, "targetProfit");
+        const contribution = price - variableCost;
+        if (contribution <= 0) {
+            throw new Error("Bir dona narxi uning o‘zgaruvchan xarajatidan yuqori bo‘lishi kerak.");
+        }
+
+        const breakEvenUnits = Math.ceil(fixedCosts / contribution);
+        const targetUnits = Math.ceil((fixedCosts + targetProfit) / contribution);
+        const operatingResult = plannedUnits * contribution - fixedCosts;
+        const lines = [
+            `Bir donadan doimiy xarajatlarni qoplashga qoladi: ${money(contribution)} (${(contribution / price * 100).toFixed(1)}%).`,
+            `Zararsizlik uchun: ${numberFormat.format(breakEvenUnits)} dona (taxminiy tushum ${money(breakEvenUnits * price)}).`,
+            `Rejadagi ${numberFormat.format(plannedUnits)} donada taxminiy natija: ${money(operatingResult)}.`,
+        ];
+        if (targetProfit > 0) lines.push(`${money(targetProfit)} maqsadli foyda uchun: ${numberFormat.format(targetUnits)} dona.`);
+        show(form, lines);
+    }
+
+    function calculateCashFlow(form) {
+        const opening = read(form, "opening");
+        const receipts = read(form, "receipts");
+        const supplies = read(form, "supplies");
+        const payroll = read(form, "payroll");
+        const otherCosts = read(form, "otherCosts");
+        const obligations = read(form, "obligations");
+        const totalPayments = supplies + payroll + otherCosts + obligations;
+        const netFlow = receipts - totalPayments;
+        const closing = opening + netFlow;
+        const lines = [
+            `Kutilayotgan jami to‘lovlar: ${money(totalPayments)}.`,
+            `Oyning sof pul oqimi: ${money(netFlow)}.`,
+            `Oy oxiridagi taxminiy qoldiq: ${money(closing)}.`,
+        ];
+        if (closing < 0) lines.push(`Reja bo‘yicha ${money(Math.abs(closing))} yetishmaydi. Tushum va to‘lov muddatlarini qayta ko‘rib chiqing.`);
+        show(form, lines);
+    }
+
     const calculations = {
         savings: calculateSavings,
         loan: calculateLoan,
@@ -151,6 +193,8 @@
         budget: calculateBudget,
         savingsGoal: calculateSavingsGoal,
         debtBurden: calculateDebtBurden,
+        breakEven: calculateBreakEven,
+        cashFlow: calculateCashFlow,
     };
 
     document.querySelectorAll("[data-calculator]").forEach((form) => {
