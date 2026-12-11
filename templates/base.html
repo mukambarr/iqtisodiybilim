@@ -1423,19 +1423,6 @@
                     {% else %}
                     <a href="{% url 'login' %}" class="btn btn--glow">Boshlash</a>
                     {% endif %}
-                    <div class="site-preferences" aria-label="Sayt sozlamalari">
-                        <label class="visually-hidden" for="siteLanguage">Sayt tili</label>
-                        <select class="site-language-select" id="siteLanguage" aria-label="Sayt tili">
-                            <option value="uz">O‘zbekcha · lotin</option>
-                            <option value="uz-alt">O‘zbekcha · ö/ğ/ş</option>
-                            <option value="en">English</option>
-                            <option value="ru">Русский</option>
-                        </select>
-                        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Light rejimga o‘tish" title="Light rejimga o‘tish">
-                            <span aria-hidden="true" data-theme-icon>☼</span>
-                            <span class="visually-hidden" data-theme-label>Light rejim</span>
-                        </button>
-                    </div>
                 </div>
             </nav>
 
@@ -1501,6 +1488,45 @@
         </div>
 
     </footer>
+
+    <aside class="site-preferences-dock" aria-label="Sayt sozlamalari">
+        <div class="language-picker">
+            <div class="language-menu" id="languageMenu" hidden>
+                <p class="language-menu__title">Sayt tili</p>
+                <div class="language-options" role="radiogroup" aria-label="Sayt tili">
+                    <button class="language-option" type="button" role="radio" aria-checked="false" data-language-choice="uz-alt" data-no-translate>
+                        <span class="language-option__check" aria-hidden="true">✓</span>
+                        <span class="language-option__name">Özbekça</span>
+                        <span class="language-option__code">UZ</span>
+                    </button>
+                    <button class="language-option" type="button" role="radio" aria-checked="true" data-language-choice="uz" data-no-translate>
+                        <span class="language-option__check" aria-hidden="true">✓</span>
+                        <span class="language-option__name">O'zbekcha</span>
+                        <span class="language-option__code">UZL</span>
+                    </button>
+                    <button class="language-option" type="button" role="radio" aria-checked="false" data-language-choice="ru" data-no-translate>
+                        <span class="language-option__check" aria-hidden="true">✓</span>
+                        <span class="language-option__name">Русский</span>
+                        <span class="language-option__code">RU</span>
+                    </button>
+                    <button class="language-option" type="button" role="radio" aria-checked="false" data-language-choice="en" data-no-translate>
+                        <span class="language-option__check" aria-hidden="true">✓</span>
+                        <span class="language-option__name">English</span>
+                        <span class="language-option__code">EN</span>
+                    </button>
+                </div>
+            </div>
+            <button class="language-trigger" id="languageTrigger" type="button" aria-haspopup="true" aria-controls="languageMenu" aria-expanded="false" aria-label="Sayt tili">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg>
+                <span data-current-language>UZL</span>
+                <span class="visually-hidden">Sayt tili</span>
+            </button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Light rejimga o‘tish" title="Light rejimga o‘tish">
+            <svg class="theme-toggle__icon" data-theme-icon aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span class="visually-hidden" data-theme-label>Light rejim</span>
+        </button>
+    </aside>
 
     <script>
 

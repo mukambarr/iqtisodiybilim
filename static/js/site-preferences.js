@@ -1,10 +1,65 @@
 (() => {
     const LANG_KEY = "ib-language";
     const THEME_KEY = "ib-theme";
-    const languageSelect = document.getElementById("siteLanguage");
+    const languageTrigger = document.getElementById("languageTrigger");
+    const languageMenu = document.getElementById("languageMenu");
+    const languageOptions = Array.from(document.querySelectorAll("[data-language-choice]"));
     const themeButton = document.getElementById("themeToggle");
     const languageNotice = document.querySelector("[data-language-content-notice]");
-    if (!languageSelect || !themeButton) return;
+    if (!languageTrigger || !languageMenu || !themeButton || !languageOptions.length) return;
+
+    const languageCodes = { uz: "UZL", "uz-alt": "UZ", ru: "RU", en: "EN" };
+    const languageNames = { uz: "O'zbekcha", "uz-alt": "Özbekça", ru: "Русский", en: "English" };
+    const currentLanguage = () => document.documentElement.dataset.language || "uz";
+
+    function closeLanguageMenu(returnFocus = false) {
+        languageMenu.hidden = true;
+        languageTrigger.setAttribute("aria-expanded", "false");
+        if (returnFocus) languageTrigger.focus();
+    }
+
+    function chooseLanguage(language, closeMenu = true) {
+        const valid = ["uz", "uz-alt", "en", "ru"].includes(language) ? language : "uz";
+        try { localStorage.setItem(LANG_KEY, valid); } catch (_) {}
+        applyLanguage(valid);
+        if (closeMenu) closeLanguageMenu(true);
+    }
+
+    languageTrigger.addEventListener("click", () => {
+        const opening = languageMenu.hidden;
+        languageMenu.hidden = !opening;
+        languageTrigger.setAttribute("aria-expanded", String(opening));
+        if (opening) {
+            const selected = languageOptions.find((option) => option.getAttribute("aria-checked") === "true");
+            selected?.focus();
+        }
+    });
+
+    languageOptions.forEach((option) => {
+        option.addEventListener("click", () => chooseLanguage(option.dataset.languageChoice));
+        option.addEventListener("keydown", (event) => {
+            const index = languageOptions.indexOf(option);
+            let nextIndex = index;
+            if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % languageOptions.length;
+            else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + languageOptions.length) % languageOptions.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = languageOptions.length - 1;
+            else return;
+            event.preventDefault();
+            languageOptions[nextIndex].focus();
+            chooseLanguage(languageOptions[nextIndex].dataset.languageChoice, false);
+        });
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".language-picker")) closeLanguageMenu();
+    });
+    document.addEventListener("focusin", (event) => {
+        if (!event.target.closest(".language-picker")) closeLanguageMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !languageMenu.hidden) closeLanguageMenu(true);
+    });
 
     const englishPairs = [
         ["IqtisodiyBilim | Moliya, biznes va iqtisodiy tahlil", "IqtisodiyBilim | Finance, business, and economic analysis"],
@@ -271,7 +326,7 @@
     }
 
     function shouldSkip(element) {
-        return !element || element.closest("script,style,noscript,code,pre,textarea,[data-no-translate],svg,#siteLanguage");
+        return !element || element.closest("script,style,noscript,code,pre,textarea,[data-no-translate],svg,#languageMenu");
     }
 
     function localizeAttributes(root, language) {
@@ -312,7 +367,7 @@
     function applyTheme(theme) {
         document.documentElement.dataset.theme = theme;
         const toLight = theme === "dark";
-        const language = languageSelect.value || "uz";
+        const language = currentLanguage();
         const labels = {
             uz: ["Light rejimga o'tish", "Dark rejimga o'tish"],
             "uz-alt": ["Light rejimga oʻtish", "Dark rejimga oʻtish"],
@@ -321,16 +376,26 @@
         }[language];
         const label = labels[toLight ? 0 : 1];
         themeButton.setAttribute("aria-label", label);
+        themeButton.setAttribute("aria-pressed", String(theme === "light"));
         themeButton.title = label;
-        themeButton.querySelector("[data-theme-icon]").textContent = toLight ? "☼" : "☾";
+        const themeIcon = themeButton.querySelector("[data-theme-icon]");
+        themeIcon.innerHTML = toLight
+            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+            : '<path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/>';
         themeButton.querySelector("[data-theme-label]").textContent = label;
         const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = theme === "light" ? "#f5f4f0" : "#0B1118";
+        if (themeColor) themeColor.content = theme === "light" ? "#f4f6f8" : "#0B1118";
     }
 
     function applyLanguage(language) {
         const valid = ["uz", "uz-alt", "en", "ru"].includes(language) ? language : "uz";
-        languageSelect.value = valid;
+        languageOptions.forEach((option) => {
+            const selected = option.dataset.languageChoice === valid;
+            option.setAttribute("aria-checked", String(selected));
+            option.classList.toggle("is-selected", selected);
+        });
+        languageTrigger.querySelector("[data-current-language]").textContent = languageCodes[valid];
+        languageTrigger.setAttribute("aria-label", `${languageNames[valid]} · ${languageCodes[valid]}`);
         document.documentElement.lang = localeTags[valid];
         document.documentElement.dir = "ltr";
         document.documentElement.dataset.language = valid;
@@ -357,12 +422,6 @@
         applyLanguage("uz");
     }
 
-    languageSelect.addEventListener("change", () => {
-        const language = languageSelect.value;
-        try { localStorage.setItem(LANG_KEY, language); } catch (_) {}
-        applyLanguage(language);
-    });
-
     themeButton.addEventListener("click", () => {
         const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
         try { localStorage.setItem(THEME_KEY, nextTheme); } catch (_) {}
@@ -377,7 +436,7 @@
     });
 
     const observer = new MutationObserver((records) => {
-        const language = languageSelect.value;
+        const language = currentLanguage();
         records.forEach((record) => {
             if (record.type === "characterData") localizeTextNode(record.target, language);
             else if (record.type === "attributes") localizeAttributes(record.target, language);
