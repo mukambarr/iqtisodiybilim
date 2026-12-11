@@ -1,7 +1,7 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz-Latn" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -9,6 +9,17 @@
     <!-- maximum-scale=1.0, user-scalable=no: pinch-zoom fixed elementlar (aurora/particle-canvas/cursor)
          ustida dizaynni cho'zib/siljitib yubormasligi uchun. Tugmalar, tap, scroll — bularga ta'sir qilmaydi. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('ib-theme');
+            const firstTheme = savedTheme === 'light' || savedTheme === 'dark'
+                ? savedTheme
+                : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.dataset.theme = firstTheme;
+        } catch (_) {}
+    </script>
 
     <title>{% block title %}Uy - iqtisodiybilim.uz{% endblock %}</title>
 
@@ -1352,6 +1363,9 @@
 
     {% endblock %}
 
+    <link rel="stylesheet" href="{% static 'css/site-preferences.css' %}">
+    <script defer src="{% static 'js/site-preferences.js' %}"></script>
+
 </head>
 
 <body>
@@ -1409,6 +1423,19 @@
                     {% else %}
                     <a href="{% url 'login' %}" class="btn btn--glow">Boshlash</a>
                     {% endif %}
+                    <div class="site-preferences" aria-label="Sayt sozlamalari">
+                        <label class="visually-hidden" for="siteLanguage">Sayt tili</label>
+                        <select class="site-language-select" id="siteLanguage" aria-label="Sayt tili">
+                            <option value="uz">O‘zbekcha · lotin</option>
+                            <option value="uz-alt">O‘zbekcha · ö/ğ/ş</option>
+                            <option value="en">English</option>
+                            <option value="ru">Русский</option>
+                        </select>
+                        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Light rejimga o‘tish" title="Light rejimga o‘tish">
+                            <span aria-hidden="true" data-theme-icon>☼</span>
+                            <span class="visually-hidden" data-theme-label>Light rejim</span>
+                        </button>
+                    </div>
                 </div>
             </nav>
 
@@ -1416,6 +1443,8 @@
     </header>
 
     <main class="site-main" id="main">
+
+        <aside class="language-content-notice" data-language-content-notice hidden role="status"></aside>
 
         {% if messages %}
         <div class="alerts">

@@ -93,7 +93,11 @@ Loyiha **toza arxitektura (clean architecture)** tamoyillariga amal qiladi: har 
 - Iqtisodiyot, moliya, biznes va raqamli xavfsizlik bo‘yicha izohli mini-testlar
 - Qidiriladigan iqtisodiy lug‘at hamda Markaziy bankdan olinadigan valyuta kurslari
 - Budjet, jamg‘arma, kredit va firibgarlikdan himoyalanish bo‘yicha amaliy yo‘l-yo‘riq
+- Interfeys uchun o‘zbek lotin, diakritikali o‘zbek yozuvi (Ö/Ğ/Ş), ingliz va rus tillari tanlovi
+- Light/Dark rejim — tanlov brauzerda saqlanadi va dastlab qurilma mavzusiga moslashadi
 - `/sitemap.xml` orqali qidiruv tizimlariga ochiq sahifalarni taqdim etish
+
+Til tanlovi hozir interfeys matnlarini va o‘zbekcha muqobil yozuvni almashtiradi. Maqola, tadbir va ayrim o‘quv matnlari alohida tarjima qilinmaguncha o‘zbekcha ko‘rinishi mumkin.
 
 ---
 

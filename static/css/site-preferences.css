@@ -1,0 +1,145 @@
+:root { color-scheme: dark; }
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --card-hover: #f0eee8;
+    --card-border: rgba(28, 34, 39, .16);
+    --green: #a94708;
+    --magenta: #7f1633;
+    --cyan: #145f78;
+    --amber: #805600;
+    --text: #1c2227;
+    --text-dim: #4e5962;
+    --accent-ink: #ffffff;
+}
+
+[data-theme="light"] body { background: var(--bg); }
+[data-theme="light"] .aurora { opacity: .12; }
+[data-theme="light"] .noise { opacity: .025; }
+[data-theme="light"] .site-header {
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 8px 24px rgba(25, 31, 36, .06);
+}
+[data-theme="light"] .site-header.is-scrolled { border-bottom-color: var(--card-border); }
+[data-theme="light"] .site-footer { background: #ebe9e3; }
+[data-theme="light"] .skip-link { color: #fff; }
+[data-theme="light"] .article-card__category { color: #fff; }
+[data-theme="light"] .card,
+[data-theme="light"] .finance-feature,
+[data-theme="light"] .finance-article,
+[data-theme="light"] .finance-popular,
+[data-theme="light"] .finance-category,
+[data-theme="light"] .finance-sidebar,
+[data-theme="light"] .calc-card,
+[data-theme="light"] .quiz-panel,
+[data-theme="light"] .glossary-card,
+[data-theme="light"] .currency-card,
+[data-theme="light"] .learning-lesson,
+[data-theme="light"] .indicator-section,
+[data-theme="light"] .tool-card,
+[data-theme="light"] .source-card {
+    color: var(--text);
+    background-color: var(--card);
+    border-color: var(--card-border);
+}
+[data-theme="light"] .finance-feature-media,
+[data-theme="light"] .finance-article-image,
+[data-theme="light"] .tools-preview-link,
+[data-theme="light"] .article-search__input,
+[data-theme="light"] .input-field,
+[data-theme="light"] .calc-field input,
+[data-theme="light"] .tool-input,
+[data-theme="light"] .tool-select,
+[data-theme="light"] .quiz-option {
+    color: var(--text);
+    background-color: #fff;
+    border-color: var(--card-border);
+    color-scheme: light;
+}
+[data-theme="light"] select.cf-select,
+[data-theme="light"] textarea.cf-textarea,
+[data-theme="light"] select.cf-select option { color: var(--text); background-color: #fff; color-scheme: light; }
+[data-theme="light"] .finance-feature { background: var(--card); }
+[data-theme="light"] .tool-card,
+[data-theme="light"] .source-card { background: linear-gradient(145deg, #fff, #f7f5ef); }
+[data-theme="light"] .finance-hero-note {
+    background: linear-gradient(145deg, rgba(169,71,8,.08), rgba(255,255,255,.96) 58%);
+    border-color: var(--card-border);
+}
+[data-theme="light"] .finance-cta { background: linear-gradient(115deg, rgba(127,22,51,.06), rgba(169,71,8,.045)); }
+[data-theme="light"] .tools-preview {
+    background: linear-gradient(110deg, rgba(127,22,51,.055), rgba(169,71,8,.045));
+    border-color: var(--card-border);
+}
+[data-theme="light"] .tool-note,
+[data-theme="light"] .learning-callout,
+[data-theme="light"] .calc-result:not(:empty) {
+    color: var(--text-dim);
+    background: #f4f1eb;
+    border-color: var(--card-border);
+}
+[data-theme="light"] .finance-tag-list .tag { color: var(--text-dim); background: #f2f0ea; }
+[data-theme="light"] .btn--glow:hover { color: #fff; background: #863a05; }
+[data-theme="light"] .nav-toggle span,
+[data-theme="light"] .nav-toggle span::before,
+[data-theme="light"] .nav-toggle span::after { background: var(--text); }
+[data-theme="light"] .nav-toggle.is-open span { background: transparent; }
+[data-theme="light"] .quiz-option.is-correct { background: #e7f6ed; }
+[data-theme="light"] .quiz-option.is-wrong { background: #fff0f0; }
+[data-theme="light"] .quiz-progress-track { background: rgba(28, 34, 39, .13); }
+[data-theme="light"] .alert { background: var(--card); border-color: var(--card-border); }
+
+.site-preferences { display: inline-flex; align-items: center; gap: 8px; }
+.site-language-select {
+    min-height: 38px;
+    max-width: 164px;
+    padding: 6px 28px 6px 9px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--card);
+    font: 500 .78rem 'Inter', sans-serif;
+    cursor: pointer;
+}
+.theme-toggle {
+    width: 40px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--card);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+.theme-toggle:hover,.site-language-select:focus-visible { border-color: var(--green); }
+.language-content-notice {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 16px auto 0;
+    padding: 11px 14px;
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    color: var(--text-dim);
+    background: var(--card);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .site-preferences { justify-content: center; }
+    .site-language-select { max-width: none; }
+    [data-theme="light"] .primary-nav { background: rgba(255, 255, 255, .98); border-color: var(--card-border); }
+    [data-theme="light"] .primary-nav::before { color: var(--text-dim); }
+    [data-theme="light"] .primary-nav a { color: var(--text-dim); background: rgba(28, 34, 39, .025); }
+    [data-theme="light"] .primary-nav a:hover,
+    [data-theme="light"] .primary-nav a.is-active { color: var(--text); background: rgba(169, 71, 8, .07); border-color: rgba(169, 71, 8, .2); }
+    [data-theme="light"] .primary-nav .account-actions { border-top-color: var(--card-border); }
+    [data-theme="light"] .site-header:has(.primary-nav.is-open)::after { background: rgba(20, 24, 28, .18); }
+}
+@media (max-width: 480px) {
+    .language-content-notice { width: calc(100% - 28px); }
+}
