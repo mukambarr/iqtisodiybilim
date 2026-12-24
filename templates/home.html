@@ -189,7 +189,7 @@
                 <span class="finance-tag">{{ article.category.title }}</span>
                 <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
                 <p>{{ article.description|truncatechars:230 }}</p>
-                <div class="finance-meta"><span>{% if article.author %}{{ article.author.profile.full_name }}{% else %}Iqtisodiy Bilim Uz{% endif %}</span><span>{{ article.created_at|date:"d.m.Y" }}</span></div>
+                <div class="finance-meta"><span>{% if article.author %}{{ article.author.profile.full_name }}{% else %}Iqtisodiy Bilim Uz{% endif %}</span></div>
             </div>
         </article>
         {% empty %}
@@ -214,7 +214,6 @@
                     <span class="finance-tag">{{ article.category.title }}</span>
                     <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
                     <p>{{ article.description|truncatechars:115 }}</p>
-                    <div class="finance-meta"><span>{{ article.created_at|date:"d.m.Y" }}</span></div>
                 </div>
             </article>
             {% empty %}
@@ -233,7 +232,7 @@
             {% for article in popular %}
             <article class="finance-popular">
                 <a href="{{ article.get_absolute_url }}">{% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">{% endif %}</a>
-                <div><h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3><small>{{ article.created_at|date:"d.m.Y" }}</small></div>
+                <div><h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3></div>
             </article>
             {% endfor %}
         </div>
