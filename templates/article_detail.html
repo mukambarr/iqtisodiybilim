@@ -781,27 +781,6 @@
         <div class="article-meta-row">
             <span class="meta-item">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M8 3v4M16 3v4M3 10h18" />
-                </svg>
-                <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:"d F Y" }}</time>
-            </span>
-            <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 3" />
-                </svg>
-                {{ reading_time }} daqiqa o'qish
-            </span>
-            <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                </svg>
-                {{ article.views }} ko'rishlar
-            </span>
-            <span class="meta-item">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
                 </svg>
@@ -941,16 +920,6 @@
                             {% endif %}
                             <h4>{{ ra.title }}</h4>
                             <div class="related-meta">
-                                <span style="display:inline-flex;align-items:center;gap:5px;">
-                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                                        aria-hidden="true"
-                                        style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">
-                                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
-                                        <circle cx="12" cy="12" r="3" />
-                                    </svg>
-                                    {{ ra.views }}
-                                </span>
-                                <span>•</span>
                                 <span>{{ ra.created_at|date:"d.m.Y" }}</span>
                             </div>
                         </div>
@@ -1061,10 +1030,6 @@
             <div class="card article-stats-widget">
                 <h3>Maqola haqida</h3>
                 <div class="stat-mini-grid">
-                    <div class="stat-mini-item">
-                        <strong class="stat-number stat-number--cyan">{{ article.views }}</strong>
-                        <span>Ko'rishlar</span>
-                    </div>
                     <div class="stat-mini-item">
                         <strong class="stat-number stat-number--cyan">{{ reading_time }}</strong>
                         <span>Daqiqa</span>
